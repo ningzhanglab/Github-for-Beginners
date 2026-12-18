@@ -1,6 +1,22 @@
-# All lessons
+# GitHub for Research · Go Deeper
+
+[Course home](../README.md) · [Resources](cheat-sheet.md)
+
+## All lessons
 
 Eight short lessons, in order. Each one has a picture of its route and an icon for every step. Lessons 1 to 4 are all you need for a personal project; 5 to 8 add teamwork, AI and recovery.
+
+## Find your task
+
+| Start here | Preparation | Return to Mia’s illustrated guide |
+|---|---|---|
+| [Keep a version on this computer](03-your-first-project.md) | Read 1–2 for setup | Steps 1–3 |
+| [Why does the website show yesterday’s note?](04-save-and-sync.md) | A published practice project | Steps 4–7 |
+| [Ask a coauthor to review](05-branches-and-pull-requests.md) | Finish 4, then read 5–6 | Steps 8–12 |
+| [Check a proposed change to a number or claim](07-work-with-ai.md#review-a-research-claim) | Read 5 before trying a real review | Steps 13–15 |
+| [Recover a shared edit](08-fix-mistakes.md) | Find the branch and commit first | Step 16 |
+
+Read the worked examples without accounts. Use the [simulator](../course.html) for fictional practice, or GitHub Desktop for real project files. Download the HTML files and open them locally when reading from GitHub.
 
 ## How to read the pictures
 
@@ -34,7 +50,7 @@ A dashed circle on a route picture means someone else (a teammate or an AI) does
 | <img src="../assets/icons/list.svg" width="20" height="20" alt=""> | [Cheat sheet](cheat-sheet.md) | Find the right button fast |
 | <img src="../assets/icons/book.svg" width="20" height="20" alt=""> | [Dictionary](dictionary.md) | Look up any GitHub word |
 | <img src="../assets/icons/ai-chat.svg" width="20" height="20" alt=""> | [AI prompt library](ai-prompts.md) | Copy safe instructions for an AI assistant |
-| <img src="../assets/icons/map.svg" width="20" height="20" alt=""> | [The guide website](https://ningzhanglab.github.io/Github-for-Beginners/) | Follow one small project from start to finish, step by step |
+| <img src="../assets/icons/map.svg" width="20" height="20" alt=""> | [Download the illustrated guide](../index.html) | Follow one small project from start to finish, step by step |
 
 ---
 

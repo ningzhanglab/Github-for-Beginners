@@ -1,5 +1,9 @@
 # Plain-English dictionary
 
+GitHub for Research · Resources · [All lessons](README.md) · [Course home](../README.md)
+
+**Save** writes your editor’s file. **Commit** records selected changes. **Push** sends recorded commits online. Desktop reads the same folder you edit.
+
 Every GitHub word used in this guide, in everyday language.
 
 | | Word | Meaning | Lesson |

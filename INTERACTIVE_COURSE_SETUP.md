@@ -32,11 +32,13 @@ Rebuilding needs [Node.js](https://nodejs.org/) and runs in a terminal, so it's 
 node tools/build-guide.cjs
 ```
 
-Commit the rebuilt `index.html` with your change. The automatic checks on every pull request rebuild the page and fail if it doesn't match the sources, so a forgotten rebuild is caught before merging.
+Edit `tools/extras.cjs` for reference content and `tools/build-help.cjs` for the help layout. Keep the original four parts, 16 step IDs, local progress keys and fixed folder → Desktop → website order. Check offline reading and the separate help and practice downloads.
+
+Commit the rebuilt `index.html`, `help.html`, `assets/icons/` and `assets/routes/` with your change. The automatic checks on every pull request rebuild the page and fail if it doesn't match the sources, so a forgotten rebuild is caught before merging.
 
 ## Automatic checks
 
-Pull requests that touch the guide run browser tests in `tests/`: the guide (`site.spec.cjs`) and the simulator (`course.spec.cjs`). Screenshots are saved with each run.
+Pull requests that touch the guide run browser tests in `tests/`: the guide (`site.spec.cjs`) and the simulator (`course.spec.cjs`). Use Node 22, Playwright 1.56.1 and Chromium as pinned in the workflow. Run `node tests/site.spec.cjs` and `node tests/course.spec.cjs`. Screenshots are saved under `artifacts/` when the browser runs.
 
 Official reference: [GitHub Pages: configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 

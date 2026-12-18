@@ -1,7 +1,11 @@
 # Lesson 1: What is GitHub, and why use it?
 
+GitHub for Research · [Go Deeper](README.md) / 1 of 8 · [Illustrated guide](../index.html#step-1) (open locally at step 1) · [Help](cheat-sheet.md)
+
 > **You'll learn:** what GitHub does, the three places where your work lives, and the six words you'll see most.
 > **Time:** 10 minutes. **You need:** nothing yet. Just read.
+
+**Read first.** One local file can have many recorded versions. Desktop shows the file in its folder and the history of those versions. A website copy exists only after sharing online.
 
 ## The problem GitHub solves
 

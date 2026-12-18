@@ -4,7 +4,9 @@
 
 // "What do you want to do?" cards on the guide page. `step` is a step number in tools/story.cjs.
 const goals = [
-  { icon: 'new-repo', title: 'Start a project and put it online', hint: 'Steps 1 to 4', step: 1 },
+  { icon: 'open-folder', title: 'Where did my file go?', hint: 'Check the project, folder and name', step: 2 },
+  { icon: 'review', title: 'See what AI changed', hint: 'Read the two proposed edits', step: 14 },
+  { icon: 'new-repo', title: 'Keep my first local version', hint: 'Steps 1 to 3', step: 1 },
   { icon: 'push', title: 'Save my work, every day', hint: 'Edit, commit, push', step: 5 },
   { icon: 'pull', title: 'Get a coauthor’s changes', hint: 'Fetch and pull', step: 7 },
   { icon: 'branch', title: 'Try something without risking my files', hint: 'Make a branch', step: 8 },
@@ -33,10 +35,11 @@ const glossary = [
 // ---- Help page ---------------------------------------------------------------
 // "I see this, what do I do?"  `step` links to the guide step that shows the situation.
 const symptoms = [
-  { icon: 'push', see: 'GitHub.com shows the old file', means: 'You committed but didn’t push, or you’re viewing another branch.', do: '**Push origin**; check the branch selector on the website.', step: 5 },
+  { icon: 'open-folder', see: 'Where did my file go? Missing notes.md', means: 'It may be in another folder or saved as notes.md.txt.', do: 'Check **Current Repository** and **Current Branch**, then **Show in Finder** or **Show in Explorer**. Check the full name and **History** before creating another copy.', step: 2 },
+  { icon: 'push', see: 'GitHub.com shows the old file', means: 'You committed but didn’t push, or you’re viewing another branch.', do: 'Check both branch names and **History** first. Use **Push origin** only if you intend to share those commits.', step: 5 },
   { icon: 'pull', see: 'Your folder shows the old file', means: 'Someone changed it online.', do: '**Fetch origin**, then **Pull origin**, on the right branch.', step: 7 },
   { icon: 'branch', see: 'Files “disappeared” after switching branches', means: 'That branch has a different version.', do: 'Switch back with **Current Branch**. Check it before anything else.', step: 8 },
-  { icon: 'ai', see: 'An AI says it finished, but nothing changed', means: 'It worked on GitHub.com, or on a different folder.', do: 'Ask for the pull request link or the folder path.', step: 13 },
+  { icon: 'ai', see: 'An AI says it finished, but nothing changed', means: 'Chat alone changes no files. The assistant may have committed already or worked elsewhere.', do: 'Check the project and branch, then **Changes** and **History**. For a remote proposal open **Files changed** on the actual pull request.', step: 13 },
   { icon: 'clone', see: 'Desktop doesn’t know about your folder', means: 'It’s a ZIP download, not a clone.', do: '**File → Clone repository…** once, then work there.' },
   { icon: 'conflict', see: 'Desktop lists conflicted files (a merge conflict)', means: 'Two people changed the same lines.', do: 'Click **Open in** *your editor*. Keep the right text, delete the marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), save, then click **Continue merge**. Don’t assume your version (or the AI’s) should win; ask the person who wrote the other one.' },
   { icon: 'lock', see: 'Push was rejected: permission denied', means: 'You may be signed into the wrong account, or you may not have write access.', do: 'Check **Accounts** in Desktop settings. If you have no write access, ask the owner, or open a pull request instead.' },

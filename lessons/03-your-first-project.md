@@ -1,5 +1,7 @@
 # Lesson 3: Your first project
 
+GitHub for Research · [Go Deeper](README.md) / 3 of 8 · [Illustrated guide](../index.html#step-3) (open locally at step 3) · [Help](cheat-sheet.md)
+
 > **You'll learn:** to create a project, change one file, save a checkpoint, and see it online. This is the whole GitHub idea in six steps.
 > **Time:** 15 minutes. **You need:** [Lesson 2](02-get-set-up.md) done.
 
@@ -72,6 +74,8 @@ This is my practice project.
 
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** The checkpoint is saved on your computer only. It isn't online yet.
 
+**You can stop here.** Open History and select your first note. Your computer holds the recorded version. Continue only if you want a private online copy. This does not invite a coauthor.
+
 ### <img src="../assets/icons/publish.svg" width="36" height="36" alt=""> Step 5: Publish to GitHub.com
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
@@ -94,6 +98,29 @@ This is my practice project.
 
 You've used all three places: you **edited** in your folder, **committed and published** in GitHub Desktop, and **checked** on GitHub.com. Every other workflow in this guide is a variation of this one.
 
+## Bring a Markdown note
+
+### <img src="../assets/icons/open-folder.svg" width="36" height="36" alt=""> Keep the original safe
+
+<img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
+
+**Do this:** repeat the project setup in a separate empty practice folder. Copy your approved UTF-8 `notes.md` there. If that name exists, stop and choose another empty project. Without a note, save these two lines as plain text instead.
+
+```markdown
+# Wage study notes
+Unemployment fell from 5.0% to 4.5%.
+```
+
+**You'll see:** the original is untouched and the practice copy appears in Desktop’s **Changes**. Check for an accidental `notes.md.txt` extension if the name differs.
+
+### <img src="../assets/icons/commit.svg" width="36" height="36" alt=""> Return to the first note
+
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
+
+**Do this:** read the added lines, select only your practice note, enter `Add first note` in Summary and commit to the practice project’s main. Open History.
+
+**You'll see:** the entry and the lines you recorded. No upload is required. In Reading Python for Research, use this comparison again to check whether a proposed edit changed the year from 2007 to 2002. Keep 2007 for the original question. No repository access is needed in that course.
+
 ## Check yourself
 
 <details><summary>What's the difference between the Changes tab and the History tab?</summary>
@@ -108,7 +135,7 @@ Save the file, then in Desktop: review **Changes**, **Commit to main**, then **P
 
 ## Try it in the simulator
 
-Want to rehearse before touching the real app? The [interactive course](https://ningzhanglab.github.io/Github-for-Beginners/course.html) lets you click through these same steps on a safe, pretend version of GitHub Desktop.
+Want to rehearse before touching the real app? The [interactive course](../course.html#lesson-3) lets you click through these same steps on a safe, pretend version of GitHub Desktop.
 
 ---
 

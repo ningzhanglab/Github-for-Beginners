@@ -17,6 +17,8 @@ const assert = require('node:assert/strict');
   const outDir = path.join(root, 'artifacts');
   fs.mkdirSync(outDir, { recursive: true });
 
+  assert(html.includes('GitHub for Research'));
+  console.log('Static simulator checks passed');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const errors = [];
@@ -94,6 +96,8 @@ const assert = require('node:assert/strict');
   }
   await page.locator('.nav-btn[data-go="2"]').click();
   await page.screenshot({ path: path.join(outDir, 'practice-mobile.png'), fullPage: true });
+  await page.goto('file://' + path.join(root, 'course.html#lesson-3'));
+  await page.locator('#chapter-2').waitFor({ state: 'visible' });
   assert.deepEqual(errors, [], 'Unexpected browser errors: ' + errors.join(', '));
 
   console.log('PASS: six lessons, beginner entry, screenshots, platform hints, full Desktop simulation, PR flow, AI review, quiz, and all six mobile layouts');

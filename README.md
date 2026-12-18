@@ -1,10 +1,27 @@
-# GitHub for Beginners
+# GitHub for Research
 
-**Learn GitHub by following one small project from start to finish.** No coding, no terminal: just the free GitHub Desktop app.
+Keep a version of your research notes, compare revisions and decide which edits to share.
 
-## 👉 [Open the guide](https://ningzhanglab.github.io/Github-for-Beginners/)
+## [Follow a file through three places](index.html)
 
-On one page, you follow Mia as she keeps the notes for a small wage study. Already know what you need? The guide opens with “jump to what you need” cards, ticks off the steps you finish, and explains each GitHub word the first time it appears.
+Download the linked file with **Download raw file**, then open it in your browser. The illustrated story works offline. No account or installation is needed to read it.
+
+**Three drafts of your paper. Which one did your coauthor get?** Mia’s fictional wage study gives a clue.
+
+| On her computer · `notes.md` | On GitHub.com |
+|---|---|
+| Unemployment fell from 5.0% to 4.5%. | Unemployment fell from 5.0% to 4.5%. |
+| Wages rose from $25 to $26 (+4%). | This line is missing. |
+
+Mia recorded the second line in **History** on her computer. She still has to send that version online with **Push origin**.
+
+## Getting Started
+
+Read steps 1–5. Stop after step 3 for a local version, or watch how publishing works. Jump to step 14 to catch an AI edit. The drawings never change your files.
+
+## Go Deeper
+
+[Eight written lessons](lessons/README.md) take you from a personal folder to reviewing a proposal. [Practise in the simulator](course.html) first if you like. Download that file separately and open lesson 3. Real uploads and collaboration need internet access, an account and permission to share. Use fictional material.
 
 | Part | What happens | Steps |
 |---|---|---|
@@ -19,15 +36,10 @@ On one page, you follow Mia as she keeps the notes for a small wage study. Alrea
 |---|---|---|
 | The files on your computer, which you edit as usual | The app that shows changes, saves checkpoints and syncs | The online copy, where people review and accept changes |
 
-Steps 1 to 5 are all you need for personal work.
+## Resources
 
-> **Link not opening?** The website may not be switched on yet ([how to switch it on](INTERACTIVE_COURSE_SETUP.md)). You can also download [`index.html`](index.html) (choose **Download raw file**) and double-click it: the whole guide is in that one file and works offline.
+Download [help.html](help.html) separately for searchable, printable answers. On GitHub you can also read the [cheat sheet](lessons/cheat-sheet.md), [dictionary](lessons/dictionary.md), [AI instructions](lessons/ai-prompts.md) and [optional labs](lessons/practice.md).
 
-## Want more?
-
-- **Quick answers**: a searchable [help page](https://ningzhanglab.github.io/Github-for-Beginners/help.html) for “push was rejected”, “my files disappeared”, “undo my commit”, an “I want to…” lookup, and a plain-English dictionary. You can print it.
-- **Detailed lessons** you can read here on GitHub: [start with Lesson 1](lessons/01-what-is-github.md), or see [all lessons](lessons/README.md).
-- **A practice simulator**: a safe, pretend GitHub Desktop to click through ([open it](https://ningzhanglab.github.io/Github-for-Beginners/course.html)).
 - **A real example**: this repository's [Issue #3](https://github.com/ningzhanglab/Github-for-Beginners/issues/3) and [Pull Request #4](https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files) show a reviewed change to a fictional [economics project](examples/economics/README.md).
 
 ## License

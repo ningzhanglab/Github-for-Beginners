@@ -1,9 +1,13 @@
 # Lesson 2: Get set up
 
+GitHub for Research · [Go Deeper](README.md) / 2 of 8 · [Illustrated guide](../index.html#step-1) (open locally at step 1) · [Help](cheat-sheet.md)
+
 > **You'll learn:** how to make a GitHub account, install GitHub Desktop, and connect the two.
 > **Time:** 10 minutes. **You need:** an email address and a Mac or Windows computer.
 
 ## Steps
+
+Only observing? [Read the illustrated example](../index.html) without signing in. For a real local exercise use Desktop and a plain-text editor. Account steps below prepare you for online sharing. Never upload restricted data to practise.
 
 ### <img src="../assets/icons/account.svg" width="36" height="36" alt=""> Step 1: Create a free GitHub account
 
