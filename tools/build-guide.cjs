@@ -151,7 +151,7 @@ function page() {
 ${sprite()}
 <a class="skip" href="#story">Skip to the story</a>
 ${topbar('guide', `<div class="progress" id="progress" hidden><span id="progressText"></span><span class="meter" aria-hidden="true"><i id="progressFill"></i></span></div>
-  <details class="jump"><summary id="jumpLabel">All ${n} steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="${REPO}/blob/main/lessons/README.md">Lessons</a></li>${navSteps}</ol></nav></details>`)}
+  <details class="jump"><summary id="jumpLabel">All steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="${REPO}/blob/main/lessons/README.md">Lessons</a></li>${navSteps}</ol></nav></details>`)}
 
 <div class="frame">
 <nav class="side" aria-label="All steps"><ol class="nav">${navSteps}</ol></nav>
@@ -161,10 +161,10 @@ ${topbar('guide', `<div class="progress" id="progress" hidden><span id="progress
   <h1>GitHub for Research</h1>
   <div class="opening"><div><h2>Three drafts of your paper. Which one did your coauthor get?</h2>
   <p>Follow Mia’s wage study. Her computer shows a new result. The online copy still shows yesterday’s note.</p>
-  <p class="muted">Fictional example. These illustrations change nothing on your computer. Read without signing in or installing software.</p></div>
+  <p class="muted">Fictional example. No sign-in, installation or changes to your files.</p>
+  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p></div>
   <div class="sample"><b>wage-study / notes.md</b>${codeLines(story.steps[4].folder.doc.lines)}
   <p><b>On Mia’s computer</b> · History shows “Add wage change”.</p><p><b>On GitHub.com</b> · The wage line is missing. Mia hasn’t pushed it yet.</p></div></div>
-  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p>
   <h2 id="start">Getting Started</h2>
   <p>Read steps 1–5, then <a href="#step-14">preview an AI mistake</a>. Or follow all 16 steps in order. <a href="#more">Go Deeper</a> for the eight detailed lessons. Ticks are optional and stay in this browser.</p>
   <div class="places">

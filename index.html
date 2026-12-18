@@ -322,11 +322,13 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
 .series{color:var(--action);font-size:1rem;font-weight:700;letter-spacing:.04em}
 .opening,.state-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .sample,.stage,.bridge{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:24px}
-.sample .code{margin:16px 0;background:var(--bg)}
+.sample .code{font-size:1rem;margin:16px 0;background:var(--bg)}
 .sample p,.sample b,.muted,.how,.place span,.cast p,.goal span,.goal b,.kicker,.nav ol a,.nav-act>a,.top-links a,.step .pane,.pane :is(.file,.code,.doc-name,.pane-head,.seg b,.seg small,.tabs,.chg,.field,.cbtn,.latest,.comment,.pr-meta,.url,.pill,.status,.repo-meta,.history li),code,table,th,#tip,.done-btn,.jump summary{font-size:1rem}
 .sample p:last-child,.stage p:last-child{margin-bottom:0}
 .sample,.goal span,.goal,.place,.state-row>div,.pane,.step-text,.seg,.start>*{min-width:0}
-.start{margin:24px 0 48px}
+.opening{align-items:center;margin-bottom:48px}
+.opening h2{margin-top:0}
+.start{margin:24px 0 0}
 .start .button,.start .button.continue,.done-btn[aria-pressed=true]{background:var(--action);color:var(--on);border-radius:8px;white-space:normal}
 .top-links a,.nav ol a,.done-btn,.next-link,.before summary,.jump summary{min-height:44px;align-content:center}
 .stage{margin:16px 0}
@@ -371,14 +373,21 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
   .step-head{flex-wrap:wrap}
 }
 @media(max-width:560px){
-  :root{--bar:144px}
+  :root{--bar:112px}
+  .bar:has(.progress:not([hidden])){height:auto;min-height:var(--bar)}
+  .start .button{font-size:1rem;padding:12px;text-align:center}
+  .opening{gap:24px}
+  .series{margin:0 0 8px}
+  .intro h1{margin-bottom:16px}
   .bar .progress{flex-basis:100%}
   .top-links,.help-page .top-links{flex-wrap:wrap}
   .top-links a,.help-page .top-links a{font-size:1rem;letter-spacing:-.025em}
   .step-head .ic{width:32px;height:32px}
 }
 @media(max-width:360px){
-  :root{--bar:184px}
+  :root{--bar:148px}
+  .brand{font-size:1rem}
+  .jump summary{max-width:96px;padding-inline:4px;font-size:.9375rem}
   .top-links,.help-page .top-links{justify-content:flex-start;column-gap:16px}
 }
 @media print{.bar,.done-btn{display:none}}
@@ -391,7 +400,7 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
   <a class="brand" href="#top"><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-branch"/></svg><span>GitHub for Research</span></a>
   <nav class="top-links" aria-label="Site"><a href="#start" aria-current="page">Getting Started</a><a href="#more">Go Deeper</a><a href="help.html">Resources</a></nav>
   <div class="progress" id="progress" hidden><span id="progressText"></span><span class="meter" aria-hidden="true"><i id="progressFill"></i></span></div>
-  <details class="jump"><summary id="jumpLabel">All 16 steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/README.md">Lessons</a></li><li class="nav-act"><a href="#part-1">On your own</a><ol><li><a href="#step-1" data-nav="step-1"><span class="n">1</span>Create a project</a></li><li><a href="#step-2" data-nav="step-2"><span class="n">2</span>Write a note</a></li><li><a href="#step-3" data-nav="step-3"><span class="n">3</span>Commit: save a checkpoint</a></li><li><a href="#step-4" data-nav="step-4"><span class="n">4</span>Publish a private copy (optional)</a></li><li><a href="#step-5" data-nav="step-5"><span class="n">5</span>Why is the wage line missing online?</a></li></ol></li><li class="nav-act"><a href="#part-2">With a coauthor</a><ol><li><a href="#step-6" data-nav="step-6"><span class="n">6</span>A coauthor changes the online copy</a></li><li><a href="#step-7" data-nav="step-7"><span class="n">7</span>Fetch and pull: bring the changes home</a></li><li><a href="#step-8" data-nav="step-8"><span class="n">8</span>Make a branch to try something</a></li><li><a href="#step-9" data-nav="step-9"><span class="n">9</span>Add the table, commit, publish the branch</a></li><li><a href="#step-10" data-nav="step-10"><span class="n">10</span>Open a pull request</a></li><li><a href="#step-11" data-nav="step-11"><span class="n">11</span>Review and merge</a></li><li><a href="#step-12" data-nav="step-12"><span class="n">12</span>Switch back to main and pull</a></li></ol></li><li class="nav-act"><a href="#part-3">With an AI assistant</a><ol><li><a href="#step-13" data-nav="step-13"><span class="n">13</span>Give an AI assistant a small task</a></li><li><a href="#step-14" data-nav="step-14"><span class="n">14</span>Review the AI’s work, and catch a mistake</a></li><li><a href="#step-15" data-nav="step-15"><span class="n">15</span>Fixed, merged, pulled</a></li></ol></li><li class="nav-act"><a href="#part-4">When something goes wrong</a><ol><li><a href="#step-16" data-nav="step-16"><span class="n">16</span>Undo a mistake that was already pushed</a></li></ol></li></ol></nav></details>
+  <details class="jump"><summary id="jumpLabel">All steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/README.md">Lessons</a></li><li class="nav-act"><a href="#part-1">On your own</a><ol><li><a href="#step-1" data-nav="step-1"><span class="n">1</span>Create a project</a></li><li><a href="#step-2" data-nav="step-2"><span class="n">2</span>Write a note</a></li><li><a href="#step-3" data-nav="step-3"><span class="n">3</span>Commit: save a checkpoint</a></li><li><a href="#step-4" data-nav="step-4"><span class="n">4</span>Publish a private copy (optional)</a></li><li><a href="#step-5" data-nav="step-5"><span class="n">5</span>Why is the wage line missing online?</a></li></ol></li><li class="nav-act"><a href="#part-2">With a coauthor</a><ol><li><a href="#step-6" data-nav="step-6"><span class="n">6</span>A coauthor changes the online copy</a></li><li><a href="#step-7" data-nav="step-7"><span class="n">7</span>Fetch and pull: bring the changes home</a></li><li><a href="#step-8" data-nav="step-8"><span class="n">8</span>Make a branch to try something</a></li><li><a href="#step-9" data-nav="step-9"><span class="n">9</span>Add the table, commit, publish the branch</a></li><li><a href="#step-10" data-nav="step-10"><span class="n">10</span>Open a pull request</a></li><li><a href="#step-11" data-nav="step-11"><span class="n">11</span>Review and merge</a></li><li><a href="#step-12" data-nav="step-12"><span class="n">12</span>Switch back to main and pull</a></li></ol></li><li class="nav-act"><a href="#part-3">With an AI assistant</a><ol><li><a href="#step-13" data-nav="step-13"><span class="n">13</span>Give an AI assistant a small task</a></li><li><a href="#step-14" data-nav="step-14"><span class="n">14</span>Review the AI’s work, and catch a mistake</a></li><li><a href="#step-15" data-nav="step-15"><span class="n">15</span>Fixed, merged, pulled</a></li></ol></li><li class="nav-act"><a href="#part-4">When something goes wrong</a><ol><li><a href="#step-16" data-nav="step-16"><span class="n">16</span>Undo a mistake that was already pushed</a></li></ol></li></ol></nav></details>
 </header>
 
 <div class="frame">
@@ -402,10 +411,10 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
   <h1>GitHub for Research</h1>
   <div class="opening"><div><h2>Three drafts of your paper. Which one did your coauthor get?</h2>
   <p>Follow Mia’s wage study. Her computer shows a new result. The online copy still shows yesterday’s note.</p>
-  <p class="muted">Fictional example. These illustrations change nothing on your computer. Read without signing in or installing software.</p></div>
+  <p class="muted">Fictional example. No sign-in, installation or changes to your files.</p>
+  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p></div>
   <div class="sample"><b>wage-study / notes.md</b><pre class="code"><span class="ln">  # Wage study notes</span><span class="ln">  Unemployment fell from 5.0% to 4.5%.</span><span class="ln add">+ Wages rose from $25 to $26 (+4%).</span></pre>
   <p><b>On Mia’s computer</b> · History shows “Add wage change”.</p><p><b>On GitHub.com</b> · The wage line is missing. Mia hasn’t pushed it yet.</p></div></div>
-  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p>
   <h2 id="start">Getting Started</h2>
   <p>Read steps 1–5, then <a href="#step-14">preview an AI mistake</a>. Or follow all 16 steps in order. <a href="#more">Go Deeper</a> for the eight detailed lessons. Ticks are optional and stay in this browser.</p>
   <div class="places">
@@ -710,8 +719,8 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
       if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
     });
     if (label) {
-      if (!sec) label.textContent = "All " + total + " steps";
-      else label.textContent = "Step " + sec.getAttribute("data-step") + " of " + total + ": " + sec.querySelector("h3").textContent;
+      if (!sec) label.textContent = "All steps";
+      else label.textContent = "Step " + sec.getAttribute("data-step") + " of " + total;
     }
   }
   function onScroll() {

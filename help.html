@@ -322,11 +322,13 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
 .series{color:var(--action);font-size:1rem;font-weight:700;letter-spacing:.04em}
 .opening,.state-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .sample,.stage,.bridge{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:24px}
-.sample .code{margin:16px 0;background:var(--bg)}
+.sample .code{font-size:1rem;margin:16px 0;background:var(--bg)}
 .sample p,.sample b,.muted,.how,.place span,.cast p,.goal span,.goal b,.kicker,.nav ol a,.nav-act>a,.top-links a,.step .pane,.pane :is(.file,.code,.doc-name,.pane-head,.seg b,.seg small,.tabs,.chg,.field,.cbtn,.latest,.comment,.pr-meta,.url,.pill,.status,.repo-meta,.history li),code,table,th,#tip,.done-btn,.jump summary{font-size:1rem}
 .sample p:last-child,.stage p:last-child{margin-bottom:0}
 .sample,.goal span,.goal,.place,.state-row>div,.pane,.step-text,.seg,.start>*{min-width:0}
-.start{margin:24px 0 48px}
+.opening{align-items:center;margin-bottom:48px}
+.opening h2{margin-top:0}
+.start{margin:24px 0 0}
 .start .button,.start .button.continue,.done-btn[aria-pressed=true]{background:var(--action);color:var(--on);border-radius:8px;white-space:normal}
 .top-links a,.nav ol a,.done-btn,.next-link,.before summary,.jump summary{min-height:44px;align-content:center}
 .stage{margin:16px 0}
@@ -371,14 +373,21 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
   .step-head{flex-wrap:wrap}
 }
 @media(max-width:560px){
-  :root{--bar:144px}
+  :root{--bar:112px}
+  .bar:has(.progress:not([hidden])){height:auto;min-height:var(--bar)}
+  .start .button{font-size:1rem;padding:12px;text-align:center}
+  .opening{gap:24px}
+  .series{margin:0 0 8px}
+  .intro h1{margin-bottom:16px}
   .bar .progress{flex-basis:100%}
   .top-links,.help-page .top-links{flex-wrap:wrap}
   .top-links a,.help-page .top-links a{font-size:1rem;letter-spacing:-.025em}
   .step-head .ic{width:32px;height:32px}
 }
 @media(max-width:360px){
-  :root{--bar:184px}
+  :root{--bar:148px}
+  .brand{font-size:1rem}
+  .jump summary{max-width:96px;padding-inline:4px;font-size:.9375rem}
   .top-links,.help-page .top-links{justify-content:flex-start;column-gap:16px}
 }
 @media print{.bar,.done-btn{display:none}}

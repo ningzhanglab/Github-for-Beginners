@@ -186,10 +186,16 @@ const assert = require('node:assert/strict');
   await page.reload();
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    assert((await page.locator('#startBtn').boundingBox()).y < 844, 'Show the first action on entry');
     for (const id of ['top', 'step-5', 'step-14']) {
       await page.evaluate(id => document.getElementById(id).scrollIntoView(), id);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       await page.screenshot({ path: path.join(outDir, id + '-' + width + '.png') });
+      if (id === 'step-14' && width !== 320) {
+        await page.locator('#step-14 .board').screenshot({ path: path.join(outDir, 'comparison-' + width + '.png') });
+      }
     }
   }
   await page.emulateMedia({ colorScheme: 'dark' });
