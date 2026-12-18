@@ -78,6 +78,7 @@ const assert = require('node:assert/strict');
   console.log('Static guide checks passed');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await page.context().setOffline(true);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.join(root, 'index.html'));
@@ -180,6 +181,9 @@ const assert = require('node:assert/strict');
   assert((await page.locator('#jumpLabel').innerText()).startsWith('Step 12 of'));
   await page.screenshot({ path: path.join(outDir, 'guide-mobile.png') });
 
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('file://' + path.join(root, 'index.html'));
+  await page.reload();
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const id of ['top', 'step-5', 'step-14']) {
@@ -188,6 +192,20 @@ const assert = require('node:assert/strict');
       await page.screenshot({ path: path.join(outDir, id + '-' + width + '.png') });
     }
   }
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.locator('#step-3 .term').first().focus();
+  assert(await page.locator('#tip').isVisible());
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#tip').isHidden());
+  await page.screenshot({ path: path.join(outDir, 'history-dark.png') });
+  // 1440 physical pixels at 200% browser zoom gives a 720 CSS pixel viewport.
+  await page.setViewportSize({ width: 720, height: 450 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Zoom overflow');
+  const plain = await browser.newPage({ javaScriptEnabled: false, offline: true });
+  await plain.goto('file://' + path.join(root, 'index.html'));
+  assert.equal(await plain.locator('section.step').count(), 16);
+  assert((await plain.locator('#step-14 .why').innerText()).includes('0.5 percentage points'));
+  await plain.close();
   await page.goto('file://' + path.join(root, 'workflows.html#daily'));
   await page.waitForURL('**/index.html#step-5');
   assert.deepEqual(errors, [], 'Browser errors: ' + errors.join(', '));

@@ -21,6 +21,7 @@ const assert = require('node:assert/strict');
   console.log('Static simulator checks passed');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  await page.context().setOffline(true);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('file://' + path.join(root, 'course.html'));
@@ -96,10 +97,11 @@ const assert = require('node:assert/strict');
   }
   await page.locator('.nav-btn[data-go="2"]').click();
   await page.screenshot({ path: path.join(outDir, 'practice-mobile.png'), fullPage: true });
+  await page.locator('.nav-btn[data-go="0"]').click();
   await page.goto('file://' + path.join(root, 'course.html#lesson-3'));
   await page.locator('#chapter-2').waitFor({ state: 'visible' });
   assert.deepEqual(errors, [], 'Unexpected browser errors: ' + errors.join(', '));
 
   console.log('PASS: six lessons, beginner entry, screenshots, platform hints, full Desktop simulation, PR flow, AI review, quiz, and all six mobile layouts');
   await browser.close();
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => { console.error(error); process.exit(1); });

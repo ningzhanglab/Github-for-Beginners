@@ -101,7 +101,7 @@ GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](..
 
 <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> **On GitHub.com**
 
-Instead of an email saying "please fix the dataset", open the project's **Issues** tab, click **New issue**, and write:
+**Do this:** open the project's **Issues** tab, click **New issue**, and write:
 
 - **What's needed:** "Say whether the unemployment change is in percent or percentage points."
 - **Which files:** `draft_results.md` only.

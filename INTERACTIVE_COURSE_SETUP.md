@@ -38,7 +38,7 @@ Commit the rebuilt `index.html`, `help.html`, `assets/icons/` and `assets/routes
 
 ## Automatic checks
 
-Pull requests that touch the guide run browser tests in `tests/`: the guide (`site.spec.cjs`) and the simulator (`course.spec.cjs`). Use Node 22, Playwright 1.56.1 and Chromium as pinned in the workflow. Run `node tests/site.spec.cjs` and `node tests/course.spec.cjs`. Screenshots are saved under `artifacts/` when the browser runs.
+Pull requests that touch the guide run browser tests in `tests/`: the guide (`site.spec.cjs`) and the simulator (`course.spec.cjs`). Use Ubuntu 24.04, Node 22, Playwright 1.56.1 and Chromium as pinned in the workflow. Run `node tests/site.spec.cjs` and `node tests/course.spec.cjs`. Screenshots are saved under `artifacts/` when the browser runs.
 
 Official reference: [GitHub Pages: configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
