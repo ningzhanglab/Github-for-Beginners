@@ -2,9 +2,9 @@
 
 Keep a version of your research notes, compare revisions and decide which edits to share.
 
-## [Follow a file through three places](index.html)
+## [Follow a file through three places](https://ningzhanglab.github.io/Github-for-Beginners/)
 
-Download the linked file with **Download raw file**, then open it in your browser. The illustrated story works offline. No account or installation is needed to read it.
+Read the illustrated story without an account or installation. For an offline copy, open [index.html](index.html), choose **Download raw file** and open the downloaded file in a browser.
 
 **Three drafts of your paper. Which one did your coauthor get?** Mia’s fictional wage study gives a clue.
 
@@ -21,7 +21,7 @@ Read steps 1–5. Stop after step 3 for a local version, or watch how publishing
 
 ## Go Deeper
 
-[Eight written lessons](lessons/README.md) take you from a personal folder to reviewing a proposal. [Practise in the simulator](course.html) first if you like. Download that file separately and open lesson 3. Real uploads and collaboration need internet access, an account and permission to share. Use fictional material.
+[Eight written lessons](lessons/README.md) take you from a personal folder to reviewing a proposal. [Practise in the simulator](https://ningzhanglab.github.io/Github-for-Beginners/course.html) first if you like. Download [course.html](course.html) separately and open lesson 3. Real uploads and collaboration need internet access, an account and permission to share. Use fictional material.
 
 | Part | What happens | Steps |
 |---|---|---|
@@ -38,7 +38,7 @@ Read steps 1–5. Stop after step 3 for a local version, or watch how publishing
 
 ## Resources
 
-Download [help.html](help.html) separately for searchable, printable answers. On GitHub you can also read the [cheat sheet](lessons/cheat-sheet.md), [dictionary](lessons/dictionary.md), [AI instructions](lessons/ai-prompts.md) and [optional labs](lessons/practice.md).
+[Search quick answers](https://ningzhanglab.github.io/Github-for-Beginners/help.html) or download [help.html](help.html) separately for searchable, printable answers. On GitHub you can also read the [cheat sheet](lessons/cheat-sheet.md), [dictionary](lessons/dictionary.md), [AI instructions](lessons/ai-prompts.md) and [optional labs](lessons/practice.md).
 
 - **A real example**: this repository's [Issue #3](https://github.com/ningzhanglab/Github-for-Beginners/issues/3) and [Pull Request #4](https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files) show a reviewed change to a fictional [economics project](examples/economics/README.md).
 

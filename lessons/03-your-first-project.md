@@ -1,6 +1,6 @@
 # Lesson 3: Your first project
 
-GitHub for Research · [Go Deeper](README.md) / 3 of 8 · [Illustrated guide](../index.html#step-3) (open locally at step 3) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 3 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-3) (offline guide step 3) · [Help](cheat-sheet.md)
 
 > **You'll learn:** to create a project, change one file, save a checkpoint, and see it online. This is the whole GitHub idea in six steps.
 > **Time:** 15 minutes. **You need:** [Lesson 2](02-get-set-up.md) done.
@@ -135,7 +135,7 @@ Save the file, then in Desktop: review **Changes**, **Commit to main**, then **P
 
 ## Try it in the simulator
 
-Want to rehearse before touching the real app? The [interactive course](../course.html#lesson-3) lets you click through these same steps on a safe, pretend version of GitHub Desktop.
+Want to rehearse before touching the real app? The [interactive course](https://ningzhanglab.github.io/Github-for-Beginners/course.html) opens a simulation. Select lesson 3 to practise creating a project, recording a change and publishing privately. It uses a sample README and never uploads your files.
 
 ---
 

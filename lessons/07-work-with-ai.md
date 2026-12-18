@@ -1,6 +1,6 @@
 # Lesson 7: Work with an AI assistant
 
-GitHub for Research · [Go Deeper](README.md) / 7 of 8 · [Illustrated guide](../index.html#step-14) (open locally at step 14) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 7 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-14) (offline guide step 14) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to let an AI assistant help with your project while you stay in control of what's accepted.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md) (branches and pull requests).

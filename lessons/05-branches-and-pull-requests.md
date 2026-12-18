@@ -1,6 +1,6 @@
 # Lesson 5: Branches and pull requests
 
-GitHub for Research · [Go Deeper](README.md) / 5 of 8 · [Illustrated guide](../index.html#step-10) (open locally at step 10) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 5 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-10) (offline guide step 10) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to try a change without touching the accepted version, then have it reviewed before it's accepted.
 > **Time:** 20 minutes. **You need:** your project from [Lesson 3](03-your-first-project.md).

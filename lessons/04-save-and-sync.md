@@ -1,6 +1,6 @@
 # Lesson 4: Save and sync every day
 
-GitHub for Research · [Go Deeper](README.md) / 4 of 8 · [Illustrated guide](../index.html#step-5) (open locally at step 5) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 4 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-5) (offline guide step 5) · [Help](cheat-sheet.md)
 
 > **You'll learn:** the two routines you'll use most: sending your changes up, and bringing other people's changes down.
 > **Time:** 10 minutes. **You need:** a published project from [Lesson 3](03-your-first-project.md).

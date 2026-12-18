@@ -1,6 +1,6 @@
 # Lesson 6: Work with other people
 
-GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](../index.html#step-7) (open locally at step 7) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-7) (offline guide step 7) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to join a coauthor's project, write tasks as Issues, and get your work reviewed.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md), and a coauthor's project (or a friend willing to try).

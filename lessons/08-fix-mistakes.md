@@ -1,6 +1,6 @@
 # Lesson 8: Fix mistakes
 
-GitHub for Research · [Go Deeper](README.md) / 8 of 8 · [Illustrated guide](../index.html#step-16) (open locally at step 16) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 8 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-16) (offline guide step 16) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to undo safely at each stage, and what to check when something looks missing.
 > **Time:** 15 minutes. **Use it:** whenever something goes wrong.
