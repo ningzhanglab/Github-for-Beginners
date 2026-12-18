@@ -136,7 +136,7 @@ const assert = require('node:assert/strict');
   assert((await page.locator('#tip').innerText()).length > 20, 'The pop-up should contain a definition');
   await page.keyboard.press('Escape');
   assert(await page.locator('#tip').isHidden(), 'Escape should close the pop-up');
-  assert.equal(await page.locator('#step-3 .term[data-term="commit"]').count() <= 1, true, 'Each word is explained once per step');
+  assert.equal(await page.locator('#step-3 .term[data-term="commit"]').count() === 1, true, 'Each word is explained once per step');
   assert.equal(await page.locator('.step b.ui .term, .step code .term').count(), 0, 'Button labels and file names are never turned into pop-ups');
 
   // The help page: search narrows the answers; "no match" appears; print and links work.
@@ -193,6 +193,7 @@ const assert = require('node:assert/strict');
     }
   }
   await page.emulateMedia({ colorScheme: 'dark' });
+  await page.locator('#step-3 .term').first().scrollIntoViewIfNeeded();
   await page.locator('#step-3 .term').first().focus();
   assert(await page.locator('#tip').isVisible());
   await page.keyboard.press('Escape');

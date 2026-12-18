@@ -66,7 +66,7 @@ module.exports = {
     },
     {
       act: 'part-1', icon: 'commit', title: 'Commit: save a checkpoint', who: 'Mia', active: 'desktop',
-      story: 'Mia saves a named checkpoint, called a **commit**, so she can always come back to this version.',
+      story: 'Mia saves a named checkpoint, called a commit, so she can always come back to this version.',
       do: ['In the **Summary** box type `Add first note`', 'Click **Commit to main**, then open **History**'],
       why: 'The checkpoint appears in **History**. It is saved on her computer only: GitHub.com still has nothing.',
       watch: 'You can stop here. Changes is empty because both lines are recorded. Look for Add first note in History. Nothing has been sent to GitHub.com.',
