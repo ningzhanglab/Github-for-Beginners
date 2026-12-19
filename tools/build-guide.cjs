@@ -112,10 +112,10 @@ function stepSection(s, i, n) {
   ${stages || `<div class="do"><p class="do-label">${icon(PLACE[s.active].icon, 20)} ${s.who === 'Mia' ? 'Do this' : 'Watch Sam'} · ${s.locations || PLACE[s.active].name}</p><ol>${s.do.map(d => `<li>${fmt(d)}</li>`).join('')}</ol></div>`}
   <p class="why"><b>What changed:</b> ${fmt(s.why)}</p>
   ${s.watch ? `<p class="watch">${icon('warning', 20)} <span><b>Watch out:</b> ${fmt(s.watch)}</span></p>` : ''}
-  ${i === 4 ? '<p class="bridge">You can stop here. <a href="#step-14">Preview Mia’s AI review</a> or continue with Sam below. In Reading Python for Research, use the same comparison to check whether the year stayed at 2007.</p>' : ''}
+  ${i === 4 ? '<p class="bridge">You can stop here. <a href="#step-14">Preview Mia’s AI review</a> or continue with Sam below. In <a href="https://ningzhanglab.github.io/Python-for-Beginners/#read">Reading Python for Research (online)</a>, use the same comparison to check whether the year stayed at 2007.</p>' : ''}
 </div>
 <div class="board" data-order="folder desktop web">${['folder', 'desktop', 'web'].map(k => pane(k, s[k], k === s.active)).join('')}</div>
-${i === 13 ? '<p><a href="#step-5">Return to step 5</a> · <a href="' + REPO + '/blob/main/lessons/07-work-with-ai.md">Review a paper sentence in Lesson 7 (online)</a></p>' : ''}
+${i === 13 ? '<p><a href="#step-5">Return to step 5</a> · <a href="' + REPO + '/blob/main/lessons/07-work-with-ai.md#review-a-research-claim">Review a paper sentence in Lesson 7 (online)</a></p>' : ''}
 <p class="done-row"><button type="button" class="done-btn" data-done="${i + 1}" aria-pressed="false">Mark step ${i + 1} done</button>${i + 1 < n ? `<a class="next-link" href="#step-${i + 2}">Next: ${esc(story.steps[i + 1].title)} →</a>` : '<a class="next-link" href="#recap">See the whole story on one table →</a>'}</p>
 </section>`;
 }
@@ -167,6 +167,8 @@ ${topbar('guide', `<div class="progress" id="progress" hidden><span id="progress
   <p><b>On Mia’s computer</b> · History shows “Add wage change”.</p><p><b>On GitHub.com</b> · The wage line is missing. Mia hasn’t pushed it yet.</p></div></div>
   <h2 id="start">Getting Started</h2>
   <p>Read steps 1–5, then <a href="#step-14">preview an AI mistake</a>. Or follow all 16 steps in order. <a href="#more">Go Deeper</a> for the eight detailed lessons. Ticks are optional and stay in this browser.</p>
+  <p><a href="#step-3">Keep a first version</a> · <a href="#step-5">Find a change in History</a> · <a href="#step-14">Review AI changes</a></p>
+
   <div class="places">
     ${['folder', 'desktop', 'web'].map(k => `<div class="place place-${k}">${icon(PLACE[k].icon, 40)}<div><b>${PLACE[k].name}</b><span>${{ folder: 'The files on Mia’s computer. She edits them with her usual editor.', desktop: 'The app reads that same folder and shows edits and saved versions.', web: 'The online copy, where people review and accept changes.' }[k]}</span></div></div>`).join('')}
   </div>
@@ -205,6 +207,13 @@ ${body}
     ${extras.symptoms.filter(r => r.step).map(r => `<tr><td>${esc(r.see)}</td><td>${esc(r.means)}</td><td>${fmt(r.do)}</td></tr>`).join('')}
   </tbody></table></div>
   <p class="muted">Never click <b class="ui">Discard changes</b>, delete branches, or "force push" just to make a message go away.</p>
+</section>
+
+<section class="further" id="research-review">
+  <h2>From a paper to a safer edit</h2>
+  <p>Separate example from the country study. An assistant replaces “associated with” with “causes”. A clearer sentence can still overstate the evidence. Keep the comparison between countries and the year 2007. Rebuild the PDF and read the final wording.</p>
+  <p><a href="https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/07-work-with-ai.md#review-a-research-claim">Compare the original and revised sentences (online)</a> · <a href="#step-14">Return to Mia’s review</a></p>
+  <p>For your next AI task, copy this into a chat with a public example: “Show me the original and proposed sentences side by side. Keep the year and sample unchanged. Flag changes to causal claims.” Check the actual file yourself.</p>
 </section>
 
 <section class="further" id="more">
