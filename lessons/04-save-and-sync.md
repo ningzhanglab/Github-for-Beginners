@@ -1,7 +1,13 @@
 # Lesson 4: Save and sync every day
 
+GitHub for Research · [Go Deeper](README.md) / 4 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-5) (offline guide step 5) · [Help](cheat-sheet.md)
+
 > **You'll learn:** the two routines you'll use most: sending your changes up, and bringing other people's changes down.
 > **Time:** 10 minutes. **You need:** a published project from [Lesson 3](03-your-first-project.md).
+
+## Before you send anything
+
+Suppose the wage line appears in the editor but your coauthor cannot see it. Look in Changes for a saved edit, then History for the recorded version. Compare the same branch online. Only send commits you have reviewed and are allowed to share.
 
 ## Part A: Send your changes up
 
@@ -24,6 +30,8 @@
 <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
 
 **Do this:** open the project (**Repository → Open in** *your editor*, or **Show in Finder / Show in Explorer**), make your change, and save.
+
+**You'll see:** The saved file is listed in Changes on the selected branch.
 
 ### <img src="../assets/icons/changes.svg" width="36" height="36" alt=""> Step 3: Review your changes
 
@@ -57,6 +65,8 @@
 
 **Do this:** **Repository → View on GitHub**, then refresh.
 
+**You'll see:** The online file contains the line you sent. Check the branch if it differs.
+
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Still old? Check the branch selector on the website matches the branch you pushed.
 
 ## Part B: Bring other people's changes down
@@ -73,6 +83,8 @@ Your folder **does not update by itself**. When a coauthor, an AI assistant, or 
 
 **Do this:** look at **Changes**. If you have unfinished edits, commit them before you continue.
 
+**You'll see:** Only edits left out of the commit remain in Changes. Pause before switching if any are unfinished.
+
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Never click **Discard changes** just to make a message go away. It deletes unsaved work.
 
 ### <img src="../assets/icons/branch.svg" width="36" height="36" alt=""> Step 2: Choose the branch
@@ -80,6 +92,8 @@ Your folder **does not update by itself**. When a coauthor, an AI assistant, or 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
 **Do this:** **Current Branch → main** (or whichever branch changed).
+
+**You'll see:** Current Branch names the branch you intend to update.
 
 ### <img src="../assets/icons/fetch.svg" width="36" height="36" alt=""> Step 3: Fetch origin
 

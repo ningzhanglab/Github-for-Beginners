@@ -1,5 +1,7 @@
 # Lesson 8: Fix mistakes
 
+GitHub for Research · [Go Deeper](README.md) / 8 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-16) (offline guide step 16) · [Help](cheat-sheet.md)
+
 > **You'll learn:** how to undo safely at each stage, and what to check when something looks missing.
 > **Time:** 15 minutes. **Use it:** whenever something goes wrong.
 
@@ -17,7 +19,7 @@
 
 **Do this:** check **Current Repository**, **Current Branch**, the **Changes** tab and the **History** tab.
 
-**You'll see:** whether your change is unsaved (in Changes), committed (in History), pushed (no Push origin number), or merged (on GitHub.com).
+**You'll see:** saved but uncommitted edits in Changes and recorded versions in History. Check the same branch online to confirm upload and the proposal page to confirm a merge. An unsaved editor change may be invisible to Desktop.
 
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Many "lost" files are just on another branch. Switch back before assuming anything was deleted.
 

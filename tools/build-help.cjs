@@ -29,7 +29,7 @@ const SCRIPT = `(function () {
   q.addEventListener("input", run);
   document.getElementById("print").addEventListener("click", function () { window.print(); });
   var pre = (location.hash.match(/[?&]q=([^&]*)/) || [])[1];
-  if (pre) { q.value = decodeURIComponent(pre); run(); }
+  if (pre) { q.value = pre; try { q.value = decodeURIComponent(pre); } catch (_) {} run(); }
 })();`;
 
 function page({ esc, fmt, icon, sprite, topbar, REPO, extras }) {
@@ -47,7 +47,7 @@ function page({ esc, fmt, icon, sprite, topbar, REPO, extras }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Quick answers for GitHub Desktop beginners: what to do when something looks different, where to click for each task, and every GitHub word in plain English. Searchable and printable.">
-<meta property="og:title" content="GitHub for Beginners: Help">
+<meta property="og:title" content="GitHub for Research: Help">
 <meta property="og:description" content="Search quick answers: push rejected, files disappeared, undo a commit, merge conflicts, and every GitHub word in plain English.">
 <meta name="theme-color" content="#6a4cc2">
 <title>Help: quick answers for GitHub Desktop beginners</title>
@@ -59,7 +59,7 @@ ${sprite()}
 <a class="skip" href="#answers">Skip to the answers</a>
 ${topbar('help')}
 <main class="wrap">
-  <h1>Help: find what you need fast</h1>
+  <p>Ning Zhang Lab · GitHub for Research / Resources</p><h1>Resources · Find a quick answer</h1>
   <p class="lede">Type a word, or scroll. Each answer says what you’re probably seeing and which button to click. New to GitHub? <a href="index.html">Start with the guide</a>.</p>
 
   <div class="search" role="search">

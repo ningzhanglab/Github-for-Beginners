@@ -1,5 +1,7 @@
 # Lesson 6: Work with other people
 
+GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-7) (offline guide step 7) · [Help](cheat-sheet.md)
+
 > **You'll learn:** how to join a coauthor's project, write tasks as Issues, and get your work reviewed.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md), and a coauthor's project (or a friend willing to try).
 
@@ -35,11 +37,15 @@
 
 **Do this:** **Current Branch → New branch**, for example `docs/fix-variable-definitions`.
 
+**You'll see:** Current Branch reads docs/fix-variable-definitions.
+
 ### <img src="../assets/icons/edit.svg" width="36" height="36" alt=""> Step 4: Edit and save
 
 <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
 
 **Do this:** make your change in your editor and save.
+
+**You'll see:** Changes shows the saved edit in this project.
 
 ### <img src="../assets/icons/publish.svg" width="36" height="36" alt=""> Step 5: Commit and publish
 
@@ -47,19 +53,23 @@
 
 **Do this:** review **Changes**, click **Commit to** *your branch*, then **Publish branch**.
 
+**You'll see:** Your branch appears in the online branch selector.
+
 ### <img src="../assets/icons/pull-request.svg" width="36" height="36" alt=""> Step 6: Open a pull request and ask for a review
 
 <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> **On GitHub.com**
 
 **Do this:** **Preview Pull Request → Create pull request**. On the pull request page, use **Reviewers** on the right to request your teammate.
 
-**You'll see:** your teammate gets a notification.
+**You'll see:** the requested reviewer listed on the proposal. Notification settings vary.
 
 ### <img src="../assets/icons/review.svg" width="36" height="36" alt=""> Step 7: Your teammate comments
 
 <img src="../assets/icons/people.svg" width="20" height="20" alt=""> **Done by your teammate, on GitHub.com**
 
 **Do this:** nothing. Your teammate reads **Files changed** and comments, approves or requests changes.
+
+**You'll see:** Open Conversation for comments and Files changed for line notes.
 
 ### <img src="../assets/icons/push.svg" width="36" height="36" alt=""> Step 8: Fix and push again
 
@@ -75,11 +85,15 @@
 
 **Do this:** when you both agree, the owner clicks **Merge pull request**.
 
+**You'll see:** The proposal is marked Merged on GitHub.com.
+
 ### <img src="../assets/icons/pull.svg" width="36" height="36" alt=""> Step 10: Update your main
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
 **Do this:** **Current Branch → main**, **Fetch origin**, **Pull origin**.
+
+**You'll see:** History on main includes the accepted update.
 
 ## Write tasks as Issues
 
@@ -87,11 +101,13 @@
 
 <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> **On GitHub.com**
 
-Instead of an email saying "please fix the dataset", open the project's **Issues** tab, click **New issue**, and write:
+**Do this:** open the project's **Issues** tab, click **New issue**, and write:
 
 - **What's needed:** "Say whether the unemployment change is in percent or percentage points."
 - **Which files:** `draft_results.md` only.
 - **How we'll know it's done:** the table says "percentage points" and the arithmetic is shown.
+
+**You'll see:** The new Issue has a number you can refer to in the proposal.
 
 Everyone can see the task, discuss it in one place, and link the pull request that fixes it. **A real example:** [Issue #3](https://github.com/ningzhanglab/Github-for-Beginners/issues/3) led to [Pull Request #4](https://github.com/ningzhanglab/Github-for-Beginners/pull/4).
 

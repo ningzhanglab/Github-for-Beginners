@@ -67,8 +67,18 @@ const assert = require('node:assert/strict');
   // 4. The page works in a real browser.
   const outDir = path.join(root, 'artifacts');
   fs.mkdirSync(outDir, { recursive: true });
+  assert.equal(steps.length, 16);
+  assert.equal(story.acts.length, 4);
+  assert.deepEqual(steps[4].stages.map(row => row[0]), ['Save', 'Commit', 'Push']);
+  assert.equal(steps[3].active, 'desktop');
+  assert.equal(steps[2].web.view, 'none');
+  assert.deepEqual(steps[13].web.pr.files[1].lines.map(l => l.t.match(/[0-9]\.[0-9]%/)[0]), ['4.5%', '4.6%']);
+  assert.deepEqual(steps[14].web.pr.files.map(f => f.name), ['dictionary.md (new)']);
+  assert(html.includes('Follow a file through three places'));
+  console.log('Static guide checks passed');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await page.context().setOffline(true);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.join(root, 'index.html'));
@@ -126,7 +136,7 @@ const assert = require('node:assert/strict');
   assert((await page.locator('#tip').innerText()).length > 20, 'The pop-up should contain a definition');
   await page.keyboard.press('Escape');
   assert(await page.locator('#tip').isHidden(), 'Escape should close the pop-up');
-  assert.equal(await page.locator('#step-3 .term[data-term="commit"]').count() <= 1, true, 'Each word is explained once per step');
+  assert.equal(await page.locator('#step-3 .term[data-term="commit"]').count() === 1, true, 'Each word is explained once per step');
   assert.equal(await page.locator('.step b.ui .term, .step code .term').count(), 0, 'Button labels and file names are never turned into pop-ups');
 
   // The help page: search narrows the answers; "no match" appears; print and links work.
@@ -152,17 +162,18 @@ const assert = require('node:assert/strict');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('file://' + path.join(root, 'index.html'));
 
-  // Phones: no sideways scrolling; the active place comes first; the step menu works.
+  // Phones: no sideways scrolling; all steps use the same reading order; the step menu works.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('file://' + path.join(root, 'index.html#step-6'));
   await page.waitForTimeout(200);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 3);
   assert.equal(overflow, false, 'Sideways scrolling on a phone');
-  const firstPane = await page.evaluate(() => {
-    const panes = [...document.querySelectorAll('#step-6 .pane')];
-    return panes.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0].className;
-  });
-  assert(firstPane.includes('active'), 'On phones the active place should come first');
+  for (const board of await page.locator('.board').all()) {
+    const places = await board.evaluate(el => [...el.children]
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+      .map(p => p.classList[1]));
+    assert.deepEqual(places, ['pane-folder', 'pane-desktop', 'pane-web']);
+  }
   assert((await page.locator('#jumpLabel').innerText()).startsWith('Step 6 of'));
   await page.locator('.jump summary').click();
   await page.locator('.jump a[data-nav="step-12"]').click();
@@ -170,6 +181,40 @@ const assert = require('node:assert/strict');
   assert((await page.locator('#jumpLabel').innerText()).startsWith('Step 12 of'));
   await page.screenshot({ path: path.join(outDir, 'guide-mobile.png') });
 
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('file://' + path.join(root, 'index.html'));
+  await page.reload();
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    assert((await page.locator('#startBtn').boundingBox()).y < 844, 'Show the first action on entry');
+    for (const id of ['top', 'step-5', 'step-14']) {
+      await page.evaluate(id => document.getElementById(id).scrollIntoView(), id);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.screenshot({ path: path.join(outDir, id + '-' + width + '.png') });
+      if (id === 'step-14' && width !== 320) {
+        await page.locator('#step-14 .board').screenshot({ path: path.join(outDir, 'comparison-' + width + '.png') });
+      }
+    }
+  }
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.locator('#step-3 .term').first().scrollIntoViewIfNeeded();
+  await page.locator('#step-3 .term').first().focus();
+  assert(await page.locator('#tip').isVisible());
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#tip').isHidden());
+  await page.screenshot({ path: path.join(outDir, 'history-dark.png') });
+  // 1440 physical pixels at 200% browser zoom gives a 720 CSS pixel viewport.
+  await page.setViewportSize({ width: 720, height: 450 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Zoom overflow');
+  const plain = await browser.newPage({ javaScriptEnabled: false, offline: true });
+  await plain.goto('file://' + path.join(root, 'index.html'));
+  assert.equal(await plain.locator('section.step').count(), 16);
+  assert((await plain.locator('#step-14 .why').innerText()).includes('0.5 percentage points'));
+  await plain.close();
+  await page.goto('file://' + path.join(root, 'workflows.html#daily'));
+  await page.waitForURL('**/index.html#step-5');
   assert.deepEqual(errors, [], 'Browser errors: ' + errors.join(', '));
   console.log('PASS: ' + mdFiles.length + ' Markdown files with no broken links; ' + steps.length + ' story steps, each with three places and one highlighted; key moments, contents, progress, pop-up words, help-page search and phone layouts');
   await browser.close();

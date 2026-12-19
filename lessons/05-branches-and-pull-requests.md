@@ -1,5 +1,7 @@
 # Lesson 5: Branches and pull requests
 
+GitHub for Research · [Go Deeper](README.md) / 5 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-10) (offline guide step 10) · [Help](cheat-sheet.md)
+
 > **You'll learn:** how to try a change without touching the accepted version, then have it reviewed before it's accepted.
 > **Time:** 20 minutes. **You need:** your project from [Lesson 3](03-your-first-project.md).
 
@@ -48,13 +50,15 @@ new-controls
 
 **Do this:** make your change in your editor and save.
 
+**You'll see:** Changes lists your edit on the new branch. The online main still has the original text.
+
 ### <img src="../assets/icons/commit.svg" width="36" height="36" alt=""> Step 4: Commit to your branch
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
 **Do this:** review **Changes**, write a Summary, and click **Commit to robustness/new-controls**.
 
-**You'll see:** the button names your branch, not `main`. That's how you know `main` is safe.
+**You'll see:** the button names your branch, not `main`. That is where this commit goes. A branch does not restrict access. Check the branch again before each commit.
 
 ### <img src="../assets/icons/publish.svg" width="36" height="36" alt=""> Step 5: Publish the branch
 

@@ -1,5 +1,9 @@
 # One-page cheat sheet
 
+GitHub for Research · Resources · [All lessons](README.md) · [Course home](../README.md)
+
+**Missing an edit?** Check the folder and branch, Changes for saved work, History for a recorded version, then Files changed for a remote proposal. Copy anything you need before discarding edits.
+
 Print this or keep it open. The icon colour tells you where: <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> your folder, <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> GitHub Desktop, <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> GitHub.com.
 
 ## I want to…

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#142b43">
+<meta name="theme-color" content="#192C2A">
 <meta name="description" content="An interactive, no-terminal GitHub Desktop course for absolute beginners. Practice creating a repository, editing, committing, publishing, and reviewing AI changes.">
-<title>GitHub, Made Simple — Interactive Beginner Course</title>
+<title>GitHub for Research — Interactive Beginner Course</title>
 <style>
 :root{--ink:#172d46;--muted:#607086;--paper:#f7f9fc;--white:#fff;--line:#dce5ef;--blue:#315ed6;--blue-soft:#ebf1ff;--green:#17795e;--green-soft:#e7f6ef;--gold:#e9b45c;--gold-soft:#fff5e1;--red:#ae3e52;--red-soft:#fff0f1;--shadow:0 18px 55px rgba(19,44,82,.075);--radius:19px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.58}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--blue)}:focus-visible{outline:3px solid #f1b95b;outline-offset:3px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(35px,4vw,61px);line-height:1.08;letter-spacing:-.048em}h2{font-size:clamp(27px,3vw,39px);line-height:1.13;letter-spacing:-.035em}h3{font-size:21px;line-height:1.25;margin-bottom:9px}p{color:#485d75}small,.subtle{color:var(--muted)}.skip{position:absolute;left:-999px;top:0;background:var(--white);padding:12px;z-index:30}.skip:focus{left:10px}
@@ -47,13 +47,21 @@
 .takeaway strong{display:block;color:#176749;margin-bottom:2px}
 .extra-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 2px}
 @media(max-width:760px){.launch-panel{padding:20px}.launch-panel .actions{display:grid;grid-template-columns:1fr}.launch-panel .button{width:100%}.practice-toolbar .aside-note{margin-left:0;width:100%}}
+
+:root{--ink:#192C2A;--muted:#465C58;--paper:#FAFAF7;--line:#D5DEDB;--blue:#21645A;--blue-soft:#edf3ef;--radius:8px}
+body{font:1.125rem/1.65 "Source Sans 3",system-ui,sans-serif;overflow-wrap:anywhere}
+.shell{max-width:1248px}.sidebar{background:#192C2A}.hero h1{font-size:2.5rem}
+h2{font-size:1.75rem}code,pre,textarea{font:1rem/1.55 "JetBrains Mono",monospace}
+button{min-height:44px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1756A9;outline-offset:3px}
+@media(max-width:767px){.hero h1{font-size:1.875rem}.topbar{flex-wrap:wrap}}
 </style>
 </head>
 <body>
+<noscript>Practice needs JavaScript. <a href="index.html#step-1">Read the illustrated guide instead</a>.</noscript>
 <a class="skip" href="#main">Skip to lesson</a>
 <div class="shell">
 <aside class="sidebar" aria-label="Course lessons">
-  <a class="brand" href="#lesson-1"><span class="brand-mark">↗</span><span><strong>GitHub, Made Simple</strong><small>A course for first-timers</small></span></a>
+  <a class="brand" href="#lesson-1"><span class="brand-mark">↗</span><span><strong>GitHub for Research</strong><small>Practice simulator</small></span></a>
   <div class="side-label">YOUR LEARNING PATH</div>
   <nav id="lessonNav" class="lesson-nav" aria-label="Lessons">
     <button class="nav-btn active" data-go="0"><span class="nav-num">01</span><span>Why GitHub?</span></button>
@@ -66,7 +74,7 @@
   <div class="side-bottom"><strong id="progressLabel">1 of 6 lessons opened</strong><div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressBar"></div></div><span>Self-paced · about 20 minutes</span><p><a href="index.html">The full guide</a></p><p><a href="https://docs.github.com/en/desktop" target="_blank" rel="noopener">Official Desktop help ↗</a></p></div>
 </aside>
 <main class="content" id="main">
-  <div class="topbar"><span class="eyebrow">BEGINNER COURSE · NO TERMINAL</span><div class="topbar-right"><a class="pill" href="index.html" style="text-decoration:none">Guide</a><a class="pill" href="help.html" style="text-decoration:none">Help</a><span class="pill">Interactive practice · safe simulation</span><button class="restart" id="resetCourse">↻ Reset course</button></div></div>
+  <div class="topbar"><span class="eyebrow">GitHub for Research · Optional practice</span><div class="topbar-right"><a class="pill" href="index.html" style="text-decoration:none">Guide</a><a class="pill" href="help.html" style="text-decoration:none">Help</a><span class="pill">Interactive practice · safe simulation</span><button class="restart" id="resetCourse">↻ Reset course</button></div></div>
 
   <section class="chapter active" id="chapter-0" aria-labelledby="title-0">
     <div class="hero"><div class="kicker">✦ LESSON 01 · THE BIG PICTURE</div><h1 id="title-0">Never lose track of <span class="highlight">your work again.</span></h1><p>Imagine having five versions of the same paper. GitHub helps you see which changes were saved and what is different — even if you've never written code.</p></div>
@@ -117,7 +125,7 @@
 
   <section class="chapter" id="chapter-4" aria-labelledby="title-4">
     <div class="hero"><div class="kicker">✦ LESSON 05 · AI AS A CONTRIBUTOR</div><h1 id="title-4">Let AI help. <span class="highlight">You still approve.</span></h1><p>AI can draft explanations and propose file changes. The important part is making the task small and checking what it changed.</p></div>
-    <div class="card"><h3>Where is your AI assistant working?</h3><div class="agent-mode"><button class="mode active" data-mode="local">💻 My computer</button><button class="mode" data-mode="cloud">☁️ On GitHub</button><button class="mode" data-mode="chat">💬 Only in chat</button></div><div id="agentModeText" class="agent-context" aria-live="polite"></div><div class="mini-label">A COPY-READY AGENT INSTRUCTION</div><div class="prompt-box" id="agentPrompt">Explain the columns in my sample economics dataset. Only edit the data dictionary on a separate branch. Do not change the CSV, publish secrets, or merge anything. Report the files changed and what you checked. If you cannot edit the repository, return a draft instead.</div><div class="actions"><button class="button secondary small" id="copyPrompt">Copy the instruction</button><span class="helper" id="copyStatus" role="status"></span></div></div>
+    <div class="card"><h3>Where is your AI assistant working?</h3><p>This exercise uses data_dictionary.md. Mia’s illustrated guide uses dictionary.md. Check the requested name each time. A chat reply alone changes no files.</p><h3>Choose a work location</h3><div class="agent-mode"><button class="mode active" data-mode="local">💻 My computer</button><button class="mode" data-mode="cloud">☁️ On GitHub</button><button class="mode" data-mode="chat">💬 Only in chat</button></div><div id="agentModeText" class="agent-context" aria-live="polite"></div><div class="mini-label">A COPY-READY AGENT INSTRUCTION</div><div class="prompt-box" id="agentPrompt">Explain the columns in my sample economics dataset. Only edit the data dictionary on a separate branch. Do not change the CSV, publish secrets, or merge anything. Report the files changed and what you checked. If you cannot edit the repository, return a draft instead.</div><div class="actions"><button class="button secondary small" id="copyPrompt">Copy the instruction</button><span class="helper" id="copyStatus" role="status"></span></div></div>
     <div class="takeaway"><span aria-hidden="true">💡</span><div><strong>Before accepting AI work:</strong> Compare the actual files and lines changed. A completion message alone isn't proof.</div></div>
     <div class="card section-space"><span class="mini-label">A TINY INTERACTIVE REVIEW EXERCISE</span><h3>An agent says “Done.” What should you do?</h3><p>It was asked to explain the dataset columns. Examine the *actual proposed file changes* below. Would you accept this work?</p><div id="agentReview" class="review-area" aria-live="polite"></div></div>
   </section>
@@ -262,7 +270,13 @@ function renderReview(){var b=$id('agentReview');
 function renderGlossary(q){q=(q||'').toLowerCase().trim();var hits=terms.filter(function(item){return (item[0]+' '+item[1]).toLowerCase().includes(q)});$id('glossary').innerHTML=hits.length?hits.map(function(item){return '<div class="term"><strong>'+e(item[0])+'</strong><p>'+e(item[1])+'</p></div>'}).join(''):'<p>No matching term. Try another word.</p>'}
 $id('termSearch').addEventListener('input',function(){renderGlossary(this.value)});
 $id('checkQuiz').addEventListener('click',function(){var selected=document.querySelector('input[name="quiz"]:checked');if(!selected){status('quizResponse','Choose an answer first.');return}if(selected.value==='b'){status('quizResponse','Correct! Review the exact changes before accepting AI work.');$id('quizResponse').style.color='#17795e'}else{status('quizResponse','Try again. An agent’s “done” message is not proof of correctness.');$id('quizResponse').style.color='#ad3c52'}});
-renderCollab(0);renderMode();renderReview();renderGlossary('');renderSim();goto(current);
+renderCollab(0);renderMode();renderReview();renderGlossary('');renderSim();
+function openLesson() {
+  var target = /^#lesson-([1-6])$/.exec(location.hash);
+  goto(target ? Number(target[1]) - 1 : current);
+}
+window.addEventListener('hashchange', openLesson);
+openLesson();
 })();
 </script>
 </body>

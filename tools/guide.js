@@ -15,8 +15,8 @@
       if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
     });
     if (label) {
-      if (!sec) label.textContent = "All " + total + " steps";
-      else label.textContent = "Step " + sec.getAttribute("data-step") + " of " + total + ": " + sec.querySelector("h3").textContent;
+      if (!sec) label.textContent = "All steps";
+      else label.textContent = "Step " + sec.getAttribute("data-step") + " of " + total;
     }
   }
   function onScroll() {
@@ -145,9 +145,9 @@
   document.addEventListener("focusout", function (e) { if (e.target.closest && e.target.closest(".term")) hideTip(); });
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest(".term");
-    if (t) { if (tipFor === t && !tip.hidden) hideTip(); else showTip(t); } else hideTip();
+    if (t) { showTip(t); } else hideTip();
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hideTip(); if (jump && jump.open) { jump.open = false; label.focus(); } } });
   window.addEventListener("scroll", function () { if (tipFor && Math.abs(window.scrollY - tipY) > 60) hideTip(); }, { passive: true });
 
   if (jump) jump.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) jump.open = false; });

@@ -1,5 +1,9 @@
 # Practise everything
 
+GitHub for Research · Resources · [All lessons](README.md) · [Course home](../README.md)
+
+Read the **Done when** lines for example outcomes. All labs are optional. With no account, compare the two proposed files in [step 14](https://ningzhanglab.github.io/Github-for-Beginners/#step-14). Keep the dictionary and request restoration of the 4.5% row.
+
 > **Four short labs** that repeat the lessons with your own hands. Use **your own practice project** (from [Lesson 3](03-your-first-project.md)) and nothing private.
 
 ## Warm-up: inspect a real example (no clicking needed)

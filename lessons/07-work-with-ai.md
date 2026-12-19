@@ -1,11 +1,15 @@
 # Lesson 7: Work with an AI assistant
 
+GitHub for Research · [Go Deeper](README.md) / 7 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-14) (offline guide step 14) · [Help](cheat-sheet.md)
+
 > **You'll learn:** how to let an AI assistant help with your project while you stay in control of what's accepted.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md) (branches and pull requests).
 
 ## The one idea
 
 **The AI proposes; you review; you decide.** Treat an AI assistant like a new coauthor: give it a small, clear task, keep its work on a separate branch, and read every change before you accept it.
+
+Mia’s story calls the file `dictionary.md`. This separate practice project uses `data_dictionary.md`. Check the exact path named in each task. Use only approved practice files. If you arrive from LaTeX, [read the claim example](#review-a-research-claim) first.
 
 ## Which kind of assistant do you have?
 
@@ -31,13 +35,15 @@ Not sure? Ask it: "Can you edit files in my project, and where?" If it can't sho
 
 **Do this:** pull the latest `main`, then **Current Branch → New branch**, for example `agent/data-dictionary`.
 
-**You'll see:** `main` is now protected from the AI's edits.
+**You'll see:** the new name under Current Branch. This separates commits but does not restrict what a tool can access. Verify the folder and branch before allowing edits.
 
 ### <img src="../assets/icons/open-folder.svg" width="36" height="36" alt=""> Step 2: Point the AI at the exact folder and give a small task
 
 <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
 
 **Do this:** use **Repository → Show in Finder / Show in Explorer** to find the folder, and open that same folder in your AI tool. Then give it a task with clear limits (see the instruction to copy, below).
+
+**You'll see:** The folder name and selected branch match your request.
 
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Ask the AI to tell you its folder and branch before it edits. If it names a different folder, stop: it's working on another copy.
 
@@ -47,13 +53,15 @@ Not sure? Ask it: "Can you edit files in my project, and where?" If it can't sho
 
 **Do this:** let it work. Ask it **not** to commit or push, so you can review first.
 
+**You'll see:** For an uncommitted local edit, Changes lists the affected paths.
+
 ### <img src="../assets/icons/changes.svg" width="36" height="36" alt=""> Step 4: Review every change
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
 **Do this:** open **Changes** and click through every file.
 
-**You'll see:** only the files you allowed.
+**You'll see:** the actual file list. Stop if even one path falls outside your request.
 
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Look for deleted files, renamed files, changed data, or numbers it invented. If the AI already committed, look in **History** instead.
 
@@ -63,6 +71,8 @@ Not sure? Ask it: "Can you edit files in my project, and where?" If it can't sho
 
 **Do this:** open the edited file and read it. Recheck any numbers and click any links.
 
+**You'll see:** The saved document opens and its definitions match the original units.
+
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** "Done" from an AI is a claim, not proof.
 
 ### <img src="../assets/icons/publish.svg" width="36" height="36" alt=""> Step 6: Commit, publish, and accept through a pull request
@@ -70,6 +80,8 @@ Not sure? Ask it: "Can you edit files in my project, and where?" If it can't sho
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
 **Do this:** **Commit to agent/data-dictionary**, **Publish branch**, then **Preview Pull Request → Create pull request**. Read **Files changed** once more, merge, and pull `main` (as in [Lesson 5](05-branches-and-pull-requests.md)).
+
+**You'll see:** After merging and pulling, the reviewed dictionary is on local main.
 
 ## Part B: An assistant that works on GitHub.com
 
@@ -85,11 +97,15 @@ Some assistants connect to GitHub and open pull requests by themselves. What's a
 
 **Do this:** **Issues → New issue**. Describe one goal, which files it may change, what it must not change (for example the data file and `main`), and how you'll check the result.
 
+**You'll see:** The Issue has a number and states the permitted files.
+
 ### <img src="../assets/icons/ai.svg" width="36" height="36" alt=""> Step 2: The AI opens a pull request
 
 <img src="../assets/icons/ai.svg" width="20" height="20" alt=""> **Done by the AI assistant**
 
 **Do this:** assign the Issue to the AI if your service supports that, or ask your connected assistant to work on a new branch and open a **draft pull request**.
+
+**You'll see:** If successful, the assistant gives a link to a proposal on the intended project.
 
 > <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Never ask an AI to merge its own work or to change `main` directly.
 
@@ -99,7 +115,9 @@ Some assistants connect to GitHub and open pull requests by themselves. What's a
 
 **Do this:** open **Pull requests**, find it, and read **Files changed** for every file.
 
-> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** No pull request link means nothing to review yet, whatever the chat says.
+**You'll see:** The base branch, proposed branch and every affected file are visible.
+
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** If there is no link, check the project’s Pull requests list and branch before assuming a proposal exists.
 
 ### <img src="../assets/icons/branch.svg" width="36" height="36" alt=""> Step 4: Look at it on your computer (optional)
 
@@ -107,17 +125,23 @@ Some assistants connect to GitHub and open pull requests by themselves. What's a
 
 **Do this:** in Desktop, **Current Branch → Pull Requests**, pick the AI's pull request, and open the files in your editor.
 
+**You'll see:** Desktop shows the proposal branch. Opening it locally does not merge it.
+
 ### <img src="../assets/icons/merge.svg" width="36" height="36" alt=""> Step 5: Ask for fixes, or merge
 
 <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> **On GitHub.com**
 
 **Do this:** comment with exact file names and what to change. When it's right, **Merge pull request**.
 
+**You'll see:** A requested revision stays open. A successful merge is marked Merged.
+
 ### <img src="../assets/icons/pull.svg" width="36" height="36" alt=""> Step 6: Update your folder
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
-**Do this:** **Current Branch → main**, **Fetch origin**, **Pull origin**. The AI's work never appears in your folder until you pull.
+**Do this:** **Current Branch → main**, **Fetch origin**, **Pull origin**. Check that local main now includes the accepted work.
+
+**You'll see:** The accepted version appears in History on main.
 
 ## Part C: A chat-only assistant
 
@@ -126,6 +150,8 @@ Some assistants connect to GitHub and open pull requests by themselves. What's a
 <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
 
 **Do this:** ask for the text, paste it into your file, save, then review it in Desktop's **Changes** and commit it yourself, exactly as in [Lesson 4](04-save-and-sync.md).
+
+**You'll see:** The pasted edit appears in Changes after saving and in History after committing.
 
 ## An instruction you can copy
 
@@ -146,6 +172,32 @@ More ready-made instructions: [AI prompt library](ai-prompts.md).
 ## A real example
 
 In this repository, [Issue #3](https://github.com/ningzhanglab/Github-for-Beginners/issues/3) asked for variable definitions and a check of two calculations in a made-up economics dataset. An AI assistant (ChatGPT, using authorized GitHub tools) opened [Pull Request #4](https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files), which a human reviewed and merged. Notice in **Files changed** that four documentation files changed and the data file did not, and that the results describe 5.0% → 4.5% as **0.5 percentage points**, not 0.5%.
+
+## Review a research claim
+
+### <img src="../assets/icons/review.svg" width="36" height="36" alt=""> Compare the evidence with the edit
+
+<img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
+
+**Do this:** read your original `.tex` sentence beside the proposed wording. Without a file or a real proposal, use this separate teaching example from the income and life expectancy report.
+
+| Version | Sentence |
+|---|---|
+| Original | Higher GDP per person is associated with longer life expectancy in this sample. |
+| Suggested by AI (simulation) | Higher income causes people to live longer. |
+| Reviewed | In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy. |
+
+**You'll see:** “causes” replaces an association, “people” switches from countries to individuals, and the sample limit disappears. The figure compares 142 countries in 2007 with equal weight. It cannot establish individual effects or causality.
+
+### <img src="../assets/icons/check.svg" width="36" height="36" alt=""> Verify the accepted wording
+
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
+
+**Do this:** for local edits read Changes, or select the commit in History. For a real remote proposal use Files changed on GitHub.com. Ask for the sample and association to be restored. Check the revised source, compile again in your LaTeX tool and reopen the PDF beside the original figure.
+
+**You'll see:** the sentence, caption and figure agree on the year and country comparison. Inspect PDFs visually. Complex notebooks and PDFs may not show a useful line comparison.
+
+You can stop with this decision. For help framing the next request, revisit the evidence checks in *AI as Your Research Assistant*.
 
 ## Check yourself
 

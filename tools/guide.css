@@ -184,13 +184,13 @@ td:first-child:has(> .ic:only-child){width:44px}
 @media (max-width:900px){
   .board{grid-template-columns:1fr}
   .pane{opacity:1}
-  .pane.active{order:-1}
+
   .places,.cast,.rule-grid,.further-grid{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   body{font-size:16.5px}
   .frame,.bar{padding:0 14px}
-  .brand span{display:none}
+
   .step-num{font-size:36px}
   .story{font-size:17px}
 }
@@ -294,3 +294,89 @@ tr[hidden]{display:none}
   .help-page a{text-decoration:none}
   .rule-first{break-inside:avoid}
 }
+
+/* Research Tools v1.0.0. Keep the place and diff palettes separate. */
+:root{--bg:#FAFAF7;--panel:#fff;--ink:#192C2A;--muted:#465C58;--action:#21645A;--on:#fff;--rule:#D5DEDB;--focus:#1756A9;--soft:#edf3ef;--soft2:#f7f9f8;--r:8px;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#12201F;--panel:#1B2B29;--ink:#F1F6F4;--muted:#BDD0CA;--action:#8ADBC6;--on:#12201F;--rule:#405451;--focus:#F4C96B;--soft:#243c38;--soft2:#182724}
+}
+body{font:1.125rem/1.65 "Source Sans 3",system-ui,sans-serif;overflow-wrap:anywhere}
+main p{max-width:72ch}
+main a:not(.goal,.button),.top-links a{color:var(--action);text-decoration:underline;text-underline-offset:4px}
+.frame,.wrap{max-width:1248px;padding-inline:32px}
+.frame{grid-template-columns:224px minmax(0,1fr);gap:24px}
+.intro,.step-text{max-width:none}
+.intro h1,.help-page h1{font-size:2.5rem;line-height:1.15;margin-bottom:24px}
+main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-height:1.2}
+.series{color:var(--action);font-size:1rem;font-weight:700;letter-spacing:.04em}
+.opening,.state-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.sample,.stage,.bridge{border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:24px}
+.sample .code{font-size:1rem;margin:16px 0;background:var(--bg)}
+.sample p,.sample b,.muted,.how,.place span,.cast p,.goal span,.goal b,.kicker,.nav ol a,.nav-act>a,.top-links a,.step .pane,.pane :is(.file,.code,.doc-name,.pane-head,.seg b,.seg small,.tabs,.chg,.field,.cbtn,.latest,.comment,.pr-meta,.url,.pill,.status,.repo-meta,.history li),code,table,th,#tip,.done-btn,.jump summary{font-size:1rem}
+.sample p:last-child,.stage p:last-child{margin-bottom:0}
+.sample,.goal span,.goal,.place,.state-row>div,.pane,.step-text,.seg,.start>*{min-width:0}
+.opening{align-items:center;margin-bottom:48px}
+.opening h2{margin-top:0}
+.start{margin:24px 0 0}
+.start .button,.start .button.continue,.done-btn[aria-pressed=true]{background:var(--action);color:var(--on);border-radius:8px;white-space:normal}
+.top-links a,.nav ol a,.done-btn,.next-link,.before summary,.jump summary{min-height:44px;align-content:center}
+.stage{margin:16px 0}
+.stage h4{margin:0}
+.state-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.state-row>div{border-top:4px solid var(--c);padding-top:8px;font-size:1rem}
+.state-row strong{display:block}
+.bridge{border-left:4px solid var(--action)}
+.pane{opacity:1}
+.pane .app-bar{grid-template-columns:1fr 1fr}
+.pane .seg.btn{grid-column:1/-1}
+.pane .seg.btn small{display:none}
+.pane .seg b,.pane .seg small,.pane .field,.pane .cbtn,.pane .url,.pane .tabs,.pane .file{white-space:normal;overflow-wrap:anywhere}
+.commit-box,.tabs,.done-row,.history li,.files{flex-wrap:wrap}
+.goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.search input{border-color:var(--muted)}
+@media(max-width:1240px){
+  .bar{gap:8px;padding-inline:16px}
+  .jump summary{max-width:22vw}
+  .meter{display:none}
+}
+@media(max-width:1023px){
+  .opening,.board,.state-row,.places,.cast{grid-template-columns:1fr}
+  .bar{flex-wrap:wrap;align-content:center;justify-content:space-between}
+  .top-links,.help-page .top-links{display:flex;order:5;flex:0 0 100%;justify-content:space-between;margin:0;gap:4px}
+  .top-links a,.help-page .top-links a{padding:6px 0;font-size:1rem}
+  :root{--bar:116px}
+  .jump summary{max-width:40vw}
+}
+@media(max-width:767px){
+  .frame,.wrap{padding-inline:16px}
+  .intro h1,.help-page h1{font-size:1.875rem}
+  .brand span{display:inline}
+  .brand .ic,.progress .meter{display:none}
+  .brand{font-size:1rem}
+  .step .story{font-size:1.125rem}
+  .goals{grid-template-columns:1fr}
+  .bar{gap:4px}
+  .sample,.stage,.bridge,.start .button{padding:16px}
+  .jump summary{max-width:34vw;padding:8px}
+  .progress{order:4}
+  .step-head{flex-wrap:wrap}
+}
+@media(max-width:560px){
+  :root{--bar:112px}
+  .bar:has(.progress:not([hidden])){height:auto;min-height:var(--bar)}
+  .start .button{font-size:1rem;padding:12px;text-align:center}
+  .opening{gap:24px}
+  .series{margin:0 0 8px}
+  .intro h1{margin-bottom:16px}
+  .bar .progress{flex-basis:100%}
+  .top-links,.help-page .top-links{flex-wrap:wrap}
+  .top-links a,.help-page .top-links a{font-size:1rem;letter-spacing:-.025em}
+  .step-head .ic{width:32px;height:32px}
+}
+@media(max-width:360px){
+  :root{--bar:148px}
+  .brand{font-size:1rem}
+  .jump summary{max-width:96px;padding-inline:4px;font-size:.9375rem}
+  .top-links,.help-page .top-links{justify-content:flex-start;column-gap:16px}
+}
+@media print{.bar,.done-btn{display:none}}

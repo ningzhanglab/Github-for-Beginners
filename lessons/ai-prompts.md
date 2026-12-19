@@ -1,5 +1,9 @@
 # AI prompt library
 
+GitHub for Research · Resources · [All lessons](README.md) · [Course home](../README.md)
+
+For chat only, use fictional text: “Suggest a clearer sentence. Preserve the year, sample and association. List any uncertainty. Return text only.” Review it before pasting.
+
 Ready-made instructions for working with an AI assistant on a GitHub project. Replace the words in `CAPITALS`. These are templates, not guarantees: what an assistant can actually do depends on the product and the access you give it. New to this? Read [Lesson 7](07-work-with-ai.md) first.
 
 ## <img src="../assets/icons/review.svg" width="20" height="20" alt=""> 1. Look first, change nothing
@@ -14,7 +18,7 @@ Ready-made instructions for working with an AI assistant on a GitHub project. Re
 
 > Work in `OWNER/REPO` on a new branch `agent/TASK`. Goal: `ONE-SENTENCE OUTCOME`. Only edit `FILES`. Do **not** change `main`, delete other files, or change settings. Keep existing useful content. Tell me exactly which files you changed and what you checked. **Do not merge.** If you can't edit the repository, give me a complete draft to paste.
 
-## <img src="../assets/icons/open-folder.svg" width="20" height="20" alt=""> 3. Edit my local folder, but let me review before saving
+## <img src="../assets/icons/open-folder.svg" width="20" height="20" alt=""> 3. Edit my local folder, but let me review before committing
 
 **Use when:** the assistant can edit files on your computer.
 

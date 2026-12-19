@@ -34,8 +34,8 @@ function sprite() {
 function topbar(current, middle = '') {
   const link = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="bar">
-  <a class="brand" href="${current === 'guide' ? '#top' : 'index.html'}">${icon('branch', 28)}<span>GitHub for Beginners</span></a>
-  <nav class="top-links" aria-label="Site">${link('index.html', 'Guide', 'guide')}${link('course.html', 'Practice', 'practice')}${link('help.html', 'Help', 'help')}${link(REPO + '/blob/main/lessons/README.md', 'Lessons', 'lessons')}</nav>
+  <a class="brand" href="${current === 'guide' ? '#top' : 'index.html'}">${icon('branch', 28)}<span>GitHub for Research</span></a>
+  <nav class="top-links" aria-label="Site">${link(current === 'guide' ? '#start' : 'index.html#start', 'Getting Started', 'guide')}${link(current === 'guide' ? '#more' : 'index.html#more', 'Go Deeper', 'lessons')}${link('help.html', 'Resources', 'help')}</nav>
   ${middle}
 </header>`;
 }
@@ -100,19 +100,23 @@ function pane(kind, data, active) {
 
 // ---- Page ----------------------------------------------------------------
 function stepSection(s, i, n) {
-  const order = s.active === 'folder' ? ['folder', 'desktop', 'web'] : s.active === 'web' ? ['web', 'folder', 'desktop'] : ['desktop', 'folder', 'web'];
+  const stages = (s.stages || []).map(([action, ...states], index) =>
+    `<div class="stage"><h4>${index + 1}. ${action}</h4><p>${fmt(s.do[index])}</p><div class="state-row">${states.map((state, j) =>
+      `<div class="place-${['folder','desktop','web'][j]}"><strong>${PLACE[['folder','desktop','web'][j]].name}</strong>${esc(state)}</div>`).join('')}</div></div>`).join('');
   const who = s.who === 'Mia' ? '' : `<span class="who">${icon(s.who === 'Sam' ? 'people' : 'ai', 20)}${esc(s.who)} does this</span>`;
   return `<section class="step" id="step-${i + 1}" data-step="${i + 1}" aria-labelledby="step-${i + 1}-title">
 <div class="step-text">
-  <header class="step-head"><span class="step-num">${i + 1}</span>${icon(s.icon, 44)}<div><p class="kicker">Step ${i + 1} of ${n}</p><h3 id="step-${i + 1}-title">${esc(s.title)}</h3></div></header>
+  <header class="step-head"><span class="step-num">${i + 1}</span>${icon(s.icon, 44)}<div><p class="kicker">GitHub for Research / Getting Started · Step ${i + 1} of ${n}</p><h3 id="step-${i + 1}-title">${esc(s.title)}</h3></div></header>
   ${who}
   <p class="story">${fmt(s.story)}</p>
-  <div class="do"><p class="do-label">${icon(PLACE[s.active].icon, 20)} Do this, in ${s.active === 'folder' ? 'your folder' : PLACE[s.active].name}</p><ol>${s.do.map(d => `<li>${fmt(d)}</li>`).join('')}</ol></div>
+  ${stages || `<div class="do"><p class="do-label">${icon(PLACE[s.active].icon, 20)} ${s.who === 'Mia' ? 'Do this' : 'Watch Sam'} · ${s.locations || PLACE[s.active].name}</p><ol>${s.do.map(d => `<li>${fmt(d)}</li>`).join('')}</ol></div>`}
   <p class="why"><b>What changed:</b> ${fmt(s.why)}</p>
   ${s.watch ? `<p class="watch">${icon('warning', 20)} <span><b>Watch out:</b> ${fmt(s.watch)}</span></p>` : ''}
-  <p class="done-row"><button type="button" class="done-btn" data-done="${i + 1}" aria-pressed="false">Mark step ${i + 1} done</button>${i + 1 < n ? `<a class="next-link" href="#step-${i + 2}">Next: ${esc(story.steps[i + 1].title)} →</a>` : '<a class="next-link" href="#recap">See the whole story on one table →</a>'}</p>
+  ${i === 4 ? '<p class="bridge">You can stop here. <a href="#step-14">Preview Mia’s AI review</a> or continue with Sam below. In Reading Python for Research, use the same comparison to check whether the year stayed at 2007.</p>' : ''}
 </div>
-<div class="board" data-order="${order.join(' ')}">${['folder', 'desktop', 'web'].map(k => pane(k, s[k], k === s.active)).join('')}</div>
+<div class="board" data-order="folder desktop web">${['folder', 'desktop', 'web'].map(k => pane(k, s[k], k === s.active)).join('')}</div>
+${i === 13 ? '<p><a href="#step-5">Return to step 5</a> · <a href="' + REPO + '/blob/main/lessons/07-work-with-ai.md">Review a paper sentence in Lesson 7 (online)</a></p>' : ''}
+<p class="done-row"><button type="button" class="done-btn" data-done="${i + 1}" aria-pressed="false">Mark step ${i + 1} done</button>${i + 1 < n ? `<a class="next-link" href="#step-${i + 2}">Next: ${esc(story.steps[i + 1].title)} →</a>` : '<a class="next-link" href="#recap">See the whole story on one table →</a>'}</p>
 </section>`;
 }
 
@@ -136,10 +140,10 @@ function page() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Learn GitHub by following one small project from start to finish. Every step shows your folder, GitHub Desktop and GitHub.com side by side. No coding, no terminal.">
-<meta property="og:title" content="GitHub for Beginners">
+<meta property="og:title" content="GitHub for Research">
 <meta property="og:description" content="No coding, no terminal: learn GitHub Desktop by following one small project. Pick what you need, or start at step 1.">
 <meta name="theme-color" content="#6a4cc2">
-<title>GitHub for Beginners: follow one project from start to finish</title>
+<title>GitHub for Research: follow one project from start to finish</title>
 <link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'assets/icons/branch.svg')).toString('base64')}">
 <style>${css}</style>
 </head>
@@ -147,24 +151,29 @@ function page() {
 ${sprite()}
 <a class="skip" href="#story">Skip to the story</a>
 ${topbar('guide', `<div class="progress" id="progress" hidden><span id="progressText"></span><span class="meter" aria-hidden="true"><i id="progressFill"></i></span></div>
-  <details class="jump"><summary id="jumpLabel">All ${n} steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="${REPO}/blob/main/lessons/README.md">Lessons</a></li>${navSteps}</ol></nav></details>`)}
+  <details class="jump"><summary id="jumpLabel">All steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="help.html">Help</a><a href="${REPO}/blob/main/lessons/README.md">Lessons</a></li>${navSteps}</ol></nav></details>`)}
 
 <div class="frame">
 <nav class="side" aria-label="All steps"><ol class="nav">${navSteps}</ol></nav>
 <main>
 <section class="intro">
-  <h1>Learn GitHub by following one small project</h1>
-  <p class="lede">Watch Mia keep her research notes in GitHub, from creating the project to working with a coauthor and an AI assistant. Every step shows what happens in all three places, so you can see exactly what changed and where.</p>
-  <p class="start"><a class="button" id="startBtn" href="#step-1">Start at step 1</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a><span class="muted">${n} steps, about 30 minutes to read. Steps 1 to 5 are all you need for personal work.</span></p>
-  <h2 class="goals-title" id="goals">Or jump to what you need</h2>
-  <div class="goals">${extras.goals.map(g => `<a class="goal" href="${g.href || '#step-' + g.step}">${icon(g.icon, 36)}<span><b>${esc(g.title)}</b>${esc(g.hint)}</span></a>`).join('')}</div>
+  <p class="series">Ning Zhang Lab &nbsp; / &nbsp; Research Tools</p>
+  <h1>GitHub for Research</h1>
+  <div class="opening"><div><h2>Three drafts of your paper. Which one did your coauthor get?</h2>
+  <p>Follow Mia’s wage study. Her computer shows a new result. The online copy still shows yesterday’s note.</p>
+  <p class="muted">Fictional example. No sign-in, installation or changes to your files.</p>
+  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p></div>
+  <div class="sample"><b>wage-study / notes.md</b>${codeLines(story.steps[4].folder.doc.lines)}
+  <p><b>On Mia’s computer</b> · History shows “Add wage change”.</p><p><b>On GitHub.com</b> · The wage line is missing. Mia hasn’t pushed it yet.</p></div></div>
+  <h2 id="start">Getting Started</h2>
+  <p>Read steps 1–5, then <a href="#step-14">preview an AI mistake</a>. Or follow all 16 steps in order. <a href="#more">Go Deeper</a> for the eight detailed lessons. Ticks are optional and stay in this browser.</p>
   <div class="places">
-    ${['folder', 'desktop', 'web'].map(k => `<div class="place place-${k}">${icon(PLACE[k].icon, 40)}<div><b>${PLACE[k].name}</b><span>${{ folder: 'The files on Mia’s computer. She edits them with her usual editor.', desktop: 'The free app that shows what changed, saves checkpoints, and syncs.', web: 'The online copy, where people review and accept changes.' }[k]}</span></div></div>`).join('')}
+    ${['folder', 'desktop', 'web'].map(k => `<div class="place place-${k}">${icon(PLACE[k].icon, 40)}<div><b>${PLACE[k].name}</b><span>${{ folder: 'The files on Mia’s computer. She edits them with her usual editor.', desktop: 'The app reads that same folder and shows edits and saved versions.', web: 'The online copy, where people review and accept changes.' }[k]}</span></div></div>`).join('')}
   </div>
   <p class="how">In every step, the place where you act is <b>highlighted</b>, and anything that just changed is <mark>marked like this</mark>. Lines that were added show <span class="ln add inline">+ in green</span>, removed lines <span class="ln del inline">− in red</span>.</p>
   <div class="cast">${story.cast.map(c => `<div>${icon(c.icon, 32)}<p><b>${esc(c.name)}</b> ${esc(c.role)}</p></div>`).join('')}</div>
-  <details class="before"><summary>${icon('install', 24)} Before you start: get a free account and the app (5 minutes)</summary>
-    <ol><li>Create a free account at <a href="https://github.com/signup">github.com/signup</a>.</li>
+  <details class="before"><summary>${icon('install', 24)} Try it yourself (optional) · Desktop and online sharing</summary>
+    <p>Use a fresh practice folder and fictional text. Desktop reads that folder directly. Online actions require internet access and an account. To practise without either, open the <a href="course.html#lesson-3">simulator</a>.</p><ol><li>Create a free account at <a href="https://github.com/signup">github.com/signup</a>.</li>
     <li>Download <a href="https://desktop.github.com/">GitHub Desktop</a> for Mac or Windows, install it, and open it.</li>
     <li>Click <b class="ui">Sign in to GitHub.com</b> on the welcome screen. (Later: <b class="ui">GitHub Desktop → Settings… → Accounts</b> on Mac, <b class="ui">File → Options… → Accounts</b> on Windows.)</li></ol>
     <p>You never need to type commands. Everything is buttons.</p></details>
@@ -193,27 +202,27 @@ ${body}
 <section class="help" id="help">
   <h2>If something looks wrong</h2>
   <div class="table-wrap"><table><thead><tr><th>What you see</th><th>Usually means</th><th>Do this</th></tr></thead><tbody>
-    <tr><td>GitHub.com shows the old file</td><td>You committed but didn’t push, or the website shows another branch</td><td><b class="ui">Push origin</b>; check the branch on the website</td></tr>
-    <tr><td>Your folder shows the old file</td><td>Someone changed it online (like step 6)</td><td><b class="ui">Fetch origin</b>, then <b class="ui">Pull origin</b></td></tr>
-    <tr><td>Files "disappeared"</td><td>You’re on a different branch</td><td>Check <b class="ui">Current Branch</b> before anything else</td></tr>
-    <tr><td>An AI says it’s done, but nothing changed</td><td>It worked on GitHub.com, or in another folder</td><td>Ask for the pull request link</td></tr>
-    <tr><td>Desktop says there’s a conflict</td><td>Two people changed the same lines</td><td>Open the file, keep the right text, remove the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> markers, save, then <b class="ui">Continue merge</b></td></tr>
+    ${extras.symptoms.filter(r => r.step).map(r => `<tr><td>${esc(r.see)}</td><td>${esc(r.means)}</td><td>${fmt(r.do)}</td></tr>`).join('')}
   </tbody></table></div>
   <p class="muted">Never click <b class="ui">Discard changes</b>, delete branches, or "force push" just to make a message go away.</p>
 </section>
 
 <section class="further" id="more">
-  <h2>Ready for more?</h2>
+  <h2>Go Deeper</h2>
+  <p>Lessons 1–4 cover personal work. Read 5–6 on branches and coauthors before trying Lesson 7 with AI. Lesson 8 covers recovery. The written lessons open on GitHub. For offline practice download course.html separately.</p>
   <div class="further-grid">
-    <a href="${REPO}/blob/main/lessons/README.md">${icon('book', 36)}<span><b>Detailed lessons</b>The same ideas in eight longer lessons, with quizzes</span></a>
+    <a href="${REPO}/blob/main/lessons/README.md">${icon('book', 36)}<span><b>Detailed lessons</b>The same ideas in eight longer lessons, with optional self-checks</span></a>
     <a href="course.html">${icon('practice', 36)}<span><b>Practice simulator</b>Click through a safe, pretend GitHub Desktop</span></a>
     <a href="${REPO}/blob/main/lessons/ai-prompts.md">${icon('ai-chat', 36)}<span><b>AI instructions to copy</b>Safe ways to ask an AI assistant for help</span></a>
     <a href="${REPO}/blob/main/lessons/dictionary.md">${icon('list', 36)}<span><b>Dictionary</b>Every GitHub word in plain English</span></a>
   </div>
 </section>
 
+<section class="resources">  <h2 class="goals-title" id="goals">Or jump to what you need</h2>
+  <div class="goals">${extras.goals.map(g => `<a class="goal" href="${g.href || '#step-' + g.step}">${icon(g.icon, 36)}<span><b>${esc(g.title)}</b>${esc(g.hint)}</span></a>`).join('')}</div>
+<p><a href="help.html">Resources · Search quick answers</a> (download help.html separately for offline use).</p></section>
 <footer class="foot">
-  <p>Mia, Sam and the wage numbers are made up. Button names follow current GitHub Desktop; if yours look different, see the <a href="https://docs.github.com/en/desktop">official GitHub Desktop documentation</a>. The screens on this page are simplified drawings, not screenshots.</p>
+  <p>Mia, Sam and the wage numbers are made up. For exact button names, see the <a href="https://docs.github.com/en/desktop">official GitHub Desktop documentation</a>. The screens on this page are simplified drawings, not screenshots.</p>
   <p>This page doesn’t connect to your GitHub account. <a href="${REPO}">Source on GitHub</a>.</p>
 </footer>
 </main>
@@ -227,7 +236,7 @@ ${body}
 
 function build() {
   const a = assets.build();
-  fs.writeFileSync(path.join(root, 'index.html'), page());
+  fs.writeFileSync(path.join(root, 'index.html'), page().replace(/^ +$/gm, ''));
   fs.writeFileSync(path.join(root, 'help.html'), require('./build-help.cjs').page({ esc, fmt, icon, sprite, topbar, REPO, extras }));
   const kb = Math.round(fs.statSync(path.join(root, 'index.html')).size / 1024);
   console.log(`Built index.html (${kb} KB) and help.html: ${story.steps.length} story steps; ${a.icons} icons and ${a.routes} route pictures for the lessons.`);
