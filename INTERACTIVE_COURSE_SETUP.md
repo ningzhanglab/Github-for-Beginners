@@ -15,15 +15,18 @@ The address only works once Pages is on and publishing has succeeded. Old links 
 
 ## Change the guide
 
-`index.html` is generated. **Don't edit it by hand.** Edit the sources below, then rebuild.
+The build generates `index.html`, `course.html` and `help.html`. **Don't edit them by hand.** Edit the sources below, then rebuild.
 
 | To change… | Edit |
 |---|---|
 | A step's words, or what a place shows in a step | [`tools/story.cjs`](tools/story.cjs) |
-| The page's look | [`tools/guide.css`](tools/guide.css) |
+| Shared web styles | [`tools/research.css`](tools/research.css) |
+| Simulator content and behavior | [`tools/simulator.html`](tools/simulator.html) |
+| Base guide styles | [`tools/guide.css`](tools/guide.css) |
 | Contents highlighting and the phone step menu | [`tools/guide.js`](tools/guide.js) |
 | The page's layout, intro and closing sections | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
-| An icon | [`tools/icons.cjs`](tools/icons.cjs) |
+| Web icon overrides and favicon | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
+| Base glyphs and Markdown icons | [`tools/icons.cjs`](tools/icons.cjs) |
 | The route pictures in the Markdown lessons | [`tools/routes.cjs`](tools/routes.cjs) |
 
 Rebuilding needs [Node.js](https://nodejs.org/) and runs in a terminal, so it's a maintainer task (an AI coding assistant can also do it). Nothing needs installing:

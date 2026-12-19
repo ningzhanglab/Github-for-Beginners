@@ -7,7 +7,18 @@
 // It also builds help.html (tools/build-help.cjs), and rebuilds the icons and route pictures used by the Markdown lessons.
 const fs = require('node:fs');
 const path = require('node:path');
-const { PLACES, G, ICONS } = require('./icons.cjs');
+const { G, ICONS } = require('./icons.cjs');
+// Website-only symbols. Keep the lesson downloads and route diagrams independent.
+const drawings = {
+  folder: '<path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h5"/>',
+  browser: '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/>',
+  branch: '<path d="M6 5v11m0-2c0-5 12 0 12-7"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="4.5" r="2.5"/>',
+  file: '<path d="M14 2H5v20h14V7zM14 2v5h5M9 12h6m-6 4h5"/>',
+  chart: '<path d="M3 3v18h18M8 17v-4m5 4V6m5 11V9"/>',
+};
+const glyphPath = glyph => drawings[glyph] || G[glyph];
+
 const assets = require('./build-assets.cjs');
 const story = require('./story.cjs');
 const extras = require('./extras.cjs');
@@ -26,8 +37,8 @@ const icon = (name, size, cls = 'ic') => `<svg class="${cls}" width="${size}" he
 const cls = (...c) => c.filter(Boolean).join(' ');
 
 function sprite() {
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([name, [glyph, place]]) =>
-    `<symbol id="i-${name}" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="${PLACES[place].color}"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${G[glyph]}</g></symbol>`).join('')}</svg>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS).map(([name, [glyph]]) =>
+    `<symbol id="i-${name}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${glyphPath(glyph)}</g></symbol>`).join('')}</svg>`;
 }
 
 // The top bar, shared by the guide and the help page. `current` is 'guide' or 'help'.
@@ -35,7 +46,7 @@ function topbar(current, middle = '') {
   const link = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="bar">
   <a class="brand" href="${current === 'guide' ? '#top' : 'index.html'}">${icon('branch', 28)}<span>GitHub for Research</span></a>
-  <nav class="top-links" aria-label="Site">${link(current === 'guide' ? '#start' : 'index.html#start', 'Getting Started', 'guide')}${link(current === 'guide' ? '#more' : 'index.html#more', 'Go Deeper', 'lessons')}${link('help.html', 'Resources', 'help')}</nav>
+  <nav class="top-links" aria-label="Site">${link(current === 'guide' ? '#start' : 'index.html#start', 'Guide', 'guide')}${link(current === 'guide' ? '#more' : 'index.html#more', 'Lessons', 'lessons')}${link('help.html', 'Help', 'help')}</nav>
   ${middle}
 </header>`;
 }
@@ -106,7 +117,7 @@ function stepSection(s, i, n) {
   const who = s.who === 'Mia' ? '' : `<span class="who">${icon(s.who === 'Sam' ? 'people' : 'ai', 20)}${esc(s.who)} does this</span>`;
   return `<section class="step" id="step-${i + 1}" data-step="${i + 1}" aria-labelledby="step-${i + 1}-title">
 <div class="step-text">
-  <header class="step-head"><span class="step-num">${i + 1}</span>${icon(s.icon, 44)}<div><p class="kicker">GitHub for Research / Getting Started · Step ${i + 1} of ${n}</p><h3 id="step-${i + 1}-title">${esc(s.title)}</h3></div></header>
+  <header class="step-head"><div><p class="kicker">${icon(s.icon, 19)} Step ${String(i + 1).padStart(2,'0')} / ${n}</p><h3 id="step-${i + 1}-title">${esc(s.title)}</h3></div></header>
   ${who}
   <p class="story">${fmt(s.story)}</p>
   ${stages || `<div class="do"><p class="do-label">${icon(PLACE[s.active].icon, 20)} ${s.who === 'Mia' ? 'Do this' : 'Watch Sam'} · ${s.locations || PLACE[s.active].name}</p><ol>${s.do.map(d => `<li>${fmt(d)}</li>`).join('')}</ol></div>`}
@@ -142,7 +153,7 @@ function page() {
 <meta name="description" content="Learn GitHub by following one small project from start to finish. Every step shows your folder, GitHub Desktop and GitHub.com side by side. No coding, no terminal.">
 <meta property="og:title" content="GitHub for Research">
 <meta property="og:description" content="No coding, no terminal: learn GitHub Desktop by following one small project. Pick what you need, or start at step 1.">
-<meta name="theme-color" content="#6a4cc2">
+<meta name="theme-color" content="#fbfbfa">
 <title>GitHub for Research: follow one project from start to finish</title>
 <link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'assets/icons/branch.svg')).toString('base64')}">
 <style>${css}</style>
@@ -159,16 +170,21 @@ ${topbar('guide', `<div class="progress" id="progress" hidden><span id="progress
 <section class="intro">
   <p class="series">Ning Zhang Lab &nbsp; / &nbsp; Research Tools</p>
   <h1>GitHub for Research</h1>
-  <div class="opening"><div><h2>Three drafts of your paper. Which one did your coauthor get?</h2>
-  <p>Follow Mia’s wage study. Her computer shows a new result. The online copy still shows yesterday’s note.</p>
-  <p class="muted">Fictional example. No sign-in, installation or changes to your files.</p>
-  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p></div>
-  <div class="sample"><b>wage-study / notes.md</b>${codeLines(story.steps[4].folder.doc.lines)}
-  <p><b>On Mia’s computer</b> · History shows “Add wage change”.</p><p><b>On GitHub.com</b> · The wage line is missing. Mia hasn’t pushed it yet.</p></div></div>
-  <h2 id="start">Getting Started</h2>
-  <p>Read steps 1–5, then <a href="#step-14">preview an AI mistake</a>. Or follow all 16 steps in order. <a href="#more">Go Deeper</a> for the eight detailed lessons. Ticks are optional and stay in this browser.</p>
-  <p><a href="#step-3">Keep a first version</a> · <a href="#step-5">Find a change in History</a> · <a href="#step-14">Review AI changes</a></p>
-
+  <div class="opening"><div><h2>Where did the wage result go?</h2>
+  <p>Mia added a line to her research notes. Switch to GitHub.com to see what her coauthor Sam can read.</p>
+  <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p>
+  <p class="muted">A fictional study. No account or installation needed.</p></div>
+  <div class="sample"><section class="versions" aria-label="Compare two versions of the research note">
+    <header>${icon('place-folder',18)} wage-study / <strong>notes.md</strong></header>
+    <fieldset><legend>Which copy are you reading?</legend>
+      <input type="radio" id="mia" name="copy" checked><label for="mia">Mia’s computer</label>
+      <input type="radio" id="sam" name="copy"><label for="sam">GitHub.com</label>
+      <section class="draft local">${codeLines(story.steps[4].folder.doc.lines)}<footer>Mia saved the wage result on her computer.</footer></section>
+      <section class="draft shared">${codeLines(story.steps[4].folder.doc.lines.slice(0,2))}<footer>Sam sees two lines. Mia still needs to push her change.</footer></section>
+    </fieldset>
+  </section></div></div>
+  <h2 id="start">One file, three places</h2>
+  <p>Follow <code>notes.md</code> through steps 1–5. You can then <a href="#step-14">review an AI edit</a> or continue with Sam. The <a href="course.html">practice simulator</a> lets you try the buttons without changing your files.</p>
   <div class="places">
     ${['folder', 'desktop', 'web'].map(k => `<div class="place place-${k}">${icon(PLACE[k].icon, 40)}<div><b>${PLACE[k].name}</b><span>${{ folder: 'The files on Mia’s computer. She edits them with her usual editor.', desktop: 'The app reads that same folder and shows edits and saved versions.', web: 'The online copy, where people review and accept changes.' }[k]}</span></div></div>`).join('')}
   </div>
@@ -247,10 +263,19 @@ function build() {
   const a = assets.build();
   // Keep the downloadable guide, quick answers and simulator self-contained.
   const reader = fs.readFileSync(path.join(__dirname, 'textbook.js'), 'utf8');
-  const wrap = html => html.replace(/<script data-local-reader>[\s\S]*?<\/script>\n?/, '')
+  const style = fs.readFileSync(path.join(__dirname, 'research.css'), 'utf8');
+  const favicon = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#205d9e" stroke-width="2" stroke-linecap="round">${drawings.branch}</svg>`).toString('base64');
+  const wrap = html => html.replace(/<link rel="icon"[^>]*>/, '')
+    .replace('</head>', () => `<link rel="icon" href="data:image/svg+xml;base64,${favicon}"><style>${style}</style></head>`)
+    .replace(/<script data-local-reader>[\s\S]*?<\/script>\n?/, '')
     .replace('</body>', () => '<script data-local-reader>' + reader + '</script>\n</body>');
   const simulator = path.join(root, 'course.html');
-  fs.writeFileSync(simulator, wrap(fs.readFileSync(simulator, 'utf8')));
+  const practice = fs.readFileSync(path.join(__dirname,'simulator.html'), 'utf8')
+    .replace(/\[icon:([a-z-]+)\]/g, (_, key) => {
+      if (!glyphPath(key)) throw new Error('Unknown symbol ' + key);
+      return `<svg aria-hidden="true" class="pen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${glyphPath(key)}</svg>`;
+    });
+  fs.writeFileSync(simulator, wrap(practice));
   fs.writeFileSync(path.join(root, 'index.html'), wrap(page().replace(/^ +$/gm, '')));
   fs.writeFileSync(path.join(root, 'help.html'), wrap(require('./build-help.cjs').page({ esc, fmt, icon, sprite, topbar, REPO, extras })));
   const kb = Math.round(fs.statSync(path.join(root, 'index.html')).size / 1024);

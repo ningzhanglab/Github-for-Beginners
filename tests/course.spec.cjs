@@ -29,7 +29,7 @@ const assert = require('node:assert/strict');
   await page.screenshot({ path: path.join(outDir, 'lesson-1-desktop.png'), fullPage: true });
 
   // Beginner entry points should let readers choose between basics and practice.
-  assert(await page.getByText('See it. Try it. Understand it.').isVisible());
+  assert(await page.getByText('Try a change in a practice project').isVisible());
   await page.locator('#showDiff').click();
   assert(await page.locator('#introDiff').isVisible());
   await page.locator('.launch-panel button[data-go="1"]').click();
