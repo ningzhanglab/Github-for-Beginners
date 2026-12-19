@@ -245,8 +245,14 @@ ${body}
 
 function build() {
   const a = assets.build();
-  fs.writeFileSync(path.join(root, 'index.html'), page().replace(/^ +$/gm, ''));
-  fs.writeFileSync(path.join(root, 'help.html'), require('./build-help.cjs').page({ esc, fmt, icon, sprite, topbar, REPO, extras }));
+  // Keep the downloadable guide, quick answers and simulator self-contained.
+  const reader = fs.readFileSync(path.join(__dirname, 'textbook.js'), 'utf8');
+  const wrap = html => html.replace(/<script data-local-reader>[\s\S]*?<\/script>\n?/, '')
+    .replace('</body>', () => '<script data-local-reader>' + reader + '</script>\n</body>');
+  const simulator = path.join(root, 'course.html');
+  fs.writeFileSync(simulator, wrap(fs.readFileSync(simulator, 'utf8')));
+  fs.writeFileSync(path.join(root, 'index.html'), wrap(page().replace(/^ +$/gm, '')));
+  fs.writeFileSync(path.join(root, 'help.html'), wrap(require('./build-help.cjs').page({ esc, fmt, icon, sprite, topbar, REPO, extras })));
   const kb = Math.round(fs.statSync(path.join(root, 'index.html')).size / 1024);
   console.log(`Built index.html (${kb} KB) and help.html: ${story.steps.length} story steps; ${a.icons} icons and ${a.routes} route pictures for the lessons.`);
 }
