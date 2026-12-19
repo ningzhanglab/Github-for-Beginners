@@ -84,6 +84,15 @@ const assert = require('node:assert/strict');
   await page.goto('file://' + path.join(root, 'index.html'));
   await page.screenshot({ path: path.join(outDir, 'guide-top.png') });
 
+  // The same file reads differently before pushing. This also works offline.
+  assert(await page.locator('.draft.local .add').isVisible());
+  await page.locator('label[for="sam"]').click();
+  assert(await page.locator('.draft.local').isHidden());
+  assert(await page.locator('.draft.shared').isVisible());
+  assert(!(await page.locator('.draft.shared pre').innerText()).includes('Wages rose'));
+  await page.keyboard.press('ArrowLeft');
+  assert(await page.locator('.draft.local').isVisible());
+
   // Every step shows all three places, with exactly one marked as "this step".
   assert.equal(await page.locator('section.step').count(), steps.length);
   for (let i = 1; i <= steps.length; i++) {

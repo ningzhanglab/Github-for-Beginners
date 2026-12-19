@@ -49,7 +49,7 @@ function page({ esc, fmt, icon, sprite, topbar, REPO, extras }) {
 <meta name="description" content="Quick answers for GitHub Desktop beginners: what to do when something looks different, where to click for each task, and every GitHub word in plain English. Searchable and printable.">
 <meta property="og:title" content="GitHub for Research: Help">
 <meta property="og:description" content="Search quick answers: push rejected, files disappeared, undo a commit, merge conflicts, and every GitHub word in plain English.">
-<meta name="theme-color" content="#6a4cc2">
+<meta name="theme-color" content="#fbfbfa">
 <title>Help: quick answers for GitHub Desktop beginners</title>
 <link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(path.join(__dirname, '..', 'assets/icons/branch.svg')).toString('base64')}">
 <style>${css}</style>
@@ -59,7 +59,7 @@ ${sprite()}
 <a class="skip" href="#answers">Skip to the answers</a>
 ${topbar('help')}
 <main class="wrap">
-  <p>Ning Zhang Lab · GitHub for Research / Resources</p><h1>Resources · Find a quick answer</h1>
+  <h1>Find a quick answer</h1>
   <p class="lede">Type a word, or scroll. Each answer says what you’re probably seeing and which button to click. New to GitHub? <a href="index.html">Start with the guide</a>.</p>
 
   <div class="search" role="search">

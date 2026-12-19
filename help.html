@@ -6,9 +6,9 @@
 <meta name="description" content="Quick answers for GitHub Desktop beginners: what to do when something looks different, where to click for each task, and every GitHub word in plain English. Searchable and printable.">
 <meta property="og:title" content="GitHub for Research: Help">
 <meta property="og:description" content="Search quick answers: push rejected, files disappeared, undo a commit, merge conflicts, and every GitHub word in plain English.">
-<meta name="theme-color" content="#6a4cc2">
+<meta name="theme-color" content="#fbfbfa">
 <title>Help: quick answers for GitHub Desktop beginners</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImJyYW5jaCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM2QTRDQzIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNCAxNCkgc2NhbGUoMS41KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI2IiBjeT0iNSIgcj0iMiIvPjxjaXJjbGUgY3g9IjYiIGN5PSIxOSIgcj0iMiIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iNiIgcj0iMiIvPjxwYXRoIGQ9Ik02IDd2MTBNMTggOGMwIDUtMTIgMy0xMiA5Ii8+PC9nPjwvc3ZnPgo=">
+
 <style>:root{
   --bg:#f1f3f6; --panel:#fff; --ink:#1b2433; --muted:#5a6678; --rule:#d5dbe3; --soft:#e6eaf0; --soft2:#f7f8fa;
   --folder:#a86400; --desktop:#6a4cc2; --web:#2f5bea; --ai:#c0306b;
@@ -392,17 +392,725 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
 }
 @media print{.bar,.done-btn{display:none}}
 </style>
-</head>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjA1ZDllIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYgNXYxMW0wLTJjMC01IDEyIDAgMTItNyIvPjxjaXJjbGUgY3g9IjYiIGN5PSIxOSIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTgiIGN5PSI0LjUiIHI9IjIuNSIvPjwvc3ZnPg=="><style>:root,
+body {
+  --research: #1f5c99;
+  --blue: var(--research);
+  --action: var(--research);
+  --focus: var(--research);
+  --ink: #191e23;
+  --muted: #505d69;
+  --rule: #dce1e6;
+  --line: var(--rule);
+  --r: 8px;
+  --bg: #fbfbfa;
+  --panel: white;
+  --soft: #eef3f8;
+  --soft2: #f7f8fa;
+  --mark: #e3effa;
+  --desktop: var(--research);
+  --folder: var(--research);
+  --web: var(--research);
+  --ai: var(--research);
+  --sans: Inter, "Source Sans 3 Variable", system-ui, sans-serif;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --code: "JetBrains Mono Variable", ui-monospace, monospace;
+  --bar: 62px;
+}
+body :is(.ic, .pen) {
+  color: var(--research);
+  flex: none;
+  vertical-align: middle;
+}
+body .ic {
+  width: 1.3em;
+  height: 1.3em;
+}
+body .pen {
+  margin-right: 4px;
+}
+body .bar .brand {
+  display: none;
+}
+body .bar {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  position: static;
+}
+body .bar .top-links {
+  margin: 0;
+  flex: auto;
+  gap: 18px;
+  justify-content: flex-start;
+  order: 0;
+}
+body .bar .top-links a {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  text-decoration: none;
+  color: var(--muted);
+}
+body .bar .top-links a:is(:hover, [aria-current]) {
+  color: var(--research);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+body .jump summary {
+  border-radius: 6px;
+  font: 500 13px var(--sans);
+}
+body .jump nav {
+  background: white;
+  color: var(--ink);
+}
+body .progress {
+  font: 13px var(--sans);
+}
+body .side .nav ol a {
+  font: 14px/1.4 var(--sans);
+  min-height: 0;
+  padding: 6px 4px;
+  gap: 6px;
+}
+body .side .nav .n {
+  font: 12px/1.5 var(--code);
+  color: var(--muted);
+}
+body .side .nav-act > a {
+  font: 650 14px var(--sans);
+  color: var(--ink);
+}
+body .side .nav a[aria-current] {
+  box-shadow: inset 2px 0 var(--research);
+  background: none;
+  border-radius: 0;
+  color: var(--research);
+}
+body .frame .intro .opening {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 32px;
+  align-items: start;
+  margin: 12px 0 44px;
+}
+body econ-reader.ec-story .original-pages .intro .opening .start {
+  order: 0;
+  margin: 12px 0;
+}
+body .intro .opening p.muted {
+  font: 14px/1.5 var(--sans);
+  margin: 0;
+}
+body .intro .sample,
+body .ec-cover .ec-sheet:has(.versions) {
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+body .ec-sheet:has(.versions) .ec-label {
+  display: none;
+}
+body .versions {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  min-width: 0;
+}
+body .versions header {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: #f5f7f9;
+  padding: 14px 16px;
+  font: 13px var(--code);
+}
+body .versions fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+body .versions :is(legend, input) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+body .versions label {
+  cursor: pointer;
+  font: 550 13px/44px var(--sans);
+  color: var(--muted);
+  margin-left: 14px;
+  display: inline-block;
+}
+body .versions input:checked + label {
+  box-shadow: inset 0 -2px var(--research);
+  color: var(--research);
+}
+body .versions input:focus-visible + label {
+  outline: 2px solid var(--research);
+  outline-offset: -2px;
+}
+body #sam:checked ~ .local,
+body #mia:checked ~ .shared {
+  display: none;
+}
+body .versions .draft pre.code {
+  font: 13px/1.7 var(--code);
+  border: 0;
+  border-block: 1px solid var(--rule);
+  border-radius: 0;
+  background: white;
+  padding: 14px 0;
+  margin: 0;
+  min-height: 114px;
+}
+body .versions .draft .ln {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 2px 10px;
+  font: inherit;
+}
+body .versions .draft footer {
+  font: 14px/1.55 var(--sans);
+  padding: 14px 16px;
+  margin: 0;
+  border: none;
+  color: var(--muted);
+}
+body .frame .place,
+body .frame .cast div {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  padding: 16px 0;
+  border-radius: 0;
+  font: 15px/1.5 var(--sans);
+}
+body .frame .place .ic {
+  width: 23px;
+  height: 23px;
+}
+body .frame .step-head .kicker,
+body .content .hero .kicker {
+  font: 600 12px/1.5 var(--code) !important;
+  letter-spacing: 0.06em;
+  color: var(--research);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+body .step-head .ic {
+  margin-right: 5px;
+}
+body .frame .step .step-head h3 {
+  font: 700 clamp(24px, 3vw, 31px)/1.23 var(--serif) !important;
+  margin: 0 !important;
+}
+body .step .step-text {
+  max-width: 74ch;
+}
+body .frame .step :is(.do, .stage) {
+  background: none;
+  border: 0;
+  border-left: 2px solid var(--research);
+  border-radius: 0;
+  padding: 2px 18px;
+  margin: 20px 0;
+}
+body .frame .step .do-label {
+  font: 600 14px/1.5 var(--sans);
+  color: var(--research);
+  margin: 0 0 6px;
+}
+body .step .watch,
+body .wrap .rule-first,
+body .frame .bridge {
+  font: 15px/1.55 var(--sans);
+  color: #364756;
+  border: 0;
+  border-left: 2px solid #95b0c9;
+  background: #f1f5f9;
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+}
+body .step .board .pane {
+  opacity: 1;
+  box-shadow: none;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  --c: var(--research);
+}
+body .step .board .pane.active {
+  border-color: var(--research);
+}
+body .step .board .pane-head {
+  font: 600 14px/1.5 var(--sans);
+  background: #f5f7f9;
+  min-height: 45px;
+  gap: 6px;
+}
+body .step .board .active .pane-head {
+  background: #edf4fc;
+  color: var(--research);
+}
+body .step .board .here {
+  font: 600 11px var(--sans);
+  padding: 0;
+  color: var(--research);
+  background: none;
+  margin-left: auto;
+}
+body
+  .frame
+  .board
+  .pane
+  :is(
+    .file,
+    .code,
+    .seg small,
+    .seg b,
+    .tabs,
+    .history li,
+    .url,
+    .doc-name,
+    .latest,
+    .comment,
+    .field,
+    .chg,
+    .pr-meta,
+    .cbtn,
+    .pr-title,
+    .page p
+  ) {
+  font: 13px/1.55 var(--sans);
+  color: var(--ink);
+}
+body .frame .board .pane :is(.file, .code, .doc-name, .url) {
+  font-family: var(--code);
+}
+body .step .board .new,
+body .step .board .flash,
+body .how mark {
+  background: #deedfb;
+  color: #184f85;
+  box-shadow: none;
+}
+body .step .done-row :is(button, a),
+body .frame .before summary {
+  font: 550 14px/1.5 var(--sans);
+  border-radius: 6px;
+  color: var(--research);
+}
+body .frame .done-btn[aria-pressed="true"] {
+  background: #e8f2fb;
+  border-color: var(--research);
+}
+body .frame :is(.goal, .further a),
+body .wrap .hnav a {
+  background: none;
+  box-shadow: none;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  font: 15px/1.5 var(--sans);
+}
+body .wrap .search {
+  background: none;
+  padding: 0;
+  border: none;
+  position: static;
+}
+body .wrap .search :is(input, button, label),
+body .wrap .search p {
+  font: 15px/1.55 var(--sans);
+  color: var(--ink);
+}
+body .wrap .search input {
+  border: 1px solid #95a7b7;
+  background: white;
+}
+body .wrap td,
+body .wrap th {
+  font: 15px/1.55 var(--sans);
+}
+body .wrap th {
+  font-weight: 650;
+}
+body .wrap table {
+  background: white;
+}
+body .wrap .ic {
+  width: 18px;
+  height: 18px;
+}
+body .shell .sidebar {
+  background: transparent;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  overflow: visible;
+  display: block;
+}
+body .shell .sidebar :is(.brand, .side-label),
+body .shell .topbar :is(.eyebrow, span.pill),
+body .shell .side-bottom p:first-of-type {
+  display: none;
+}
+body .shell .sidebar .lesson-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+body .shell .lesson-nav .nav-btn {
+  border: none;
+  background: none;
+  font: 500 14px/1.45 var(--sans);
+  border-radius: 5px;
+  color: #485362;
+  gap: 8px;
+  padding: 10px;
+  min-height: 44px;
+}
+body .shell .lesson-nav .nav-num {
+  font: 12px var(--code);
+  border: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--research);
+  min-width: 0;
+  width: auto;
+  height: auto;
+}
+body .shell .lesson-nav .nav-btn:is(:hover, .active) {
+  color: #164d84;
+  background: #eaf1f9;
+  box-shadow: inset 2px 0 var(--research);
+}
+body .shell .sidebar .side-bottom {
+  font: 13px/1.4 var(--sans);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+  padding: 0 8px;
+  color: var(--muted);
+}
+body .shell .side-bottom p {
+  margin: 0;
+}
+body .shell .side-bottom a {
+  color: var(--research);
+}
+body .shell .progress-rail {
+  width: 90px;
+  background: #e2e6ea;
+  height: 3px;
+  margin: 0;
+}
+body .shell .progress-fill {
+  background: var(--research);
+}
+body .shell .topbar {
+  margin: 8px 0 16px;
+  justify-content: flex-end;
+}
+body .shell .topbar :is(.pill, .restart) {
+  font: 14px var(--sans);
+  color: var(--research);
+  background: none;
+  padding: 6px;
+}
+body .shell .hero h1 {
+  font: 700 clamp(26px, 3vw, 34px)/1.2 var(--serif) !important;
+  letter-spacing: -0.02em;
+  margin: 4px 0 12px !important;
+}
+body .shell .hero .highlight {
+  color: inherit;
+}
+body
+  .shell
+  :is(
+    .card,
+    .concept-choice,
+    .launch-panel,
+    .takeaway,
+    .collab-btn,
+    .file-row,
+    .note,
+    .button,
+    .sim-help,
+    .mock-app
+  ) {
+  border-radius: 7px;
+  box-shadow: none;
+}
+body .shell :is(.launch-panel, .card.soft, .takeaway, .note.green) {
+  background: #f2f6fb;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+body .shell .launch-panel :is(h2, p),
+body .shell .takeaway strong {
+  color: var(--ink);
+}
+body .shell :is(.launch-kicker, .mini-label, .kicker, .launch-panel a) {
+  color: var(--research);
+  font: 600 13px/1.5 var(--sans);
+}
+body .shell .launch-benefits {
+  display: none;
+}
+body
+  .shell
+  :is(.button, .concept-choice, .collab-btn, .mode-btn, .takeaway, .file-row) {
+  font: 500 15px/1.55 var(--sans);
+}
+body .shell .button:not(.secondary):not(.ghost) {
+  background: var(--research);
+  color: white;
+}
+body .shell .button.secondary {
+  background: white;
+  color: var(--research);
+  border: 1px solid var(--rule);
+}
+body .shell .file-icon {
+  background: none;
+  width: auto;
+  height: auto;
+}
+body .shell .big-icon {
+  background: none;
+}
+@media (max-width: 950px) {
+  body .frame .intro .opening {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body .shell .sidebar .lesson-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body .shell .lesson-nav .nav-btn {
+    gap: 5px;
+    padding: 6px;
+    font-size: 13px;
+  }
+  body .shell .side-bottom span {
+    display: none;
+  }
+  body .shell .sidebar .side-bottom {
+    gap: 6px;
+  }
+  body .bar .top-links {
+    gap: 12px;
+  }
+  body .bar .top-links a {
+    font-size: 13px;
+  }
+  body .jump summary {
+    padding: 6px;
+  }
+}
+@media print {
+  body .versions .draft {
+    display: block !important;
+    min-height: auto;
+  }
+  body .versions label,
+  body .bar {
+    display: none;
+  }
+}
+body .frame .file::before,
+body .frame .branch-chip::before {
+  content: none;
+}
+body .frame .file,
+body .frame .branch-chip {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+body .frame .file.open {
+  background: #edf4fc;
+  border-color: #91adca;
+}
+body .frame .step .done-btn {
+  border: 1px solid #b6c9db;
+}
+body .frame .step .watch span,
+body .frame .step .watch b {
+  font: inherit;
+}
+body .frame .step .watch b {
+  font-weight: 650;
+}
+body .frame .step p.watch {
+  font: 15px/1.6 var(--sans);
+}
+body .versions .draft pre.code .ln {
+  padding-left: 14px;
+  text-indent: 0;
+}
+body .shell .content .hero {
+  margin: 0 0 20px;
+}
+body .shell .content .launch-panel h2 {
+  margin: 6px 0 !important;
+}
+body .shell .content .launch-panel p {
+  font: 16px/1.6 var(--sans);
+}
+body .shell .content .launch-panel .actions {
+  margin-top: 14px;
+}
+@media (max-width: 859px) {
+  body .frame .intro .sample {
+    margin: 20px 0;
+  }
+  body .step .board figure.pane {
+    margin: 10px 0;
+  }
+  body .bar .top-links {
+    flex: 1 1 auto;
+  }
+}
+@media (min-width: 951px) {
+  body econ-reader .frame .intro .opening.ec-opening {
+    display: grid !important;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) !important;
+  }
+}
+body econ-reader .frame .intro .sample.ec-sheet {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body .versions .draft .ln.add {
+  background: #e7f5ec;
+  color: #185b35;
+}
+body .versions .draft .ln.del {
+  background: #fbe9e9;
+  color: #942c30;
+}
+body .frame .intro .opening .start .button {
+  color: white;
+}
+/* All six destinations must be visible without horizontal scrolling. */
+body .shell .sidebar .lesson-nav {
+  display: grid;
+  overflow: visible;
+}
+body .shell .sidebar .lesson-nav .nav-btn {
+  min-width: 0;
+  white-space: normal;
+}
+body
+  .shell
+  .content
+  :is(.practice-toolbar, .app-mock, .step-circle, .sim-guidance) {
+  font: 14px/1.5 var(--sans);
+  border-radius: 7px;
+  box-shadow: none;
+}
+body .shell .content .step-circle {
+  color: #374656;
+  background: #edf1f5;
+}
+body .shell .content .step-circle.current {
+  background: var(--research);
+  color: white;
+}
+body .shell .content .step-circle.passed {
+  color: #255e42;
+  background: #edf6f1;
+}
+body .shell .content .app-mock {
+  border: 1px solid #bccbda;
+}
+body .shell .content :is(.mock-body, .sim-guidance, .practice-toolbar) p {
+  font: 16px/1.55 var(--sans);
+}
+body .shell .content :is(.sim-guidance, .practice-toolbar) {
+  background: #f3f6f9;
+  border: 1px solid var(--rule);
+}
+body .shell .content .hero {
+  padding-bottom: 0;
+}
+body .shell .content .hero p {
+  margin: 0 0 14px;
+}
+body .shell .content .hero .kicker {
+  padding-top: 4px;
+}
+body .shell .content .launch-panel {
+  padding: 18px 20px;
+}
+body .versions .draft .ln.add {
+  background: #e7f5ec;
+  color: #185b35;
+}
+body .frame .step .board .seg :is(small, b) {
+  white-space: normal;
+}
+body .frame .step .board .seg.btn b {
+  color: var(--research);
+}
+body .frame .step .board .seg small {
+  font-size: 12px;
+  color: #4c5a68;
+}
+body .intro .opening .muted {
+  padding-bottom: 6px;
+}
+body .frame .intro .opening .start a.button {
+  font-size: 15px !important;
+}
+@media (max-width: 600px) {
+  body .shell .sidebar .side-bottom {
+    padding: 0;
+    margin-top: 4px;
+  }
+  body .shell .sidebar .lesson-nav .nav-btn {
+    font-size: 12px;
+  }
+  body .shell .sidebar .nav-num {
+    font-size: 11px;
+  }
+  body .shell .sidebar .side-bottom p {
+    display: none;
+  }
+  body .shell .topbar {
+    margin: 0;
+  }
+  body .frame .intro .opening .start a.button {
+    padding-inline: 9px !important;
+    font-size: 14px !important;
+  }
+}
+</style></head>
 <body id="top" class="help-page">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-place-folder" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#A86400"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></g></symbol><symbol id="i-place-desktop" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol><symbol id="i-place-web" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></g></symbol><symbol id="i-account" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/></g></symbol><symbol id="i-install" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></g></symbol><symbol id="i-new-repo" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9 13.5h6"/></g></symbol><symbol id="i-open-folder" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#A86400"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></g></symbol><symbol id="i-edit" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#A86400"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.5L19.5 9 15 4.5 4 15.5z"/><path d="M12.5 7l4.5 4.5"/></g></symbol><symbol id="i-changes" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M12 9v6M9 17.5h6"/></g></symbol><symbol id="i-commit" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></g></symbol><symbol id="i-publish" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></g></symbol><symbol id="i-push" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9a4.5 4.5 0 0 1 .5 9"/><path d="M12 12.5v8M9 15.5l3-3 3 3"/></g></symbol><symbol id="i-fetch" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V9h-5.5"/></g></symbol><symbol id="i-pull" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.5 4.5 0 0 1 .5 9"/><path d="M12 11v9M9 17l3 3 3-3"/></g></symbol><symbol id="i-branch" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10M18 8c0 5-12 3-12 9"/></g></symbol><symbol id="i-clone" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5A2 2 0 0 0 13.5 3.5h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol><symbol id="i-history" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#6A4CC2"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol><symbol id="i-pull-request" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4"/><path d="M13 3.5 10.5 6 13 8.5"/></g></symbol><symbol id="i-review" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-merge" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="13" r="2"/><path d="M6 7v10M6 8.5c0 3.5 5 4.5 10 4.5"/></g></symbol><symbol id="i-issue" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/></g></symbol><symbol id="i-view-online" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></g></symbol><symbol id="i-people" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2F5BEA"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.8.2 4.5 2.2 4.5 5.4"/></g></symbol><symbol id="i-ai" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#C0306B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol><symbol id="i-ai-chat" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#C0306B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol><symbol id="i-check" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#A86400"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-warning" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></g></symbol><symbol id="i-undo" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a6 6 0 0 1 0 12H11"/></g></symbol><symbol id="i-revert" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5V9h5.5"/><path d="M9 12h6"/></g></symbol><symbol id="i-conflict" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13M12.5 4.5 16 8l-3.5 3.5M21 16H8M11.5 12.5 8 16l3.5 3.5"/></g></symbol><symbol id="i-lock" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-idea" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#17767B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.7 .8 1.4.8 2.4h6c0-1 .1-1.7.8-2.4A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-map" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#17767B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol><symbol id="i-practice" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#17767B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol><symbol id="i-book" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#17767B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5A1.5 1.5 0 0 1 18 6v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></g></symbol><symbol id="i-question" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#5B6676"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7v.6M12 16.8v.4"/></g></symbol><symbol id="i-list" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#17767B"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-place-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-place-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h5"/></g></symbol><symbol id="i-place-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-account" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/></g></symbol><symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></g></symbol><symbol id="i-new-repo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9 13.5h6"/></g></symbol><symbol id="i-open-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.5L19.5 9 15 4.5 4 15.5z"/><path d="M12.5 7l4.5 4.5"/></g></symbol><symbol id="i-changes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M12 9v6M9 17.5h6"/></g></symbol><symbol id="i-commit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></g></symbol><symbol id="i-publish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></g></symbol><symbol id="i-push" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9a4.5 4.5 0 0 1 .5 9"/><path d="M12 12.5v8M9 15.5l3-3 3 3"/></g></symbol><symbol id="i-fetch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V9h-5.5"/></g></symbol><symbol id="i-pull" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.5 4.5 0 0 1 .5 9"/><path d="M12 11v9M9 17l3 3 3-3"/></g></symbol><symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v11m0-2c0-5 12 0 12-7"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="4.5" r="2.5"/></g></symbol><symbol id="i-clone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5A2 2 0 0 0 13.5 3.5h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol><symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol><symbol id="i-pull-request" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4"/><path d="M13 3.5 10.5 6 13 8.5"/></g></symbol><symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="13" r="2"/><path d="M6 7v10M6 8.5c0 3.5 5 4.5 10 4.5"/></g></symbol><symbol id="i-issue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/></g></symbol><symbol id="i-view-online" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.8.2 4.5 2.2 4.5 5.4"/></g></symbol><symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol><symbol id="i-ai-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></g></symbol><symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a6 6 0 0 1 0 12H11"/></g></symbol><symbol id="i-revert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5V9h5.5"/><path d="M9 12h6"/></g></symbol><symbol id="i-conflict" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13M12.5 4.5 16 8l-3.5 3.5M21 16H8M11.5 12.5 8 16l3.5 3.5"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.7 .8 1.4.8 2.4h6c0-1 .1-1.7.8-2.4A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol><symbol id="i-practice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol><symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5A1.5 1.5 0 0 1 18 6v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></g></symbol><symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7v.6M12 16.8v.4"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></g></symbol></svg>
 <a class="skip" href="#answers">Skip to the answers</a>
 <header class="bar">
   <a class="brand" href="index.html"><svg class="ic" width="28" height="28" aria-hidden="true"><use href="#i-branch"/></svg><span>GitHub for Research</span></a>
-  <nav class="top-links" aria-label="Site"><a href="index.html#start">Getting Started</a><a href="index.html#more">Go Deeper</a><a href="help.html" aria-current="page">Resources</a></nav>
+  <nav class="top-links" aria-label="Site"><a href="index.html#start">Guide</a><a href="index.html#more">Lessons</a><a href="help.html" aria-current="page">Help</a></nav>
   
 </header>
 <main class="wrap">
-  <p>Ning Zhang Lab · GitHub for Research / Resources</p><h1>Resources · Find a quick answer</h1>
+  <h1>Find a quick answer</h1>
   <p class="lede">Type a word, or scroll. Each answer says what you’re probably seeing and which button to click. New to GitHub? <a href="index.html">Start with the guide</a>.</p>
 
   <div class="search" role="search">
@@ -809,7 +1517,7 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
               '"><small>' +
               (i ? "Continue →" : "Previous ←") +
               "</small><b>" +
-              esc(entry[1]) +
+              esc(key === "github" && entry[0] === "course.html" ? "Practice simulator" : entry[1]) +
               "</b></a>"
             : "",
         )
@@ -901,8 +1609,8 @@ main h2,.act h2,.recap h2,.rules h2,.help h2,.further h2{font-size:1.75rem;line-
       "</h1>" +
       (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") +
       '<div class="facts"><span><b>' +
-      minutes +
-      "</b> min read</span><span>" +
+      (sim ? "15–20</b> min practice" : minutes + "</b> min read") +
+      "</span><span>" +
       esc(
         home
           ? "Getting started"

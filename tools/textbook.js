@@ -339,7 +339,7 @@
               '"><small>' +
               (i ? "Continue →" : "Previous ←") +
               "</small><b>" +
-              esc(entry[1]) +
+              esc(key === "github" && entry[0] === "course.html" ? "Practice simulator" : entry[1]) +
               "</b></a>"
             : "",
         )
@@ -431,8 +431,8 @@
       "</h1>" +
       (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") +
       '<div class="facts"><span><b>' +
-      minutes +
-      "</b> min read</span><span>" +
+      (sim ? "15–20</b> min practice" : minutes + "</b> min read") +
+      "</span><span>" +
       esc(
         home
           ? "Getting started"
