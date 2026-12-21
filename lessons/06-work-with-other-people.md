@@ -1,6 +1,6 @@
 # Lesson 6: Work with other people
 
-GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-7) (offline guide step 7) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 6 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-7) (offline guide step 7) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to join a coauthor's project, write tasks as Issues, and get your work reviewed.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md), and a coauthor's project (or a friend willing to try).
@@ -94,6 +94,18 @@ GitHub for Research · [Go Deeper](README.md) / 6 of 8 · [Illustrated guide](ht
 **Do this:** **Current Branch → main**, **Fetch origin**, **Pull origin**.
 
 **You'll see:** History on main includes the accepted update.
+
+## When you have no write access
+
+### <img src="../assets/icons/clone.svg" width="36" height="36" alt=""> Propose a change from your own copy (a fork)
+
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **Desktop, then GitHub.com**
+
+**Do this:** clone the public project (**File → Clone repository… → URL**). When Desktop says you cannot write to it, choose **Fork This Repository**. Work on a new branch, commit, publish, then open a pull request to the original project.
+
+**You'll see:** the pull request names your fork as the source and the original project as the base.
+
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** A fork of a public project is public too. Never put private material in it.
 
 ## Write tasks as Issues
 

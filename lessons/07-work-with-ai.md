@@ -1,6 +1,6 @@
 # Lesson 7: Work with an AI assistant
 
-GitHub for Research · [Go Deeper](README.md) / 7 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-14) (offline guide step 14) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 7 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-14) (offline guide step 14) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to let an AI assistant help with your project while you stay in control of what's accepted.
 > **Time:** 20 minutes. **You need:** [Lesson 5](05-branches-and-pull-requests.md) (branches and pull requests).
@@ -9,7 +9,7 @@ GitHub for Research · [Go Deeper](README.md) / 7 of 8 · [Illustrated guide](ht
 
 **The AI proposes; you review; you decide.** Treat an AI assistant like a new coauthor: give it a small, clear task, keep its work on a separate branch, and read every change before you accept it.
 
-Mia’s story calls the file `dictionary.md`. This separate practice project uses `data_dictionary.md`. Check the exact path named in each task. Use only approved practice files. If you arrive from LaTeX, [read the claim example](#review-a-research-claim) first.
+Mia’s story calls the file `dictionary.md`. This separate practice project uses `data_dictionary.md`. Check the exact path named in each task. Use only approved practice files. To check a reworded finding instead of a file list, [read the claim example](#review-a-research-claim).
 
 ## Which kind of assistant do you have?
 
@@ -173,13 +173,33 @@ More ready-made instructions: [AI prompt library](ai-prompts.md).
 
 In this repository, [Issue #3](https://github.com/ningzhanglab/Github-for-Beginners/issues/3) asked for variable definitions and a check of two calculations in a made-up economics dataset. An AI assistant (ChatGPT, using authorized GitHub tools) opened [Pull Request #4](https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files), which a human reviewed and merged. Notice in **Files changed** that four documentation files changed and the data file did not, and that the results describe 5.0% → 4.5% as **0.5 percentage points**, not 0.5%.
 
+## Check an AI edit that looks right
+
+### <img src="../assets/icons/review.svg" width="36" height="36" alt=""> Review against the source, not against the explanation
+
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
+
+**Do this:** before reading the assistant's summary, write down which files and lines you expected to change. Then read the diff. For every changed number, open the source file it came from and recompute it.
+
+| In the diff | Why it can pass unnoticed | Check |
+|---|---|---|
+| 4.5% became 4.6% inside a "tidied" table | The table looks cleaner | Compare with the data file |
+| "not" disappeared from a sentence | The sentence reads better | Read old and new aloud |
+| "associated with" became "causes" | It sounds more confident | What design would justify it? |
+
+**You'll see:** each changed line is either expected, or something you can explain and accept, or something to send back.
+
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Asking a second assistant is a useful extra read. It is not a check of the source.
+
+The [AI overreach exercise](../examples.html#ai-overreach) has files to practise on.
+
 ## Review a research claim
 
 ### <img src="../assets/icons/review.svg" width="36" height="36" alt=""> Compare the evidence with the edit
 
 <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> **In your project folder**
 
-**Do this:** read your original `.tex` sentence beside the proposed wording. Without a file or a real proposal, use this separate teaching example from the income and life expectancy report.
+**Do this:** read your original `.tex` sentence beside the proposed wording. Without a file or a real proposal, use this separate teaching example: a fictional one-paragraph report comparing income and life expectancy across countries.
 
 | Version | Sentence |
 |---|---|
@@ -187,17 +207,17 @@ In this repository, [Issue #3](https://github.com/ningzhanglab/Github-for-Beginn
 | Suggested by AI (simulation) | Higher income causes people to live longer. |
 | Reviewed | In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy. |
 
-**You'll see:** “causes” replaces an association, “people” switches from countries to individuals, and the sample limit disappears. The figure compares 142 countries in 2007 with equal weight. It cannot establish individual effects or causality.
+**You'll see:** “causes” replaces an association, “people” switches from countries to individuals, and the sample limit disappears. The comparison treats each of 142 countries in 2007 equally. It cannot establish individual effects or causality.
 
 ### <img src="../assets/icons/check.svg" width="36" height="36" alt=""> Verify the accepted wording
 
 <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
 
-**Do this:** for local edits read Changes, or select the commit in History. For a real remote proposal use Files changed on GitHub.com. Ask for the sample and association to be restored. Check the revised source, compile again in your LaTeX tool and reopen the PDF beside the original figure.
+**Do this:** for local edits read Changes, or select the commit in History. For a real remote proposal use Files changed on GitHub.com. Ask for the sample and association to be restored. Check the revised source, rebuild the document with whatever tool you write in and reopen the result beside the original figure.
 
 **You'll see:** the sentence, caption and figure agree on the year and country comparison. Inspect PDFs visually. Complex notebooks and PDFs may not show a useful line comparison.
 
-You can stop with this decision. For help framing the next request, revisit the evidence checks in *AI as Your Research Assistant*.
+You can stop with this decision.
 
 ## Check yourself
 

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Limit what an AI assistant changes and check it against the source.">
+<title>Lesson 7: Work with an AI assistant · GitHub for Research</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjA1ZDllIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYgNXYxMW0wLTJjMC01IDEyIDAgMTItNyIvPjxjaXJjbGUgY3g9IjYiIGN5PSIxOSIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTgiIGN5PSI0LjUiIHI9IjIuNSIvPjwvc3ZnPg==">
+<style>/* Layout for learn.html, topics.html, examples.html and the lesson pages. Colours and type follow research.css. */
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{margin:0;background:#fbfbfa;color:#14171a;font:19px/1.65 "Source Serif 4","Source Serif 4 Variable",Georgia,serif}
+a{color:#1f5c99;text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #1f5c99;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:5}
+.site{border-bottom:1px solid #e3e5e8;font:15px/1.4 Inter,system-ui,sans-serif}
+.site div{max-width:1040px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}
+.site b{margin-right:auto;font-weight:650}
+.site nav{display:flex;flex-wrap:wrap;column-gap:18px}
+.site a{display:inline-block;padding:11px 0;color:#505d69;text-decoration:none}
+.site a[aria-current],.site a:hover{color:#1f5c99;text-decoration:underline;text-underline-offset:6px}
+main{max-width:760px;margin:auto;padding:26px 20px 70px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:.3em 0 .5em}
+h2{font-size:28px;line-height:1.25;margin:1.8em 0 .5em}
+h3{font-size:21px;line-height:1.3;margin:1.7em 0 .4em}
+h4{font-size:19px;margin:1.3em 0 .3em}
+h1,h2,h3,h4,[id]{scroll-margin-top:12px}
+code,pre{font-family:"JetBrains Mono","JetBrains Mono Variable",ui-monospace,monospace;font-size:.82em}
+code{background:#eef3f8;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+pre{background:#fff;border:1px solid #dce1e6;border-radius:8px;padding:14px;overflow:auto;line-height:1.6}
+pre code{background:none;padding:0;overflow-wrap:normal;font-size:1em}
+img{max-width:100%;height:auto}
+img.figure{display:block;margin:18px 0;background:#fff;border-radius:8px}
+.ic{color:#1f5c99;vertical-align:-5px;flex:none}
+.crumbs,.meta,.where,.pager,.toc,.copy{font:15px/1.5 Inter,system-ui,sans-serif}
+.meta,.crumbs{color:#505d69}
+.where{color:#505d69;margin-bottom:.4em}
+blockquote{margin:18px 0;padding:2px 18px;border-left:3px solid #1f5c99;background:#eef3f8;border-radius:0 8px 8px 0}
+blockquote.watch{border-left-color:#8a5a00;background:#fbf3e1}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5}
+th,td{border-bottom:1px solid #dce1e6;padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+th{font:600 14px Inter,system-ui,sans-serif;color:#505d69}
+details{border:1px solid #dce1e6;border-radius:8px;background:#fff;padding:10px 16px;margin:14px 0}
+summary{cursor:pointer;min-height:28px}
+.toc ul{padding-left:18px;margin:6px 0}
+.toc li{margin:4px 0}
+.copy{display:inline-block;min-height:44px;margin:6px 0 0;padding:0 14px;background:#fff;border:1px solid #6b7783;border-radius:6px;color:#14171a;cursor:pointer}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid #dce1e6;margin-top:46px;padding-top:16px}
+.path{border-top:1px solid #dce1e6;margin-top:30px}
+.path dl{display:grid;grid-template-columns:8em 1fr;gap:4px 14px;font-size:17px}
+.path dt{font:600 14px/2 Inter,system-ui,sans-serif;color:#505d69}.path dd{margin:0}
+.topic{border-top:1px solid #dce1e6;padding-top:4px}
+.index{columns:2;font:16px/1.9 Inter,system-ui,sans-serif;padding-left:18px}
+footer{margin-top:50px;font:14px/1.6 Inter,system-ui,sans-serif;color:#505d69}
+@media(max-width:560px){.site div{padding:6px 16px}.site nav{column-gap:14px;font-size:14px;width:100%}body{font-size:18px}.path dl{grid-template-columns:1fr}.index{columns:1}table{font-size:15px}}
+@media print{.site,.pager,.copy,.skip,.toc{display:none}body{font-size:11pt;background:#fff}main{max-width:none;padding:0}a{color:inherit}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-place-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-place-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h5"/></g></symbol><symbol id="i-place-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-account" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/></g></symbol><symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></g></symbol><symbol id="i-new-repo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9 13.5h6"/></g></symbol><symbol id="i-open-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.5L19.5 9 15 4.5 4 15.5z"/><path d="M12.5 7l4.5 4.5"/></g></symbol><symbol id="i-changes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M12 9v6M9 17.5h6"/></g></symbol><symbol id="i-commit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></g></symbol><symbol id="i-publish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></g></symbol><symbol id="i-push" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9a4.5 4.5 0 0 1 .5 9"/><path d="M12 12.5v8M9 15.5l3-3 3 3"/></g></symbol><symbol id="i-fetch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V9h-5.5"/></g></symbol><symbol id="i-pull" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.5 4.5 0 0 1 .5 9"/><path d="M12 11v9M9 17l3 3 3-3"/></g></symbol><symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v11m0-2c0-5 12 0 12-7"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="4.5" r="2.5"/></g></symbol><symbol id="i-clone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5A2 2 0 0 0 13.5 3.5h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol><symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol><symbol id="i-pull-request" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4"/><path d="M13 3.5 10.5 6 13 8.5"/></g></symbol><symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="13" r="2"/><path d="M6 7v10M6 8.5c0 3.5 5 4.5 10 4.5"/></g></symbol><symbol id="i-issue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/></g></symbol><symbol id="i-view-online" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.8.2 4.5 2.2 4.5 5.4"/></g></symbol><symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol><symbol id="i-ai-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></g></symbol><symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a6 6 0 0 1 0 12H11"/></g></symbol><symbol id="i-revert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5V9h5.5"/><path d="M9 12h6"/></g></symbol><symbol id="i-conflict" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13M12.5 4.5 16 8l-3.5 3.5M21 16H8M11.5 12.5 8 16l3.5 3.5"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.7 .8 1.4.8 2.4h6c0-1 .1-1.7.8-2.4A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol><symbol id="i-practice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol><symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5A1.5 1.5 0 0 1 18 6v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></g></symbol><symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7v.6M12 16.8v.4"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></g></symbol></svg>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="site"><div><b>GitHub for Research</b><nav aria-label="Course"><a href="../index.html">Overview</a><a href="../learn.html" aria-current="page">Learn</a><a href="../topics.html">Topics</a><a href="../help.html">Reference</a><a href="../examples.html">Examples</a></nav></div></header>
+<main id="content">
+<p class="crumbs"><a href="../learn.html">Learn</a> / advanced</p>
+<h1 id="lesson-7-work-with-an-ai-assistant">Lesson 7: Work with an AI assistant</h1>
+<p class="meta">Advanced · <a href="../help.html#wrong">Something looks different?</a></p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-one-idea">The one idea</a></li><li><a href="#which-kind-of-assistant-do-you-have">Which kind of assistant do you have?</a></li><li><a href="#part-a-an-assistant-that-edits-your-folder">Part A: An assistant that edits your folder</a></li><li><a href="#step-1-make-a-branch-for-the-ai">Step 1: Make a branch for the AI</a></li><li><a href="#step-2-point-the-ai-at-the-exact-folder-and-give-a-small-task">Step 2: Point the AI at the exact folder and give a small task</a></li><li><a href="#step-3-the-ai-edits">Step 3: The AI edits</a></li><li><a href="#step-4-review-every-change">Step 4: Review every change</a></li><li><a href="#step-5-check-the-result-yourself">Step 5: Check the result yourself</a></li><li><a href="#step-6-commit-publish-and-accept-through-a-pull-request">Step 6: Commit, publish, and accept through a pull request</a></li><li><a href="#part-b-an-assistant-that-works-on-githubcom">Part B: An assistant that works on GitHub.com</a></li><li><a href="#step-1-write-a-clear-issue">Step 1: Write a clear Issue</a></li><li><a href="#step-2-the-ai-opens-a-pull-request">Step 2: The AI opens a pull request</a></li><li><a href="#step-3-check-the-pull-request-really-exists">Step 3: Check the pull request really exists</a></li><li><a href="#step-4-look-at-it-on-your-computer-optional">Step 4: Look at it on your computer (optional)</a></li><li><a href="#step-5-ask-for-fixes-or-merge">Step 5: Ask for fixes, or merge</a></li><li><a href="#step-6-update-your-folder">Step 6: Update your folder</a></li><li><a href="#part-c-a-chat-only-assistant">Part C: A chat-only assistant</a></li><li><a href="#paste-review-commit">Paste, review, commit</a></li><li><a href="#an-instruction-you-can-copy">An instruction you can copy</a></li><li><a href="#before-you-merge-an-ais-work">Before you merge an AI's work</a></li><li><a href="#a-real-example">A real example</a></li><li><a href="#check-an-ai-edit-that-looks-right">Check an AI edit that looks right</a></li><li><a href="#review-against-the-source-not-against-the-explanation">Review against the source, not against the explanation</a></li><li><a href="#review-a-research-claim">Review a research claim</a></li><li><a href="#compare-the-evidence-with-the-edit">Compare the evidence with the edit</a></li><li><a href="#verify-the-accepted-wording">Verify the accepted wording</a></li><li><a href="#check-yourself">Check yourself</a></li></ul></details>
+<blockquote>
+<p><b>You'll learn:</b> how to let an AI assistant help with your project while you stay in control of what's accepted. <b>Time:</b> 20 minutes. <b>You need:</b> <a href="05-branches-and-pull-requests.html">Lesson 5</a> (branches and pull requests).</p>
+</blockquote>
+<h2 id="the-one-idea">The one idea</h2>
+<p><b>The AI proposes; you review; you decide.</b> Treat an AI assistant like a new coauthor: give it a small, clear task, keep its work on a separate branch, and read every change before you accept it.</p>
+<p>Mia’s story calls the file <code>dictionary.md</code>. This separate practice project uses <code>data_dictionary.md</code>. Check the exact path named in each task. Use only approved practice files. To check a reworded finding instead of a file list, <a href="#review-a-research-claim">read the claim example</a>.</p>
+<h2 id="which-kind-of-assistant-do-you-have">Which kind of assistant do you have?</h2>
+<p><img class="figure" src="../assets/illustrations/agent-local-cloud-econ.svg" alt="Where local and cloud AI assistants make their edits"></p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Your assistant…</th><th>Where its work appears</th><th>Follow</th></tr></thead><tbody><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-ai-chat"/></svg></td><td>Can <b>only chat</b></td><td>Nowhere, until you paste its text into a file yourself</td><td>Part C</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-open-folder"/></svg></td><td>Edits files <b>on your computer</b> (for example, an AI-enabled editor)</td><td>GitHub Desktop <b>Changes</b></td><td>Part A</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-publish"/></svg></td><td>Works <b>on GitHub.com</b> and opens pull requests</td><td>A <b>pull request</b> on GitHub.com</td><td>Part B</td></tr></tbody></table></div>
+<p>Not sure? Ask it: &quot;Can you edit files in my project, and where?&quot; If it can't show you a changed file or a pull request link, treat it as chat-only.</p>
+<h2 id="part-a-an-assistant-that-edits-your-folder">Part A: An assistant that edits your folder</h2>
+<p><img class="figure" src="../assets/routes/localai.svg" alt="Route picture: each numbered circle is one step, placed in the lane where it happens"></p>
+<p><em>Local AI route. The dashed station is the step the AI does; every other step is you checking and accepting.</em></p>
+<h3 id="step-1-make-a-branch-for-the-ai">Step 1: Make a branch for the AI</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> pull the latest <code>main</code>, then <b>Current Branch → New branch</b>, for example <code>agent/data-dictionary</code>.</p>
+<p><b>You'll see:</b> the new name under Current Branch. This separates commits but does not restrict what a tool can access. Verify the folder and branch before allowing edits.</p>
+<h3 id="step-2-point-the-ai-at-the-exact-folder-and-give-a-small-task">Step 2: Point the AI at the exact folder and give a small task</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-folder"/></svg> <b>In your project folder</b></p>
+<p><b>Do this:</b> use <b>Repository → Show in Finder / Show in Explorer</b> to find the folder, and open that same folder in your AI tool. Then give it a task with clear limits (see the instruction to copy, below).</p>
+<p><b>You'll see:</b> The folder name and selected branch match your request.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> Ask the AI to tell you its folder and branch before it edits. If it names a different folder, stop: it's working on another copy.</p>
+</blockquote>
+<h3 id="step-3-the-ai-edits">Step 3: The AI edits</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-ai"/></svg> <b>Done by the AI assistant</b></p>
+<p><b>Do this:</b> let it work. Ask it <b>not</b> to commit or push, so you can review first.</p>
+<p><b>You'll see:</b> For an uncommitted local edit, Changes lists the affected paths.</p>
+<h3 id="step-4-review-every-change">Step 4: Review every change</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> open <b>Changes</b> and click through every file.</p>
+<p><b>You'll see:</b> the actual file list. Stop if even one path falls outside your request.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> Look for deleted files, renamed files, changed data, or numbers it invented. If the AI already committed, look in <b>History</b> instead.</p>
+</blockquote>
+<h3 id="step-5-check-the-result-yourself">Step 5: Check the result yourself</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-folder"/></svg> <b>In your project folder</b></p>
+<p><b>Do this:</b> open the edited file and read it. Recheck any numbers and click any links.</p>
+<p><b>You'll see:</b> The saved document opens and its definitions match the original units.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> &quot;Done&quot; from an AI is a claim, not proof.</p>
+</blockquote>
+<h3 id="step-6-commit-publish-and-accept-through-a-pull-request">Step 6: Commit, publish, and accept through a pull request</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> <b>Commit to agent/data-dictionary</b>, <b>Publish branch</b>, then <b>Preview Pull Request → Create pull request</b>. Read <b>Files changed</b> once more, merge, and pull <code>main</code> (as in <a href="05-branches-and-pull-requests.html">Lesson 5</a>).</p>
+<p><b>You'll see:</b> After merging and pulling, the reviewed dictionary is on local main.</p>
+<h2 id="part-b-an-assistant-that-works-on-githubcom">Part B: An assistant that works on GitHub.com</h2>
+<p><img class="figure" src="../assets/routes/cloudai.svg" alt="Route picture: each numbered circle is one step, placed in the lane where it happens"></p>
+<p><em>Cloud AI route. Almost everything happens on GitHub.com; your folder only changes when you pull at the end.</em></p>
+<p>Some assistants connect to GitHub and open pull requests by themselves. What's available depends on the product, your plan and the project's permissions.</p>
+<h3 id="step-1-write-a-clear-issue">Step 1: Write a clear Issue</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-web"/></svg> <b>On GitHub.com</b></p>
+<p><b>Do this:</b> <b>Issues → New issue</b>. Describe one goal, which files it may change, what it must not change (for example the data file and <code>main</code>), and how you'll check the result.</p>
+<p><b>You'll see:</b> The Issue has a number and states the permitted files.</p>
+<h3 id="step-2-the-ai-opens-a-pull-request">Step 2: The AI opens a pull request</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-ai"/></svg> <b>Done by the AI assistant</b></p>
+<p><b>Do this:</b> assign the Issue to the AI if your service supports that, or ask your connected assistant to work on a new branch and open a <b>draft pull request</b>.</p>
+<p><b>You'll see:</b> If successful, the assistant gives a link to a proposal on the intended project.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> Never ask an AI to merge its own work or to change <code>main</code> directly.</p>
+</blockquote>
+<h3 id="step-3-check-the-pull-request-really-exists">Step 3: Check the pull request really exists</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-web"/></svg> <b>On GitHub.com</b></p>
+<p><b>Do this:</b> open <b>Pull requests</b>, find it, and read <b>Files changed</b> for every file.</p>
+<p><b>You'll see:</b> The base branch, proposed branch and every affected file are visible.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> If there is no link, check the project’s Pull requests list and branch before assuming a proposal exists.</p>
+</blockquote>
+<h3 id="step-4-look-at-it-on-your-computer-optional">Step 4: Look at it on your computer (optional)</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> in Desktop, <b>Current Branch → Pull Requests</b>, pick the AI's pull request, and open the files in your editor.</p>
+<p><b>You'll see:</b> Desktop shows the proposal branch. Opening it locally does not merge it.</p>
+<h3 id="step-5-ask-for-fixes-or-merge">Step 5: Ask for fixes, or merge</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-web"/></svg> <b>On GitHub.com</b></p>
+<p><b>Do this:</b> comment with exact file names and what to change. When it's right, <b>Merge pull request</b>.</p>
+<p><b>You'll see:</b> A requested revision stays open. A successful merge is marked Merged.</p>
+<h3 id="step-6-update-your-folder">Step 6: Update your folder</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> <b>Current Branch → main</b>, <b>Fetch origin</b>, <b>Pull origin</b>. Check that local main now includes the accepted work.</p>
+<p><b>You'll see:</b> The accepted version appears in History on main.</p>
+<h2 id="part-c-a-chat-only-assistant">Part C: A chat-only assistant</h2>
+<h3 id="paste-review-commit">Paste, review, commit</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-folder"/></svg> <b>In your project folder</b></p>
+<p><b>Do this:</b> ask for the text, paste it into your file, save, then review it in Desktop's <b>Changes</b> and commit it yourself, exactly as in <a href="04-save-and-sync.html">Lesson 4</a>.</p>
+<p><b>You'll see:</b> The pasted edit appears in Changes after saving and in History after committing.</p>
+<h2 id="an-instruction-you-can-copy">An instruction you can copy</h2>
+<blockquote>
+<p>Please add a short data dictionary explaining my variables and their units. <b>Only edit <code>data_dictionary.md</code>. Do not change the CSV or <code>main</code>.</b> Work on the branch <code>agent/data-dictionary</code> if you can edit files. Tell me exactly which files you changed and what you checked. <b>Do not merge anything.</b> If you can't edit files, give me the text to paste myself.</p>
+</blockquote>
+<p>More ready-made instructions: <a href="ai-prompts.html">AI prompt library</a>.</p>
+<h2 id="before-you-merge-an-ais-work">Before you merge an AI's work</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Check</th><th>Look at</th></tr></thead><tbody><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-changes"/></svg></td><td>Only the files you allowed changed</td><td>Desktop <b>Changes</b>, or <b>Files changed</b> on the PR</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg></td><td>Nothing important was deleted or renamed</td><td>The file list in the diff</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></td><td>The numbers and facts are right</td><td>Open the files and recheck them yourself</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg></td><td>No passwords or private data were added</td><td>The diff</td></tr><tr><td><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-merge"/></svg></td><td>You, not the AI, click Merge</td><td>The pull request page</td></tr></tbody></table></div>
+<h2 id="a-real-example">A real example</h2>
+<p>In this repository, <a href="https://github.com/ningzhanglab/Github-for-Beginners/issues/3">Issue #3</a> asked for variable definitions and a check of two calculations in a made-up economics dataset. An AI assistant (ChatGPT, using authorized GitHub tools) opened <a href="https://github.com/ningzhanglab/Github-for-Beginners/pull/4/files">Pull Request #4</a>, which a human reviewed and merged. Notice in <b>Files changed</b> that four documentation files changed and the data file did not, and that the results describe 5.0% → 4.5% as <b>0.5 percentage points</b>, not 0.5%.</p>
+<h2 id="check-an-ai-edit-that-looks-right">Check an AI edit that looks right</h2>
+<h3 id="review-against-the-source-not-against-the-explanation">Review against the source, not against the explanation</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> before reading the assistant's summary, write down which files and lines you expected to change. Then read the diff. For every changed number, open the source file it came from and recompute it.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>In the diff</th><th>Why it can pass unnoticed</th><th>Check</th></tr></thead><tbody><tr><td>4.5% became 4.6% inside a &quot;tidied&quot; table</td><td>The table looks cleaner</td><td>Compare with the data file</td></tr><tr><td>&quot;not&quot; disappeared from a sentence</td><td>The sentence reads better</td><td>Read old and new aloud</td></tr><tr><td>&quot;associated with&quot; became &quot;causes&quot;</td><td>It sounds more confident</td><td>What design would justify it?</td></tr></tbody></table></div>
+<p><b>You'll see:</b> each changed line is either expected, or something you can explain and accept, or something to send back.</p>
+<blockquote class="watch">
+<p><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-warning"/></svg> <b>Watch out:</b> Asking a second assistant is a useful extra read. It is not a check of the source.</p>
+</blockquote>
+<p>The <a href="../examples.html#ai-overreach">AI overreach exercise</a> has files to practise on.</p>
+<h2 id="review-a-research-claim">Review a research claim</h2>
+<h3 id="compare-the-evidence-with-the-edit">Compare the evidence with the edit</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-folder"/></svg> <b>In your project folder</b></p>
+<p><b>Do this:</b> read your original <code>.tex</code> sentence beside the proposed wording. Without a file or a real proposal, use this separate teaching example: a fictional one-paragraph report comparing income and life expectancy across countries.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Version</th><th>Sentence</th></tr></thead><tbody><tr><td>Original</td><td>Higher GDP per person is associated with longer life expectancy in this sample.</td></tr><tr><td>Suggested by AI (simulation)</td><td>Higher income causes people to live longer.</td></tr><tr><td>Reviewed</td><td>In this 2007 sample, countries with higher GDP per person tended to have longer life expectancy.</td></tr></tbody></table></div>
+<p><b>You'll see:</b> “causes” replaces an association, “people” switches from countries to individuals, and the sample limit disappears. The comparison treats each of 142 countries in 2007 equally. It cannot establish individual effects or causality.</p>
+<h3 id="verify-the-accepted-wording">Verify the accepted wording</h3>
+<p class="where"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-place-desktop"/></svg> <b>In GitHub Desktop</b></p>
+<p><b>Do this:</b> for local edits read Changes, or select the commit in History. For a real remote proposal use Files changed on GitHub.com. Ask for the sample and association to be restored. Check the revised source, rebuild the document with whatever tool you write in and reopen the result beside the original figure.</p>
+<p><b>You'll see:</b> the sentence, caption and figure agree on the year and country comparison. Inspect PDFs visually. Complex notebooks and PDFs may not show a useful line comparison.</p>
+<p>You can stop with this decision.</p>
+<h2 id="check-yourself">Check yourself</h2>
+<details><summary>The AI says &quot;All done!&quot; but Desktop shows no changes. What now?</summary>
+<p>Ask for evidence: which folder, which branch, which pull request link. A cloud assistant's work appears as a pull request on GitHub.com, not in your folder.</p>
+</details>
+
+<nav class="pager" aria-label="Lessons"><a href="06-work-with-other-people.html">← Lesson 6: Work with other people</a><a href="08-fix-mistakes.html">Lesson 8: Fix mistakes →</a></nav>
+<footer>Fictional examples. Button names were checked against GitHub Desktop 4.0.1 on a Mac; Windows wording and capital letters differ slightly. See the <a href="https://docs.github.com/en/desktop">official documentation</a>.</footer>
+</main>
+<script>document.querySelectorAll("pre, .prompts blockquote").forEach(function (el) {
+  var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+  b.addEventListener("click", function () {
+    function manual() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: press Ctrl or Cmd + C"; }
+    if (navigator.clipboard) navigator.clipboard.writeText(el.innerText.trim()).then(function () { b.textContent = "Copied"; }, manual); else manual();
+  });
+  el.after(b);
+});
+function openTarget() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; }
+addEventListener("hashchange", openTarget); openTarget();
+addEventListener("beforeprint", function () { document.querySelectorAll("details").forEach(function (d) { d.open = true; }); });</script>
+</body>
+</html>

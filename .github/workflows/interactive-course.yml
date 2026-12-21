@@ -6,20 +6,31 @@ on:
       - index.html
       - help.html
       - course.html
+      - learn.html
+      - topics.html
+      - examples.html
       - workflows.html
+      - econ101.catalog.json
       - lessons/**
+      - examples/**
       - assets/**
       - tools/**
       - tests/**
       - README.md
+      - '0*/**'
       - .github/workflows/interactive-course.yml
   pull_request:
     paths:
       - index.html
       - help.html
       - course.html
+      - learn.html
+      - topics.html
+      - examples.html
       - workflows.html
+      - econ101.catalog.json
       - lessons/**
+      - examples/**
       - assets/**
       - tools/**
       - tests/**
@@ -40,21 +51,27 @@ jobs:
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Check the guide and help pages are up to date
+      - name: Check the generated pages are up to date
         run: |
           node tools/build-guide.cjs
-          git diff --exit-code -- index.html help.html assets || (echo "::error::The guide (index.html or help.html) is out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
+          git add --intent-to-add .
+          git diff --exit-code || (echo "::error::Generated files are out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
       - name: Test the guide page
         if: always()
         run: node tests/site.spec.cjs
       - name: Test the Desktop simulator
         if: always()
         run: node tests/course.spec.cjs
+      - name: Test lessons, search, links and layouts
+        if: always()
+        run: node tests/v4.spec.cjs
       - name: Save screenshots for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: beginner-website-screenshots
-          path: artifacts/*.png
+          path: |
+            artifacts/*.png
+            artifacts/*.pdf
           if-no-files-found: ignore
           retention-days: 14

@@ -9,12 +9,12 @@
 // Glyphs are drawn on a 24-unit grid with round white strokes.
 
 const PLACES = {
-  folder: { color: '#A86400', label: 'Your project folder' },
-  desktop: { color: '#6A4CC2', label: 'GitHub Desktop' },
-  web: { color: '#2F5BEA', label: 'GitHub.com' },
-  ai: { color: '#C0306B', label: 'AI assistant' },
-  help: { color: '#5B6676', label: 'Help' },
-  ink: { color: '#17767B', label: 'Idea' },
+  folder: { color: '#2C76B8', label: 'Your project folder' },
+  desktop: { color: '#2C76B8', label: 'GitHub Desktop' },
+  web: { color: '#2C76B8', label: 'GitHub.com' },
+  ai: { color: '#2C76B8', label: 'AI assistant' },
+  help: { color: '#2C76B8', label: 'Help' },
+  ink: { color: '#2C76B8', label: 'Idea' },
 };
 
 const G = {
@@ -99,9 +99,8 @@ const ICONS = {
 function tile(name, size = 64) {
   const [glyph, place] = ICONS[name];
   const color = PLACES[place].color;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${name.replace(/-/g, ' ')}">` +
-    `<rect width="64" height="64" rx="15" fill="${color}"/>` +
-    `<g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${G[glyph]}</g></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" role="img" aria-label="${name.replace(/-/g, ' ')}">` +
+    `<g fill="none" stroke="${color}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${G[glyph]}</g></svg>\n`;
 }
 
 module.exports = { PLACES, G, ICONS, tile };

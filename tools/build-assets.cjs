@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 
 function loadRoutes() { return require('./routes.cjs'); }
 
-const ROUTE_COLORS = { first: '#2F5BEA', daily: '#1E8E5A', update: '#B77900', pr: '#C0306B', team: '#0E8A93', localai: '#6A4CC2', cloudai: '#D45D10', fix: '#5B6676' };
+const ROUTE_COLORS = Object.fromEntries(['first', 'daily', 'update', 'pr', 'team', 'localai', 'cloudai', 'fix'].map(k => [k, '#1F5C99']));
 const LANE_NAMES = ['Your folder', 'GitHub Desktop', 'GitHub.com'];
 const LANE_PLACES = ['folder', 'desktop', 'web'];
 
