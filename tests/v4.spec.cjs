@@ -140,6 +140,41 @@ const assert = require('node:assert/strict');
     await page.locator('.copy').first().click();
     await page.waitForFunction(() => /Copied|Selected/.test(document.querySelector('.copy').textContent));
 
+    // Lesson layout: interactive blocks tell the truth, the outline opens, ticks stay in the browser.
+    await page.goto(base + 'lessons/04-save-and-sync.html');
+    const places = page.locator('[data-widget=places]');
+    const press = a => places.locator(`[data-a=${a}]`).click();
+    const has = async (k, text) => (await places.locator(`[data-p=${k}]`).innerText()).includes(text);
+    await press('save'); await press('commit');
+    assert(await has('history', 'Your line 1') && !(await has('online', 'Your line 1')), 'A commit must not appear online');
+    await press('coauthor'); await press('push');
+    assert(!(await has('online', 'Your line 1')), 'Push must be rejected while the online copy is ahead');
+    await press('fetch');
+    assert(!(await has('folder', 'Coauthor')), 'Fetch must not change the folder');
+    await press('pull'); await press('push');
+    for (const k of ['folder', 'history', 'online']) assert(await has(k, 'Your line 1') && await has(k, 'Coauthor line 1'), k + ' is out of step');
+    await page.click('#done');
+    await page.reload();
+    assert.equal(await page.getAttribute('#done', 'aria-pressed'), 'true');
+    assert((await page.locator('#count-done').textContent()).startsWith('1 of 11'));
+    await page.click('#done');
+
+    await page.goto(base + 'lessons/07-work-with-ai.html');
+    await page.click('[data-widget=spot] [data-ok=no]');
+    assert((await page.locator('[data-widget=spot] .say').innerText()).startsWith('Found it'));
+    await page.goto(base + 'lessons/09-resolve-a-conflict.html');
+    await page.click('[data-widget=conflict] [data-a=both]');
+    assert(!/<<<<<<<|=======|>>>>>>>/.test(await page.locator('[data-widget=conflict] code').innerText()));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + 'lessons/08-fix-mistakes.html');
+    await page.locator('[data-widget=recover] input').fill('2');
+    assert((await page.locator('[data-widget=recover] li:visible').innerText()).includes('Revert'));
+    await page.click('[data-open-outline]');
+    await page.locator('#outline').waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    await page.locator('#outline').waitFor({ state: 'hidden' });
+    await page.setViewportSize({ width: 1024, height: 900 });
+
     // Simulator: after publishing, a second commit stays local until it is pushed.
     await page.goto(base + 'course.html#lesson-3');
     await page.click('#createRepo'); await page.click('#fillExample'); await page.click('#saveEdit'); await page.click('#reviewDone');

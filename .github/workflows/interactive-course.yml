@@ -54,8 +54,9 @@ jobs:
       - name: Check the generated pages are up to date
         run: |
           node tools/build-guide.cjs
-          git add --intent-to-add .
-          git diff --exit-code || (echo "::error::Generated files are out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
+          generated="index.html help.html course.html learn.html topics.html examples.html econ101.catalog.json lessons assets"
+          git add --intent-to-add -- $generated
+          git diff --exit-code -- $generated || (echo "::error::Generated files are out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
       - name: Test the guide page
         if: always()
         run: node tests/site.spec.cjs

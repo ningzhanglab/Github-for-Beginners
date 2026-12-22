@@ -113,7 +113,7 @@ Your folder **does not update by itself**. When a coauthor, an AI assistant, or 
 
 **You'll see:** new checkpoints in **History**, and updated files in your folder.
 
-> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** If Desktop says there's a conflict, stop and read [Lesson 8](08-fix-mistakes.md).
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** If Desktop says there's a conflict, stop and read [Lesson 9](09-resolve-a-conflict.md).
 
 ## Looking back in time
 

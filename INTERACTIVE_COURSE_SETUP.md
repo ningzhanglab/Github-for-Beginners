@@ -28,6 +28,8 @@ The build generates every `.html` page except `workflows.html` and the old forwa
 | Page list, permanent IDs, learning paths, example descriptions | [`tools/catalog.cjs`](tools/catalog.cjs) |
 | Lesson, topic, path and example page layout | [`tools/build-pages.cjs`](tools/build-pages.cjs), [`tools/pages.css`](tools/pages.css) |
 | Search ranking | [`tools/search.js`](tools/search.js) |
+| Objectives, margin notes and which section gets an interactive block | [`tools/asides.cjs`](tools/asides.cjs) |
+| The interactive blocks | [`tools/widgets.js`](tools/widgets.js) |
 | Contents highlighting and the phone step menu | [`tools/guide.js`](tools/guide.js) |
 | The page's layout, intro and closing sections | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
 | Web icon overrides and favicon | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
