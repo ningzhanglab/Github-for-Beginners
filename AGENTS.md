@@ -44,3 +44,7 @@ This repository teaches **GitHub Desktop graphical workflows** to complete begin
 5. Remaining issues and assumptions
 
 Read [Lesson 7: Work with an AI assistant](lessons/07-work-with-ai.md) before proposing workflows.
+
+## Published reader
+
+Econ101 owns the layout, typography, navigation, buttons, icons, scripts and component library. Fit the article to the supplied components. Keep real teaching activities in the article. Do not add page-level CSS, duplicate navigation or a footer. Correct isolated content problems at their source. Never edit the generated site or the design archive manually. See [the standalone build](ECON101.md).

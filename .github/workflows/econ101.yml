@@ -1,0 +1,36 @@
+name: Standalone Econ101
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * *'
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build-guide.cjs
+      - name: Render and validate the standalone Econ101 edition
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            args+=(--latest)
+          fi
+          python3 econ101.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: econ101-site
+          path: econ101-site/
