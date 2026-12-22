@@ -19,3 +19,14 @@ A simple plan and progress log show how a small documentation task can be tracke
 **Tip:** If you're practicing, create or copy these examples into *your own practice repository* before making changes. You don't need to edit this teaching repository.
 
 [Back to the guide](../README.md)
+
+## Small practice packs
+
+Each pack has starting files and a finished version. Descriptions and downloads are on [the examples page](../examples.html).
+
+| Folder | Practise |
+|---|---|
+| `own-paper/` | Record a first version of your own note |
+| `one-file-edit/` | Change exactly one file on a branch |
+| `ai-overreach/` | Catch a changed number in a simulated AI proposal |
+| `undo-shared-wording/` | Revert wording you already pushed |

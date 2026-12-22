@@ -62,6 +62,16 @@ The example project's files are in [examples/economics](../examples/economics/RE
 
 **Done when:** the bullet is back and History shows both the mistake and the revert.
 
+## Lab 5: A conflict on purpose (10 minutes)
+
+<img src="../assets/icons/conflict.svg" width="20" height="20" alt=""> **Goal:** meet a conflict when nothing is at stake. Follow [Lesson 9](09-resolve-a-conflict.md) in a fresh local project.
+
+**Done when:** the file has the sentence you chose, no marker lines, and History shows the merge.
+
+## Files to start from
+
+The [example packs](../examples.html) give you a starting file and a finished one to compare with.
+
 ## Can you do all of these?
 
 - [ ] Name the three places and what happens in each

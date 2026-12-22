@@ -1,0 +1,28 @@
+/* The guide, reference and simulator content inside the Econ 101 template. */
+:root{--bar:0px}
+.frame,.help-main{display:block;max-width:var(--measure);margin:0;padding:0}
+.frame.help-main,.guide-main .frame{max-width:960px;margin:0 auto}
+main#content.guide-main{padding:0}
+.outline .prog a{color:var(--accent)}
+.oneline{margin:4px 0 16px;padding:12px 0 0;border-top:1px solid var(--line);font:italic 17px/1.55 var(--serif);color:var(--ink)}
+.oneline b{display:block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.check .say{font-weight:600;min-height:1.4em}
+.check label:has(input:checked){border-color:var(--accent)}
+#tip{background:var(--ink);color:#f1f2f3;border:0;border-radius:8px;font:13px/1.5 var(--sans)}
+#tip b{color:#fff}
+.shell{display:block;max-width:960px;min-height:0;margin:0 auto}
+.shell .content{margin:0 auto;padding:12px 0 40px;max-width:none}
+.sim-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0}
+#lessonNav{margin:2px 0 10px 9px;padding:0;border-left:1px solid var(--line)}
+.shell h1,.shell h2,.shell h3{font-family:var(--serif);color:var(--ink);letter-spacing:-.01em}
+.guide-main .span,.help-main .span,.shell .span{margin-right:0}
+/* One top bar everywhere */
+body .topbar .topnav.top-links{display:flex;flex:none;gap:22px;margin:0}
+body .topbar .topnav.top-links a{color:var(--muted);text-decoration:none;background:none;border:0;border-radius:0;font:14px/1.5 var(--sans);min-height:0;padding:11px 0}
+body .topbar .topnav.top-links a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:859px){body .topbar .topnav.top-links{width:100%;gap:14px}}
+/* Simulator in the template's colours */
+#lessonNav .nav-num,#lessonNav .nav-btn.active .nav-num,#lessonNav .nav-btn.done .nav-num{width:auto;height:auto;min-width:1.6em;background:none;border:0;color:var(--faint);font:500 11px/1.9 var(--mono)}
+.shell .platform button.active,.shell [data-platform].active{background:var(--accent);border-color:var(--accent);color:#fff}
+.shell .app-titlebar{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.shell .card,.shell .app-mock,.shell .helper-panel,.shell .launch-panel{box-shadow:none;border-radius:10px}

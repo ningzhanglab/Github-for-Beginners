@@ -21,7 +21,7 @@ const goals = [
 const glossary = [
   { term: 'pull request', match: 'pull requests?', def: 'A review page proposing to bring one branch’s changes into another.' },
   { term: 'repository', match: 'repositor(?:y|ies)', def: 'A project folder that remembers its history.' },
-  { term: 'commit', match: 'commit(?:s|ted|ting)?', def: 'A named checkpoint, saved on your computer.' },
+  { term: 'commit', match: 'commit(?:s|ted|ting)?', def: 'A named checkpoint. In Desktop it stays on your computer until you push.' },
   { term: 'push', match: 'push(?:es|ed|ing)?', def: 'Upload your checkpoints to GitHub.com.' },
   { term: 'fetch', match: 'fetch(?:es|ed|ing)?', def: 'Check GitHub.com for anything new, without changing your files.' },
   { term: 'pull', match: 'pull(?:s|ed|ing)?', def: 'Bring new checkpoints from GitHub.com into your folder.' },
@@ -35,19 +35,19 @@ const glossary = [
 // ---- Help page ---------------------------------------------------------------
 // "I see this, what do I do?"  `step` links to the guide step that shows the situation.
 const symptoms = [
-  { icon: 'open-folder', see: 'Where did my file go? Missing notes.md', means: 'It may be in another folder or saved as notes.md.txt.', do: 'Check **Current Repository** and **Current Branch**, then **Show in Finder** or **Show in Explorer**. Check the full name and **History** before creating another copy.', step: 2 },
-  { icon: 'push', see: 'GitHub.com shows the old file', means: 'You committed but didn’t push, or you’re viewing another branch.', do: 'Check both branch names and **History** first. Use **Push origin** only if you intend to share those commits.', step: 5 },
-  { icon: 'pull', see: 'Your folder shows the old file', means: 'Someone changed it online.', do: '**Fetch origin**, then **Pull origin**, on the right branch.', step: 7 },
-  { icon: 'branch', see: 'Files “disappeared” after switching branches', means: 'That branch has a different version.', do: 'Switch back with **Current Branch**. Check it before anything else.', step: 8 },
-  { icon: 'ai', see: 'An AI says it finished, but nothing changed', means: 'Chat alone changes no files. The assistant may have committed already or worked elsewhere.', do: 'Check the project and branch, then **Changes** and **History**. For a remote proposal open **Files changed** on the actual pull request.', step: 13 },
-  { icon: 'clone', see: 'Desktop doesn’t know about your folder', means: 'It’s a ZIP download, not a clone.', do: '**File → Clone repository…** once, then work there.' },
-  { icon: 'conflict', see: 'Desktop lists conflicted files (a merge conflict)', means: 'Two people changed the same lines.', do: 'Click **Open in** *your editor*. Keep the right text, delete the marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), save, then click **Continue merge**. Don’t assume your version (or the AI’s) should win; ask the person who wrote the other one.' },
-  { icon: 'lock', see: 'Push was rejected: permission denied', means: 'You may be signed into the wrong account, or you may not have write access.', do: 'Check **Accounts** in Desktop settings. If you have no write access, ask the owner, or open a pull request instead.' },
-  { icon: 'fetch', see: 'Push was rejected: the online branch has newer commits', means: 'Someone pushed since you last pulled.', do: 'Click **Fetch origin**, then **Pull origin**, then push again.' },
-  { icon: 'warning', see: 'Push was rejected: file too large', means: 'A very large file can be refused.', do: 'Keep big datasets outside the repository.' },
-  { icon: 'undo', see: 'I just committed something wrong, and haven’t pushed', means: 'The checkpoint is only on your computer.', do: 'Click **Undo** below the commit box. Your edits come back to **Changes**. Only undo checkpoints you haven’t pushed.', step: 16 },
-  { icon: 'revert', see: 'A mistake is already pushed or merged', means: 'Other people may already have it.', do: 'In **History**, right-click the commit and choose **Revert changes in commit**. Then click **Push origin**. Never force-push or delete shared branches to hide a mistake.', step: 16 },
-  { icon: 'warning', see: 'An unwanted edit I haven’t committed', means: 'It’s only in your folder.', do: 'In **Changes**, click the file and read what would be lost. Copy anything you want to keep. Then right-click the file and choose **Discard changes…** This is hard to undo, so copy the folder first if unsure.' },
+  { id: 'changes-missing', aliases: 'cant see changes; can\'t see my changes; changes not showing; file not listed; nothing to commit', icon: 'open-folder', see: 'Where did my file go? Missing notes.md', means: 'It may be in another folder or saved as notes.md.txt.', do: 'Check **Current Repository** and **Current Branch**, then **Show in Finder** or **Show in Explorer**. Check the full name and **History** before creating another copy.', step: 2 },
+  { id: 'online-old', aliases: 'coauthor sees old version; website not updated; not online', icon: 'push', see: 'GitHub.com shows the old file', means: 'You committed but didn’t push, or you’re viewing another branch.', do: 'Check both branch names and **History** first. Use **Push origin** only if you intend to share those commits.', step: 5 },
+  { id: 'folder-old', aliases: 'did not get coauthor changes; folder not updated', icon: 'pull', see: 'Your folder shows the old file', means: 'Someone changed it online.', do: '**Fetch origin**, then **Pull origin**, on the right branch.', step: 7 },
+  { id: 'files-gone', aliases: 'files missing after switching branch; lost my work', icon: 'branch', see: 'Files “disappeared” after switching branches', means: 'That branch has a different version.', do: 'Switch back with **Current Branch**. Check it before anything else.', step: 8 },
+  { id: 'ai-nothing', aliases: 'agent done but no changes', icon: 'ai', see: 'An AI says it finished, but nothing changed', means: 'Chat alone changes no files. The assistant may have committed already or worked elsewhere.', do: 'Check the project and branch, then **Changes** and **History**. For a remote proposal open **Files changed** on the actual pull request.', step: 13 },
+  { id: 'zip', aliases: 'downloaded zip; not a git repository', icon: 'clone', see: 'Desktop doesn’t know about your folder', means: 'It’s a ZIP download, not a clone.', do: '**File → Clone repository…** once, then work there.' },
+  { id: 'conflicted', aliases: 'merge conflict; resolve conflict; <<<<<<<; >>>>>>>', icon: 'conflict', see: 'Desktop lists conflicted files (a merge conflict)', means: 'Two people changed the same lines.', do: 'Click **Open in** *your editor*. Keep the right text, delete the marker lines (`<<<<<<<`, `=======`, `>>>>>>>`), save, then click **Continue merge**. Don’t assume your version (or the AI’s) should win; ask the person who wrote the other one.' },
+  { id: 'push-denied', aliases: 'push rejected; no write access; 403', icon: 'lock', see: 'Push was rejected: permission denied', means: 'You may be signed into the wrong account, or you may not have write access.', do: 'Check **Accounts** in Desktop settings. If you have no write access, ask the owner, or open a pull request instead.' },
+  { id: 'push-rejected', aliases: 'push rejected; fetch first; newer commits on remote', icon: 'fetch', see: 'Push was rejected: the online branch has newer commits', means: 'Someone pushed since you last pulled.', do: 'Click **Fetch origin**, then **Pull origin**, then push again.' },
+  { id: 'too-large', aliases: 'large file; 100 MB', icon: 'warning', see: 'Push was rejected: file too large', means: 'A very large file can be refused.', do: 'Keep big datasets outside the repository.' },
+  { id: 'pushed-mistake', aliases: 'undo pushed commit; revert pushed commit; undo merge; take back shared change', icon: 'revert', see: 'A mistake is already pushed or merged', means: 'Other people may already have it.', do: 'In **History**, right-click the commit and choose **Revert changes in commit**. Then click **Push origin**. This works on a merge commit too. A revert keeps the old version in history: for a leaked password or private data, read Lesson 10.', step: 16 },
+  { id: 'unpushed-mistake', aliases: 'undo last commit; undo commit not pushed', icon: 'undo', see: 'I just committed something wrong, and haven’t pushed', means: 'The checkpoint is only on your computer.', do: 'Click **Undo** below the commit box. Your edits come back to **Changes**. Only undo checkpoints you haven’t pushed.', step: 16 },
+  { id: 'discard', aliases: 'discard changes; throw away edit; restore file', icon: 'warning', see: 'An unwanted edit I haven’t committed', means: 'It’s only in your folder.', do: 'In **Changes**, click the file and read what would be lost. Copy anything you want to keep. Then right-click the file and choose **Discard changes…** This is hard to undo, so copy the folder first if unsure.' },
 ];
 
 // "I want to…" lookup: the one-page cheat sheet.
@@ -81,7 +81,7 @@ const words = [
   ['Clone', 'A connected copy of an online project on your computer'],
   ['Changes', 'What’s different since your last checkpoint'],
   ['Diff', 'The view showing added (green) and removed (red) lines'],
-  ['Commit', 'A named checkpoint, saved on your computer'],
+  ['Commit', 'A named checkpoint. Made in Desktop, it stays on your computer until you push; made on GitHub.com, it is already online'],
   ['Publish', 'Put a new project or branch on GitHub.com for the first time'],
   ['Push', 'Upload your checkpoints to GitHub.com'],
   ['Fetch', 'Check GitHub.com for anything new, without changing your files'],
@@ -103,6 +103,11 @@ const words = [
   ['Revert', 'A new checkpoint that cancels an earlier one'],
   ['Discard', 'Throw away uncommitted edits (hard to undo)'],
   ['Conflict', 'Two edits to the same lines that GitHub can’t combine by itself'],
+  ['Stash', 'Uncommitted edits that Desktop has set aside on your computer, to restore later'],
+  ['Tag', 'A permanent name for one commit, such as the version you submitted'],
+  ['Ignore (.gitignore)', 'A list of files that Desktop should leave out of future commits'],
+  ['Working folder', 'The ordinary folder on your computer where you open and edit the files'],
+  ['Secret', 'A password, key or token that gives access to something; never commit one'],
 ];
 
 // Four easy mix-ups, shown at the top of the help page.

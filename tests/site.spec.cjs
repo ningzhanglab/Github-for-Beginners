@@ -106,9 +106,9 @@ const assert = require('node:assert/strict');
   assert(await page.locator('#step-14 .pr-file.warn').isVisible(), 'Step 14 shows the AI’s mistake');
 
   // The contents follows you.
-  await page.locator('.side a[data-nav="step-8"]').click();
+  await page.locator('#outline a[data-nav="step-8"]').click();
   await page.waitForTimeout(200);
-  assert.equal(await page.locator('.side a[data-nav="step-8"]').getAttribute('aria-current'), 'step');
+  assert.equal(await page.locator('#outline a[data-nav="step-8"]').getAttribute('aria-current'), 'step');
   await page.locator('#step-14').scrollIntoViewIfNeeded();
   await page.evaluate(() => document.getElementById('step-14').scrollIntoView());
   await page.waitForTimeout(200);
@@ -126,7 +126,7 @@ const assert = require('node:assert/strict');
   await page.locator('[data-done="1"]').click();
   await page.locator('[data-done="2"]').click();
   assert.equal(await page.locator('#progressText').innerText(), '2 of ' + steps.length + ' done');
-  assert.equal(await page.locator('.side a[data-nav="step-1"]').getAttribute('class'), 'done');
+  assert.equal(await page.locator('#outline a[data-nav="step-1"]').getAttribute('class'), 'done');
   await page.reload();
   assert.equal(await page.locator('[data-done="2"]').getAttribute('aria-pressed'), 'true', 'Progress should survive a reload');
   assert.equal(await page.locator('#continueBtn').innerText(), 'Continue at step 3');
@@ -184,8 +184,8 @@ const assert = require('node:assert/strict');
     assert.deepEqual(places, ['pane-folder', 'pane-desktop', 'pane-web']);
   }
   assert((await page.locator('#jumpLabel').innerText()).startsWith('Step 6 of'));
-  await page.locator('.jump summary').click();
-  await page.locator('.jump a[data-nav="step-12"]').click();
+  await page.locator('#jumpLabel').click();
+  await page.locator('#outline a[data-nav="step-12"]').click();
   await page.waitForTimeout(200);
   assert((await page.locator('#jumpLabel').innerText()).startsWith('Step 12 of'));
   await page.screenshot({ path: path.join(outDir, 'guide-mobile.png') });

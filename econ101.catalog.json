@@ -1,0 +1,1168 @@
+{
+ "schema": 1,
+ "tool": "github",
+ "items": [
+  {
+   "id": "github.overview",
+   "path": "index.html",
+   "title": "GitHub for Research",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Where is my change, and who can see it?",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.learn",
+   "path": "learn.html",
+   "title": "Learning paths",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Quick start, beginner, intermediate and advanced routes.",
+   "topics": [],
+   "aliases": [
+    "where do i start",
+    "curriculum"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.story",
+   "path": "index.html#start",
+   "title": "Follow one file from start to finish",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "A 16-step illustrated story in three places.",
+   "topics": [],
+   "aliases": [
+    "quick start",
+    "guide"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.compare",
+   "path": "index.html#compare",
+   "title": "What can my coauthor read?",
+   "kind": "example",
+   "level": "beginner",
+   "summary": "Switch between the local and online copy of one note.",
+   "topics": [],
+   "aliases": [
+    "local vs online"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.simulator",
+   "path": "course.html",
+   "title": "Practice simulator",
+   "kind": "example",
+   "level": "beginner",
+   "summary": "Try the buttons without touching your files.",
+   "topics": [],
+   "aliases": [
+    "try without installing"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.topics",
+   "path": "topics.html",
+   "title": "Topics",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Short explanations grouped by idea.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.reference",
+   "path": "help.html",
+   "title": "Quick answers",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Search problems, tasks and words.",
+   "topics": [],
+   "aliases": [
+    "help"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.examples",
+   "path": "examples.html",
+   "title": "Examples and starting files",
+   "kind": "overview",
+   "level": "all",
+   "summary": "Four small projects with start and finished files.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.old-version",
+   "path": "help.html#old-version",
+   "title": "My coauthor sees the old version",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "Find where the new sentence stopped.",
+   "topics": [
+    "sharing"
+   ],
+   "aliases": [
+    "coauthor sees old version",
+    "coauthor cannot see my change",
+    "my change is missing online"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.changes-missing",
+   "path": "help.html#changes-missing",
+   "title": "I can’t see my changes",
+   "kind": "error",
+   "level": "beginner",
+   "summary": "The file may be unsaved, elsewhere or named differently.",
+   "topics": [
+    "recording"
+   ],
+   "aliases": [
+    "cant see changes",
+    "changes not showing"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.undo-shared",
+   "path": "help.html#pushed-mistake",
+   "title": "Undo a commit I already pushed",
+   "kind": "error",
+   "level": "intermediate",
+   "summary": "Revert adds a commit that cancels the shared one.",
+   "topics": [
+    "recovering"
+   ],
+   "aliases": [
+    "undo pushed commit",
+    "revert pushed commit",
+    "undo merge"
+   ],
+   "literals": [
+    "Revert changes in commit"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.recover",
+   "path": "help.html#recovery",
+   "title": "Which recovery do I need?",
+   "kind": "reference",
+   "level": "all",
+   "summary": "Choose by how far the mistake has travelled.",
+   "topics": [
+    "recovering"
+   ],
+   "aliases": [
+    "recovery",
+    "fix a mistake"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.cheat-sheet",
+   "path": "help.html#want",
+   "title": "Cheat sheet: I want to…",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The button for each common task, printable.",
+   "topics": [],
+   "aliases": [
+    "cheat sheet",
+    "buttons"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.dictionary",
+   "path": "help.html#words",
+   "title": "Dictionary",
+   "kind": "glossary",
+   "level": "all",
+   "summary": "Every GitHub word in plain English.",
+   "topics": [],
+   "aliases": [
+    "glossary",
+    "words"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-online-old",
+   "path": "help.html#online-old",
+   "title": "GitHub.com shows the old file",
+   "kind": "error",
+   "level": "all",
+   "summary": "You committed but didn’t push, or you’re viewing another branch.",
+   "topics": [],
+   "aliases": [
+    "coauthor sees old version",
+    "website not updated",
+    "not online"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-folder-old",
+   "path": "help.html#folder-old",
+   "title": "Your folder shows the old file",
+   "kind": "error",
+   "level": "all",
+   "summary": "Someone changed it online.",
+   "topics": [],
+   "aliases": [
+    "did not get coauthor changes",
+    "folder not updated"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-files-gone",
+   "path": "help.html#files-gone",
+   "title": "Files “disappeared” after switching branches",
+   "kind": "error",
+   "level": "all",
+   "summary": "That branch has a different version.",
+   "topics": [],
+   "aliases": [
+    "files missing after switching branch",
+    "lost my work"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-ai-nothing",
+   "path": "help.html#ai-nothing",
+   "title": "An AI says it finished, but nothing changed",
+   "kind": "error",
+   "level": "all",
+   "summary": "Chat alone changes no files. The assistant may have committed already or worked elsewhere.",
+   "topics": [],
+   "aliases": [
+    "agent done but no changes"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-zip",
+   "path": "help.html#zip",
+   "title": "Desktop doesn’t know about your folder",
+   "kind": "error",
+   "level": "all",
+   "summary": "It’s a ZIP download, not a clone.",
+   "topics": [],
+   "aliases": [
+    "downloaded zip",
+    "not a git repository"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-conflicted",
+   "path": "help.html#conflicted",
+   "title": "Desktop lists conflicted files (a merge conflict)",
+   "kind": "error",
+   "level": "all",
+   "summary": "Two people changed the same lines.",
+   "topics": [],
+   "aliases": [
+    "merge conflict",
+    "resolve conflict",
+    "<<<<<<<",
+    ">>>>>>>"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-push-denied",
+   "path": "help.html#push-denied",
+   "title": "Push was rejected: permission denied",
+   "kind": "error",
+   "level": "all",
+   "summary": "You may be signed into the wrong account, or you may not have write access.",
+   "topics": [],
+   "aliases": [
+    "push rejected",
+    "no write access",
+    "403"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-push-rejected",
+   "path": "help.html#push-rejected",
+   "title": "Push was rejected: the online branch has newer commits",
+   "kind": "error",
+   "level": "all",
+   "summary": "Someone pushed since you last pulled.",
+   "topics": [],
+   "aliases": [
+    "push rejected",
+    "fetch first",
+    "newer commits on remote"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-too-large",
+   "path": "help.html#too-large",
+   "title": "Push was rejected: file too large",
+   "kind": "error",
+   "level": "all",
+   "summary": "A very large file can be refused.",
+   "topics": [],
+   "aliases": [
+    "large file",
+    "100 MB"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-unpushed-mistake",
+   "path": "help.html#unpushed-mistake",
+   "title": "I just committed something wrong, and haven’t pushed",
+   "kind": "error",
+   "level": "all",
+   "summary": "The checkpoint is only on your computer.",
+   "topics": [],
+   "aliases": [
+    "undo last commit",
+    "undo commit not pushed"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.problem-discard",
+   "path": "help.html#discard",
+   "title": "An unwanted edit I haven’t committed",
+   "kind": "error",
+   "level": "all",
+   "summary": "It’s only in your folder.",
+   "topics": [],
+   "aliases": [
+    "discard changes",
+    "throw away edit",
+    "restore file"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.what-is-github",
+   "path": "lessons/01-what-is-github.html",
+   "title": "What is GitHub, and why use it?",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "The three places your work lives and six words to know.",
+   "topics": [],
+   "aliases": [
+    "why use github",
+    "introduction"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.setup",
+   "path": "lessons/02-get-set-up.html",
+   "title": "Get set up",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Create an account, install GitHub Desktop and sign in.",
+   "topics": [],
+   "aliases": [
+    "install",
+    "sign in",
+    "download github desktop"
+   ],
+   "literals": [
+    "Sign in to GitHub.com"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.first-project",
+   "path": "lessons/03-your-first-project.html",
+   "title": "Your first project",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Create a project, change a file, commit and optionally publish.",
+   "topics": [],
+   "aliases": [
+    "new repository",
+    "getting started"
+   ],
+   "literals": [
+    "New repository",
+    "Publish repository"
+   ],
+   "requires": [
+    "github.setup"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.save-sync",
+   "path": "lessons/04-save-and-sync.html",
+   "title": "Save and sync every day",
+   "kind": "lesson",
+   "level": "beginner",
+   "summary": "Send your commits and bring other people’s changes down.",
+   "topics": [],
+   "aliases": [
+    "daily routine",
+    "sync"
+   ],
+   "literals": [
+    "Push origin",
+    "Pull origin"
+   ],
+   "requires": [
+    "github.first-project"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.branches",
+   "path": "lessons/05-branches-and-pull-requests.html",
+   "title": "Branches and pull requests",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Try a change on a branch and accept it after review.",
+   "topics": [],
+   "aliases": [
+    "new branch",
+    "open pull request"
+   ],
+   "literals": [
+    "New branch",
+    "Preview Pull Request",
+    "Merge pull request"
+   ],
+   "requires": [
+    "github.save-sync"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.collaborate",
+   "path": "lessons/06-work-with-other-people.html",
+   "title": "Work with other people",
+   "kind": "lesson",
+   "level": "intermediate",
+   "summary": "Join a project, use Issues, get a review, or work from a fork.",
+   "topics": [],
+   "aliases": [
+    "coauthor",
+    "collaborator",
+    "issue"
+   ],
+   "literals": [
+    "Clone repository"
+   ],
+   "requires": [
+    "github.branches"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.review",
+   "path": "lessons/07-work-with-ai.html",
+   "title": "Work with an AI assistant",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Limit what an AI assistant changes and check it against the source.",
+   "topics": [],
+   "aliases": [
+    "ai assistant",
+    "agent",
+    "ai changed extra files"
+   ],
+   "literals": [],
+   "requires": [
+    "github.branches"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.fix-mistakes",
+   "path": "lessons/08-fix-mistakes.html",
+   "title": "Fix mistakes",
+   "kind": "lesson",
+   "level": "all",
+   "summary": "Choose a recovery by where the mistake has reached.",
+   "topics": [],
+   "aliases": [
+    "something went wrong",
+    "recover"
+   ],
+   "literals": [
+    "Discard changes",
+    "Revert changes in commit"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.resolve-conflict",
+   "path": "lessons/09-resolve-a-conflict.html",
+   "title": "Resolve a conflict",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Practise a conflict, choose the text and finish the merge.",
+   "topics": [],
+   "aliases": [
+    "merge conflict",
+    "conflicted files"
+   ],
+   "literals": [
+    "<<<<<<<",
+    "=======",
+    ">>>>>>>",
+    "Continue merge",
+    "Abort merge"
+   ],
+   "requires": [
+    "github.branches"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.keep-out",
+   "path": "lessons/10-keep-things-out.html",
+   "title": "Keep things out of a project",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Ignore files and respond when a secret was committed.",
+   "topics": [],
+   "aliases": [
+    "gitignore",
+    "leaked password",
+    "large files"
+   ],
+   "literals": [
+    ".gitignore"
+   ],
+   "requires": [
+    "github.first-project"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.trace-share",
+   "path": "lessons/11-trace-and-share.html",
+   "title": "Trace a result and share a package",
+   "kind": "lesson",
+   "level": "advanced",
+   "summary": "Find a submitted version, tag it and share a clean copy.",
+   "topics": [],
+   "aliases": [
+    "old version",
+    "tag a version",
+    "replication package"
+   ],
+   "literals": [
+    "Create tag",
+    "Create branch from commit"
+   ],
+   "requires": [
+    "github.save-sync"
+   ],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.ai-prompts",
+   "path": "lessons/ai-prompts.html",
+   "title": "AI prompt library",
+   "kind": "lesson",
+   "level": "all",
+   "summary": "Instructions to copy for an AI assistant.",
+   "topics": [],
+   "aliases": [
+    "prompt"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.labs",
+   "path": "lessons/practice.html",
+   "title": "Practise everything",
+   "kind": "lesson",
+   "level": "all",
+   "summary": "Hands-on labs with a clear finish line.",
+   "topics": [],
+   "aliases": [
+    "exercises",
+    "practise"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.switch-with-changes",
+   "path": "lessons/05-branches-and-pull-requests.html#choose-where-the-edits-go",
+   "title": "Switch branches with unfinished edits",
+   "kind": "topic",
+   "level": "intermediate",
+   "summary": "Leave the edits on this branch or bring them along.",
+   "topics": [],
+   "aliases": [
+    "bring my changes",
+    "leave my changes",
+    "switch branch"
+   ],
+   "literals": [
+    "Bring my changes",
+    "Leave my changes"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.secret-pushed",
+   "path": "lessons/10-keep-things-out.html#act-on-the-secret-first",
+   "title": "A password or private data was committed",
+   "kind": "error",
+   "level": "advanced",
+   "summary": "Cancel the secret first. A revert is not enough.",
+   "topics": [],
+   "aliases": [
+    "pushed a password",
+    "leaked key",
+    "committed private data"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.repository",
+   "path": "topics.html#repository",
+   "title": "Repository",
+   "kind": "topic",
+   "level": "all",
+   "summary": "A project folder that remembers its history.",
+   "topics": [
+    "places"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.working-folder",
+   "path": "topics.html#working-folder",
+   "title": "Working folder",
+   "kind": "topic",
+   "level": "all",
+   "summary": "The ordinary folder on your computer. You edit files there with your usual editor; Desktop reads the same folder.",
+   "topics": [
+    "places"
+   ],
+   "aliases": [
+    "project folder",
+    "where are my files",
+    "local path"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.clone",
+   "path": "topics.html#clone",
+   "title": "Clone",
+   "kind": "topic",
+   "level": "all",
+   "summary": "A connected copy of an online project. A ZIP download looks similar but cannot sync.",
+   "topics": [
+    "places"
+   ],
+   "aliases": [
+    "download a project",
+    "zip"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.fork",
+   "path": "topics.html#fork",
+   "title": "Fork",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Your own online copy of someone else’s project, used to propose a change when you cannot write to theirs.",
+   "topics": [
+    "places"
+   ],
+   "aliases": [
+    "no write access"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.changes-diff",
+   "path": "topics.html#changes-diff",
+   "title": "Changes and diff",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Changes lists saved edits that are not committed. The diff shows added lines with + and removed lines with −.",
+   "topics": [
+    "recording"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.commit-push",
+   "path": "topics.html#commit-vs-push",
+   "title": "Commit vs. push",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Commit records the changes you selected. Push sends your recorded commits to GitHub.com. After a commit in Desktop, your coauthor cannot see it until you push.",
+   "topics": [
+    "recording"
+   ],
+   "aliases": [
+    "difference between commit and push"
+   ],
+   "literals": [
+    "Push origin",
+    "Commit to main"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.history",
+   "path": "topics.html#history",
+   "title": "History and tags",
+   "kind": "topic",
+   "level": "all",
+   "summary": "History lists commits. A tag gives one of them a lasting name, such as the version you submitted.",
+   "topics": [
+    "recording"
+   ],
+   "aliases": [
+    "old version",
+    "submitted version",
+    "create tag"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.publish",
+   "path": "topics.html#publish",
+   "title": "Publish",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Publish repository puts a new project online. Publish branch does the same for a new branch. After that you push.",
+   "topics": [
+    "sharing"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.fetch-pull",
+   "path": "topics.html#fetch-vs-pull",
+   "title": "Fetch vs. pull",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Fetch origin checks GitHub.com for news and leaves your files alone. Pull origin brings the new commits into your folder.",
+   "topics": [
+    "sharing"
+   ],
+   "aliases": [
+    "difference between fetch and pull"
+   ],
+   "literals": [
+    "Fetch origin",
+    "Pull origin"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.branch",
+   "path": "topics.html#branch",
+   "title": "Branch",
+   "kind": "topic",
+   "level": "all",
+   "summary": "A separate line of commits in the same folder. Switching branches changes what the folder shows. A branch is not private.",
+   "topics": [
+    "proposing"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.stash",
+   "path": "topics.html#stash",
+   "title": "Stashed changes",
+   "kind": "topic",
+   "level": "all",
+   "summary": "When you switch branches with unfinished edits, Desktop can set them aside. Restore them from Stashed Changes on the branch where you left them.",
+   "topics": [
+    "proposing"
+   ],
+   "aliases": [
+    "bring my changes",
+    "leave my changes",
+    "switch branch with changes"
+   ],
+   "literals": [
+    "Bring my changes",
+    "Leave my changes"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.pull-request",
+   "path": "topics.html#pull-request",
+   "title": "Pull request and review",
+   "kind": "topic",
+   "level": "all",
+   "summary": "A page on GitHub.com that proposes one branch’s changes to another. Files changed shows exactly what would change.",
+   "topics": [
+    "proposing"
+   ],
+   "aliases": [
+    "pr",
+    "ask for review"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.merge",
+   "path": "topics.html#merge",
+   "title": "Merge",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Accepting the proposed commits into the other branch. Your folder gets them when you pull that branch.",
+   "topics": [
+    "proposing"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.conflict",
+   "path": "topics.html#conflict",
+   "title": "Merge conflict",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Two branches changed the same lines, so you choose the text. Or click Abort merge and decide later.",
+   "topics": [
+    "proposing"
+   ],
+   "aliases": [],
+   "literals": [
+    "<<<<<<<",
+    ">>>>>>>",
+    "Continue merge",
+    "Abort merge"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.undo-revert",
+   "path": "topics.html#undo-revert",
+   "title": "Undo, discard and revert",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Discard drops uncommitted edits. Undo reopens your last unpushed commit. Revert adds a new commit that cancels a shared one.",
+   "topics": [
+    "recovering"
+   ],
+   "aliases": [
+    "difference between undo and revert"
+   ],
+   "literals": [
+    "Revert changes in commit",
+    "Discard changes",
+    "Undo"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.ignore",
+   "path": "topics.html#ignore",
+   "title": "Ignored files",
+   "kind": "topic",
+   "level": "all",
+   "summary": ".gitignore lists files to leave out of future commits. It does not remove anything already committed.",
+   "topics": [
+    "protecting"
+   ],
+   "aliases": [
+    "generated files",
+    "gitignore"
+   ],
+   "literals": [
+    ".gitignore"
+   ],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.private-public",
+   "path": "topics.html#private-public",
+   "title": "Private and public",
+   "kind": "topic",
+   "level": "all",
+   "summary": "A public project and its history can be read by anyone. Private limits who can see it; it is not approval to upload restricted data.",
+   "topics": [
+    "protecting"
+   ],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.secrets",
+   "path": "topics.html#secrets",
+   "title": "Secrets in history",
+   "kind": "topic",
+   "level": "all",
+   "summary": "Cancel the password or key first. A revert or a deleted file leaves the old version readable.",
+   "topics": [
+    "protecting"
+   ],
+   "aliases": [
+    "pushed a password",
+    "leaked key",
+    "committed private data"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.example-own-paper",
+   "path": "examples.html#own-paper",
+   "title": "Start your own paper project",
+   "kind": "example",
+   "level": "beginner",
+   "summary": "Record a first version of your own research note.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.example-one-file-edit",
+   "path": "examples.html#one-file-edit",
+   "title": "A coauthor changes exactly one file",
+   "kind": "example",
+   "level": "intermediate",
+   "summary": "Propose a one-file correction on a branch.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.example-ai-overreach",
+   "path": "examples.html#ai-overreach",
+   "title": "An AI changes more than you asked",
+   "kind": "example",
+   "level": "advanced",
+   "summary": "Catch a changed number inside a helpful-looking proposal.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
+   "id": "github.example-undo-shared-wording",
+   "path": "examples.html#undo-shared-wording",
+   "title": "Take back wording you already shared",
+   "kind": "example",
+   "level": "intermediate",
+   "summary": "Undo a shared text error and keep the record.",
+   "topics": [],
+   "aliases": [],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  }
+ ],
+ "paths": {
+  "quick": [
+   "github.story",
+   "github.compare",
+   "github.simulator",
+   "github.cheat-sheet"
+  ],
+  "beginner": [
+   "github.what-is-github",
+   "github.setup",
+   "github.first-project",
+   "github.save-sync",
+   "github.fix-mistakes"
+  ],
+  "intermediate": [
+   "github.branches",
+   "github.switch-with-changes",
+   "github.collaborate",
+   "github.example-one-file-edit"
+  ],
+  "advanced": [
+   "github.review",
+   "github.resolve-conflict",
+   "github.keep-out",
+   "github.trace-share"
+  ]
+ }
+}

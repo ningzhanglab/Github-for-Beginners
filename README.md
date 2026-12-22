@@ -21,7 +21,7 @@ Read steps 1–5. Stop after step 3 for a local version, or watch how publishing
 
 ## Go Deeper
 
-[Eight written lessons](lessons/README.md) take you from a personal folder to reviewing a proposal. [Practise in the simulator](https://ningzhanglab.github.io/Github-for-Beginners/course.html) first if you like. Download [course.html](course.html) separately and open lesson 3. Real uploads and collaboration need internet access, an account and permission to share. Use fictional material.
+[Choose a learning path](https://ningzhanglab.github.io/Github-for-Beginners/learn.html): quick start, beginner, intermediate or advanced, across [eleven lessons](lessons/README.md). Look up one idea in [Topics](https://ningzhanglab.github.io/Github-for-Beginners/topics.html), or start from [small example files](https://ningzhanglab.github.io/Github-for-Beginners/examples.html). [Practise in the simulator](https://ningzhanglab.github.io/Github-for-Beginners/course.html) first if you like. Download [course.html](course.html) separately and open lesson 3. Real uploads and collaboration need internet access, an account and permission to share. Use fictional material.
 
 | Part | What happens | Steps |
 |---|---|---|
@@ -54,8 +54,11 @@ Copyright (c) 2026 Ning Zhang. Everything in this repository is licensed under t
 | [`tools/story.cjs`](tools/story.cjs) | **The story**: every step's words and what each place shows. Edit this to change the guide |
 | [`tools/extras.cjs`](tools/extras.cjs) | The “jump to what you need” cards, pop-up word definitions, and everything on the help page |
 | [`help.html`](help.html) | **The help page.** Generated; searchable quick answers, “I want to…” lookup and a dictionary |
+| [`learn.html`](learn.html), [`topics.html`](topics.html), [`examples.html`](examples.html), `lessons/*.html` | Generated pages for learning paths, topics, example files and lessons |
+| [`tools/topics.cjs`](tools/topics.cjs), [`tools/catalog.cjs`](tools/catalog.cjs) | Topic text; page list, permanent IDs and learning paths |
+| [`econ101.catalog.json`](econ101.catalog.json) | Generated list of pages for search and for the Econ101 site |
 | [`tools/guide.css`](tools/guide.css), [`tools/guide.js`](tools/guide.js) | The page's look and its small script |
-| [`lessons/`](lessons/README.md) | The detailed lessons in Markdown |
+| [`lessons/`](lessons/README.md) | The detailed lessons, written in Markdown and built into HTML |
 | [`course.html`](course.html) | The practice simulator |
 | [`assets/`](assets/) | Icons, route pictures and illustrations |
 | [`examples/`](examples/README.md) | The fictional example projects |

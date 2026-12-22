@@ -1,13 +1,13 @@
 # Lesson 4: Save and sync every day
 
-GitHub for Research · [Go Deeper](README.md) / 4 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-5) (offline guide step 5) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 4 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-5) (offline guide step 5) · [Help](cheat-sheet.md)
 
 > **You'll learn:** the two routines you'll use most: sending your changes up, and bringing other people's changes down.
 > **Time:** 10 minutes. **You need:** a published project from [Lesson 3](03-your-first-project.md).
 
 ## Before you send anything
 
-Suppose the wage line appears in the editor but your coauthor cannot see it. Look in Changes for a saved edit, then History for the recorded version. Compare the same branch online. Only send commits you have reviewed and are allowed to share.
+**Coauthor still sees the old version?** Look in **Changes** for a saved edit, then **History** for the recorded version, then compare the same branch online. The full check is in [My coauthor sees the old version](../help.html#old-version). Only send commits you have reviewed and are allowed to share.
 
 ## Part A: Send your changes up
 
@@ -113,7 +113,7 @@ Your folder **does not update by itself**. When a coauthor, an AI assistant, or 
 
 **You'll see:** new checkpoints in **History**, and updated files in your folder.
 
-> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** If Desktop says there's a conflict, stop and read [Lesson 8](08-fix-mistakes.md).
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** If Desktop says there's a conflict, stop and read [Lesson 9](09-resolve-a-conflict.md).
 
 ## Looking back in time
 
@@ -125,7 +125,7 @@ Your folder **does not update by itself**. When a coauthor, an AI assistant, or 
 
 **You'll see:** who saved it, when, the Summary, and exactly which lines changed.
 
-This is how you answer "which version of table 2 did we submit?" without filenames like `table2_final_v3`.
+This is how you answer "which version of table 2 did we submit?" without filenames like `table2_final_v3`. To mark that version so you can find it in one look, see [Lesson 11](11-trace-and-share.md).
 
 ## The two-line summary
 

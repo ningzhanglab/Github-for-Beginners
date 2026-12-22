@@ -1,6 +1,6 @@
 # Lesson 3: Your first project
 
-GitHub for Research · [Go Deeper](README.md) / 3 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-3) (offline guide step 3) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 3 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-3) (offline guide step 3) · [Help](cheat-sheet.md)
 
 > **You'll learn:** to create a project, change one file, save a checkpoint, and see it online. This is the whole GitHub idea in six steps.
 > **Time:** 15 minutes. **You need:** [Lesson 2](02-get-set-up.md) done.
@@ -119,7 +119,7 @@ Unemployment fell from 5.0% to 4.5%.
 
 **Do this:** read the added lines, select only your practice note, enter `Add first note` in Summary and commit to the practice project’s main. Open History.
 
-**You'll see:** the entry and the lines you recorded. No upload is required. In Reading Python for Research, use this comparison again to check whether a proposed edit changed the year from 2007 to 2002. Keep 2007 for the original question. No repository access is needed in that course.
+**You'll see:** the entry and the lines you recorded. No upload is required.
 
 ## Check yourself
 

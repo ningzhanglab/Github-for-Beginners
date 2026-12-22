@@ -1,6 +1,6 @@
 # Lesson 5: Branches and pull requests
 
-GitHub for Research · [Go Deeper](README.md) / 5 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-10) (offline guide step 10) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 5 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-10) (offline guide step 10) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to try a change without touching the accepted version, then have it reviewed before it's accepted.
 > **Time:** 20 minutes. **You need:** your project from [Lesson 3](03-your-first-project.md).
@@ -70,7 +70,7 @@ new-controls
 
 ### <img src="../assets/icons/pull-request.svg" width="36" height="36" alt=""> Step 6: Open a pull request
 
-<img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> **On GitHub.com**
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **Desktop, then GitHub.com**
 
 **Do this:** in Desktop, click **Preview Pull Request**, then **Create pull request**. Your browser opens. Check the two branch boxes at the top:
 
@@ -112,6 +112,23 @@ Add a title and a short description of what you changed and why, then click **Cr
 **Do this:** **Current Branch → main**, then **Fetch origin** and **Pull origin**.
 
 **You'll see:** your folder's `main` now includes the accepted change.
+
+## Switching branches with unfinished edits
+
+### <img src="../assets/icons/branch.svg" width="36" height="36" alt=""> Choose where the edits go
+
+<img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> **In GitHub Desktop**
+
+**Do this:** if **Changes** is not empty and you pick another branch under **Current Branch**, Desktop may ask what to do. Choose one:
+
+| Choice | What happens | Pick it when |
+|---|---|---|
+| **Leave my changes on** *this branch* | Desktop sets the edits aside (a "stash") and switches | The edits belong to the branch you are leaving |
+| **Bring my changes to** *the other branch* | The uncommitted edits move with you | You started typing on the wrong branch |
+
+**You'll see:** after leaving changes, return to that branch, open **Stashed Changes** in the Changes tab and click **Restore**.
+
+> <img src="../assets/icons/warning.svg" width="20" height="20" alt=""> **Watch out:** Edits set aside are easy to forget and are not online. If they matter, commit them before you switch.
 
 ## A real pull request to look at
 

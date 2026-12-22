@@ -90,13 +90,16 @@ const assert = require('node:assert/strict');
   // Test narrow devices across all lessons, not only the welcome screen.
   await page.setViewportSize({ width: 390, height: 844 });
   for (let i = 0; i < 6; i++) {
+    await page.locator('[data-open-outline]').click();
     await page.locator('.nav-btn[data-go="' + i + '"]').click();
     assert(await page.locator('#chapter-' + i).isVisible());
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 3);
     assert.equal(overflow, false, 'Mobile horizontal overflow on lesson ' + (i + 1));
   }
+  await page.locator('[data-open-outline]').click();
   await page.locator('.nav-btn[data-go="2"]').click();
   await page.screenshot({ path: path.join(outDir, 'practice-mobile.png'), fullPage: true });
+  await page.locator('[data-open-outline]').click();
   await page.locator('.nav-btn[data-go="0"]').click();
   await page.goto('file://' + path.join(root, 'course.html#lesson-3'));
   await page.locator('#chapter-2').waitFor({ state: 'visible' });

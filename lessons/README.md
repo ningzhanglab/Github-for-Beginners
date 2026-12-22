@@ -2,9 +2,14 @@
 
 [Course home](../README.md) · [Resources](cheat-sheet.md)
 
-## All lessons
+## Four paths
 
-Eight short lessons, in order. Each one has a picture of its route and an icon for every step. Lessons 1 to 4 are all you need for a personal project; 5 to 8 add teamwork, AI and recovery.
+| Path | Lessons | You finish when you can |
+|---|---|---|
+| **Quick start** | [Illustrated guide, steps 1–5](../index.html#step-1) and the [simulator](../course.html#lesson-3) | Say what a commit saves and what a push shares |
+| **Beginner** | 1, 2, 3, 4, then 8 | Keep, check and recover your own note |
+| **Intermediate** | 5, 6 | Propose a one-file change and merge it |
+| **Advanced** | 7, 9, 10, 11 | Review AI edits, resolve conflicts, protect and trace your work |
 
 ## Find your task
 
@@ -20,14 +25,7 @@ Read the worked examples without accounts. Use the [simulator](../course.html) f
 
 ## How to read the pictures
 
-| | Icon colour | Where the step happens |
-|---|---|---|
-| <img src="../assets/icons/place-folder.svg" width="20" height="20" alt=""> | Amber | **Your project folder**: you edit files with your usual editor |
-| <img src="../assets/icons/place-desktop.svg" width="20" height="20" alt=""> | Violet | **GitHub Desktop**: you review, commit and sync |
-| <img src="../assets/icons/place-web.svg" width="20" height="20" alt=""> | Blue | **GitHub.com**: you and others review and accept changes |
-| <img src="../assets/icons/ai.svg" width="20" height="20" alt=""> | Magenta | **An AI assistant** does this step; you check it afterwards |
-
-A dashed circle on a route picture means someone else (a teammate or an AI) does that step.
+Each step names its place: **your project folder** (edit files with your usual editor), **GitHub Desktop** (review, commit and sync) or **GitHub.com** (review and accept together). A dashed circle on a route picture means someone else (a teammate or an AI) does that step.
 
 ## The lessons
 
@@ -41,6 +39,9 @@ A dashed circle on a route picture means someone else (a teammate or an AI) does
 | <img src="../assets/icons/people.svg" width="20" height="20" alt=""> | [6. Work with other people](06-work-with-other-people.md) | Join a project, write Issues, get reviews | 20 min |
 | <img src="../assets/icons/ai.svg" width="20" height="20" alt=""> | [7. Work with an AI assistant](07-work-with-ai.md) | Let AI help while you decide what's accepted | 20 min |
 | <img src="../assets/icons/undo.svg" width="20" height="20" alt=""> | [8. Fix mistakes](08-fix-mistakes.md) | Undo safely at every stage | 15 min |
+| <img src="../assets/icons/conflict.svg" width="20" height="20" alt=""> | [9. Resolve a conflict](09-resolve-a-conflict.md) | Choose the text and finish a merge | 15 min |
+| <img src="../assets/icons/lock.svg" width="20" height="20" alt=""> | [10. Keep things out of a project](10-keep-things-out.md) | Ignore files and handle a leaked secret | 15 min |
+| <img src="../assets/icons/history.svg" width="20" height="20" alt=""> | [11. Trace a result and share](11-trace-and-share.md) | Tag a submitted version and share a copy | 15 min |
 
 ## Practice and reference
 

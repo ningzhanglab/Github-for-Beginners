@@ -1,6 +1,6 @@
 # Lesson 2: Get set up
 
-GitHub for Research · [Go Deeper](README.md) / 2 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-1) (offline guide step 1) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 2 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-1) (offline guide step 1) · [Help](cheat-sheet.md)
 
 > **You'll learn:** how to make a GitHub account, install GitHub Desktop, and connect the two.
 > **Time:** 10 minutes. **You need:** an email address and a Mac or Windows computer.

@@ -237,7 +237,7 @@ body .frame .step .do-label {
   margin: 0 0 6px;
 }
 body .step .watch,
-body .wrap .rule-first,
+body .help-main .rule-first,
 body .frame .bridge {
   font: 15px/1.55 var(--sans);
   color: #364756;
@@ -321,39 +321,39 @@ body .frame .done-btn[aria-pressed="true"] {
   border-color: var(--research);
 }
 body .frame :is(.goal, .further a),
-body .wrap .hnav a {
+body .help-main .hnav a {
   background: none;
   box-shadow: none;
   border-radius: 6px;
   border: 1px solid var(--rule);
   font: 15px/1.5 var(--sans);
 }
-body .wrap .search {
+body .help-main .search {
   background: none;
   padding: 0;
   border: none;
   position: static;
 }
-body .wrap .search :is(input, button, label),
-body .wrap .search p {
+body .help-main .search :is(input, button, label),
+body .help-main .search p {
   font: 15px/1.55 var(--sans);
   color: var(--ink);
 }
-body .wrap .search input {
+body .help-main .search input {
   border: 1px solid #95a7b7;
   background: white;
 }
-body .wrap td,
-body .wrap th {
+body .help-main td,
+body .help-main th {
   font: 15px/1.55 var(--sans);
 }
-body .wrap th {
+body .help-main th {
   font-weight: 650;
 }
-body .wrap table {
+body .help-main table {
   background: white;
 }
-body .wrap .ic {
+body .help-main .ic {
   width: 18px;
   height: 18px;
 }
@@ -366,7 +366,7 @@ body .shell .sidebar {
   display: block;
 }
 body .shell .sidebar :is(.brand, .side-label),
-body .shell .topbar :is(.eyebrow, span.pill),
+body .shell .sim-head :is(.eyebrow, span.pill),
 body .shell .side-bottom p:first-of-type {
   display: none;
 }
@@ -424,11 +424,11 @@ body .shell .progress-rail {
 body .shell .progress-fill {
   background: var(--research);
 }
-body .shell .topbar {
+body .shell .sim-head {
   margin: 8px 0 16px;
   justify-content: flex-end;
 }
-body .shell .topbar :is(.pill, .restart) {
+body .shell .sim-head :is(.pill, .restart) {
   font: 14px var(--sans);
   color: var(--research);
   background: none;
@@ -698,7 +698,7 @@ body .frame .intro .opening .start a.button {
   body .shell .sidebar .side-bottom p {
     display: none;
   }
-  body .shell .topbar {
+  body .shell .sim-head {
     margin: 0;
   }
   body .frame .intro .opening .start a.button {

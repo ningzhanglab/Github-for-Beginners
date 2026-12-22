@@ -1,6 +1,6 @@
 # Lesson 1: What is GitHub, and why use it?
 
-GitHub for Research · [Go Deeper](README.md) / 1 of 8 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-1) (offline guide step 1) · [Help](cheat-sheet.md)
+GitHub for Research · [Go Deeper](README.md) / 1 of 11 · [Illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/#step-1) (offline guide step 1) · [Help](cheat-sheet.md)
 
 > **You'll learn:** what GitHub does, the three places where your work lives, and the six words you'll see most.
 > **Time:** 10 minutes. **You need:** nothing yet. Just read.
@@ -44,7 +44,7 @@ You never type commands. GitHub Desktop has buttons for everything in this guide
 |---|---|---|---|
 | <img src="../assets/icons/new-repo.svg" width="20" height="20" alt=""> | **Repository** (repo) | A project folder that remembers its history | All files for one paper |
 | <img src="../assets/icons/changes.svg" width="20" height="20" alt=""> | **Changes** | What's different since your last checkpoint | You edited one paragraph |
-| <img src="../assets/icons/commit.svg" width="20" height="20" alt=""> | **Commit** | Save a named checkpoint, on your computer | "Explain wage units in table 1" |
+| <img src="../assets/icons/commit.svg" width="20" height="20" alt=""> | **Commit** | Save a named checkpoint. In Desktop it stays on your computer until you push | "Explain wage units in table 1" |
 | <img src="../assets/icons/push.svg" width="20" height="20" alt=""> | **Push** | Upload your checkpoints to GitHub.com | Share your updated notes |
 | <img src="../assets/icons/pull.svg" width="20" height="20" alt=""> | **Pull** | Download changes from GitHub.com to your folder | Get a coauthor's corrections |
 | <img src="../assets/icons/branch.svg" width="20" height="20" alt=""> | **Branch** | A separate working version for trying things | Test a new specification safely |
