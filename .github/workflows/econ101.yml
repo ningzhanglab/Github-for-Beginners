@@ -1,0 +1,67 @@
+name: Standalone Econ101
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * *'
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build-guide.cjs
+      - name: Render and validate the standalone Econ101 edition
+        shell: bash
+        run: |
+          python3 econ101.py --latest
+      - name: Verify mobile and desktop exercises under a project URL
+        run: |
+          python3 -m pip install playwright
+          python3 check_reader.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: econ101-site
+          path: econ101-site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: econ101-site/
+
+  # Publishes only after the owner sets Settings > Pages > Source to "GitHub Actions".
+  # Until then Pages keeps serving the files on main and this job says so.
+  deploy:
+    needs: standalone
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || true)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          [ "$type" = workflow ] || echo "::notice::Set Settings > Pages > Source to GitHub Actions to publish the template edition."
+      - id: deployment
+        if: steps.source.outputs.type == 'workflow'
+        uses: actions/deploy-pages@v4
