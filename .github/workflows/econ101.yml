@@ -30,6 +30,10 @@ jobs:
             args+=(--latest)
           fi
           python3 econ101.py "${args[@]}"
+      - name: Verify mobile and desktop exercises under a project URL
+        run: |
+          python3 -m pip install playwright
+          python3 check_reader.py
       - uses: actions/upload-artifact@v4
         with:
           name: econ101-site
