@@ -34,3 +34,34 @@ jobs:
         with:
           name: econ101-site
           path: econ101-site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: econ101-site/
+
+  # Publishes only after the owner sets Settings > Pages > Source to "GitHub Actions".
+  # Until then Pages keeps serving the files on main and this job says so.
+  deploy:
+    needs: standalone
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || true)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          [ "$type" = workflow ] || echo "::notice::Set Settings > Pages > Source to GitHub Actions to publish the template edition."
+      - id: deployment
+        if: steps.source.outputs.type == 'workflow'
+        uses: actions/deploy-pages@v4
