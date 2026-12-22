@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const md = require('./md.cjs');
+const layout = require('./shell.cjs');
 const catalog = require('./catalog.cjs');
 const topics = require('./topics.cjs');
 const extras = require('./extras.cjs');
@@ -27,48 +28,6 @@ const PAGE_SCRIPT = `(function () {
   });
   function openTarget() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; }
   addEventListener("hashchange", openTarget); openTarget();
-  var opened = [];
-  addEventListener("beforeprint", function () { opened = all("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
-  addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); });
-  one("#printBtn").addEventListener("click", function () { print(); });
-  var fb = one("#focusBtn");
-  fb.addEventListener("click", function () { fb.setAttribute("aria-pressed", document.documentElement.classList.toggle("focus")); });
-  var q = one("#site-search");
-  q.addEventListener("keydown", function (e) { if (e.key === "Enter" && q.value.trim()) location.href = q.getAttribute("data-help") + "#q=" + encodeURIComponent(q.value.trim()); });
-
-  var bar = one(".progress"), links = all(".onpage a");
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
-    var cur = -1;
-    links.forEach(function (a, i) { var h = document.getElementById(a.getAttribute("href").slice(1)); if (h && h.getBoundingClientRect().top <= 140) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
-  }
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  var outline = one("#outline"), backdrop = one(".backdrop"), opener = one("[data-open-outline]");
-  function setOutline(open) {
-    outline.classList.toggle("open", open); backdrop.classList.toggle("show", open); opener.setAttribute("aria-expanded", open);
-    if (open) one("[data-close-outline]").focus(); else opener.focus();
-  }
-  opener.addEventListener("click", function () { setOutline(true); });
-  all("[data-close-outline]").forEach(function (b) { b.addEventListener("click", function () { setOutline(false); }); });
-  outline.addEventListener("keydown", function (e) { if (e.key === "Escape" && outline.classList.contains("open")) setOutline(false); });
-  all(".onpage a").forEach(function (a) { a.addEventListener("click", function () { if (outline.classList.contains("open")) setOutline(false); }); });
-
-  all("[data-link]").forEach(function (el) {
-    var key = el.getAttribute("data-link");
-    function set(on) { all('[data-link="' + key + '"]').forEach(function (g) { g.classList.toggle("hl", on); }); }
-    el.addEventListener("mouseenter", function () { set(true); }); el.addEventListener("mouseleave", function () { set(false); });
-  });
-  all(".m-views").forEach(function (box) {
-    var tabs = all("[role=tab]", box);
-    function select(i) { tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).hidden = k !== i; }); }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(i); });
-      t.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var j = (i + 1) % tabs.length; select(j); tabs[j].focus(); } });
-    });
-  });
 
   // Ticks stay in this browser.
   var KEY = "gh-course-lessons-done", done = [];
@@ -90,13 +49,6 @@ const PAGE_SCRIPT = `(function () {
   paint();
 })();`;
 
-// Small line drawings for the top bar and the outline button.
-const UI = {
-  focus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/></svg>',
-  print: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z"/></svg>',
-  menu: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg>',
-  close: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>',
-};
 const LEVEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', all: 'Any level' };
 const UNITS = [['Beginner', ['01', '02', '03', '04', '08']], ['Intermediate', ['05', '06']], ['Advanced', ['07', '09', '10', '11']]];
 
@@ -117,7 +69,42 @@ function margin(a, key) {
     html += `<div class="m m-views card"><span class="m-lbl">Two views</span><div class="tabs" role="tablist" aria-label="Two views">${v.map((x, i) => `<button type="button" role="tab" id="${key}-t${i}" aria-controls="${key}-v${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${esc(x[0])}</button>`).join('')}</div>${v.map((x, i) => `<div role="tabpanel" id="${key}-v${i}" aria-labelledby="${key}-t${i}" data-name="${esc(x[0])}"${i ? ' hidden' : ''}>${esc(x[1])}</div>`).join('')}</div>`;
   }
   if (a.branch) html += `<details class="m m-branch card"><summary><span class="m-lbl">Side path</span><span class="t">${esc(a.branch[0])}</span><span class="act"></span></summary><div class="body">${esc(a.branch[1])}<details class="m-deeper"><summary><span class="t">${esc(a.branch[2])}</span><span class="act"></span></summary><div class="body">${esc(a.branch[3])}</div></details></div></details>`;
+  if (a.number) html += `<div class="m m-number"><span class="m-lbl">One number</span><span class="big">${esc(a.number[0])}</span>${esc(a.number[1])}<span class="src">${esc(a.number[2])}</span></div>`;
+  if (a.link) html += `<a class="m m-link card" href="${a.link[1]}"><small>More practice</small><b>${esc(a.link[0])}</b></a>`;
+  if (a.pin) html += `<div class="m m-pin card"><span class="m-lbl">${esc(a.pin[0])}</span><dl>${a.pin[1].map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>`;
+  if (a.widget === 'recover') html += widgets.recover();
   return { html, word };
+}
+
+// Text-column blocks from the template: definition, worked example, quick check, one-line recap.
+function blocks(a, key) {
+  let html = '';
+  if (a.definition) html += `<div class="box definition"><div class="lbl">Definition</div><div class="term-name">${esc(a.definition[0])}</div><p>${esc(a.definition[1])}</p></div>\n`;
+  if (a.example) html += `<div class="box"><div class="lbl">Worked example</div><p><b>${esc(a.example.q)}</b></p><ol class="steps">${a.example.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="answer">Answer: ${esc(a.example.answer)}</div></div>\n`;
+  if (a.quiz) html += `<div class="box check" data-answer="${a.quiz.answer}"><div class="lbl">Quick check</div><fieldset><legend>${esc(a.quiz.q)}</legend>${a.quiz.options.map((o, i) => `<label><input type="radio" name="${key}" value="${i}"> ${esc(o)}</label>`).join('')}</fieldset><p class="say" role="status"></p><details><summary>Show answer</summary><p>${esc(a.quiz.why)}</p></details></div>\n`;
+  if (a.recap) html += `<p class="recap"><b>In one line</b>${esc(a.recap)}</p>\n`;
+  return html;
+}
+
+// Words from earlier lessons show a hover card the first time they appear in running text.
+function gloss(html, names = []) {
+  for (const name of names) {
+    const found = extras.words.find(w => w[0] === name);
+    if (!found) throw new Error('asides.cjs: unknown word ' + name);
+    const word = name.replace(/ \(.*\)| \/.*/g, '').toLowerCase();
+    let done = false;
+    html = html.replace(/<p>([\s\S]*?)<\/p>/g, (p, inner) => {
+      if (done) return p;
+      let skip = 0;
+      const out = inner.split(/(<[^>]+>)/).map(piece => {
+        if (piece[0] === '<') { if (/^<(a|code|b|span)\b/.test(piece)) skip++; else if (/^<\/(a|code|b|span)>/.test(piece)) skip--; return piece; }
+        if (done || skip) return piece;
+        return piece.replace(new RegExp(`\\b(${word}(?:es|s)?)\\b`, 'i'), m => { done = true; return `<span class="gloss" tabindex="0" data-def="${esc(name + ': ' + found[1])}">${m}</span>`; });
+      }).join('');
+      return `<p>${out}</p>`;
+    });
+  }
+  return html;
 }
 
 // Put margin items and widgets into the section they belong to.
@@ -134,7 +121,8 @@ function decorate(html, at = {}, file) {
     const a = at[id];
     if (!a) return heading + body;
     used.add(id);
-    if (a.widget) body += widgets[a.widget]();
+    if (a.widget && a.widget !== 'recover') body += widgets[a.widget]();
+    body += blocks(a, 'q-' + id);
     const m = margin(a, 'x-' + id);
     if (!m.html) return heading + body;
     if (m.word) body = body.replace(new RegExp(`<b>(${m.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})</b>`, 'i'), `<b class="anchor" data-link="x-${id}">$1</b>`);
@@ -144,7 +132,7 @@ function decorate(html, at = {}, file) {
   return out;
 }
 
-function build({ icon, sprite, fmt, courseNav, favicon }) {
+function build({ icon, sprite, fmt, favicon }) {
   const css = fs.readFileSync(path.join(__dirname, 'pages.css'), 'utf8');
   const titles = {};
   const outline = (up, activeFile, sections) => {
@@ -156,46 +144,13 @@ function build({ icon, sprite, fmt, courseNav, favicon }) {
   const shell = ({ file, title, description, current, body, bodyClass = '', sections = [], activeFile = '' }) => {
     const up = file.includes('/') ? '../' : '';
     const script = body.includes('data-widget=') ? RUN : '';
-    return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${esc(description)}">
-<title>${esc(title)} · GitHub for Research</title>
-<link rel="icon" href="data:image/svg+xml;base64,${favicon}">
-<style>${css}</style>
-</head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
-${sprite()}
-<a class="skip" href="#content">Skip to the content</a>
-<div class="progress" aria-hidden="true"></div>
-<header class="topbar"><div class="in">
-<a class="brand" href="${up}index.html">GitHub <span>for Research</span></a>
-<nav class="topnav" aria-label="Course">${courseNav(up, current)}</nav>
-<div class="tools">
-<label class="sr-only" for="site-search">Search</label>
-<input class="search" id="site-search" type="search" placeholder="Search, then press Enter" data-help="${up}help.html">
-<button class="tbtn" id="focusBtn" type="button" aria-pressed="false" aria-label="Focus mode">${UI.focus}<span class="tl">Focus</span></button>
-<button class="tbtn" id="printBtn" type="button" aria-label="Print">${UI.print}<span class="tl">Print</span></button>
-</div>
-</div></header>
-<div class="wrap">
-<div class="rail"><button class="outline-btn" type="button" data-open-outline aria-controls="outline" aria-expanded="false" aria-label="Open course outline">${UI.menu}</button></div>
-<aside class="outline" id="outline" aria-label="Course outline">
-<div class="outline-head">Course outline<button class="outline-btn" type="button" data-close-outline aria-label="Close course outline">${UI.close}</button></div>
-${outline(up, activeFile, sections)}
-</aside>
-<div class="backdrop" data-close-outline></div>
-<main id="content"><div class="content">
-${body}
-<p class="foot">Fictional examples. Button names were checked against GitHub Desktop 4.0.1 on a Mac; Windows wording and capital letters differ slightly. See the <a href="https://docs.github.com/en/desktop">official documentation</a>.</p>
-</div></main>
-</div>
-<script>${PAGE_SCRIPT}${script}</script>
-</body>
-</html>
-`;
+    return layout.page({
+      up, current, favicon, styles: css, before: `${sprite()}\n<a class="skip" href="#content">Skip to the content</a>`,
+      title: `${title} · GitHub for Research`, meta: `<meta name="description" content="${esc(description)}">`,
+      bodyAttrs: bodyClass ? ` class="${bodyClass}"` : '', outline: outline(up, activeFile, sections),
+      main: `<div class="content">\n${body}\n<p class="foot">Fictional examples. Button names were checked against GitHub Desktop 4.0.1 on a Mac; Windows wording and capital letters differ slightly. See the <a href="https://docs.github.com/en/desktop">official documentation</a>.</p>\n</div>`,
+      scripts: `<script>${PAGE_SCRIPT}${script}</script>`,
+    });
   };
 
   // ---- Generated Markdown, so words and buttons are written once ----------------
@@ -280,17 +235,13 @@ ${extras.pairs.map(p => `- **${p.a} ≠ ${p.b}.** ${p.text}`).join('\n')}
       facts = `<span>${kind === 'Time' ? 'Time' : 'Use it'}: <b>${time.replace(/\.$/, '')}</b></span>${need ? `<span>You need: <b>${need.replace(/\.$/, '')}</b></span>` : ''}`;
       return '';
     });
-    html = decorate(html, extra.at, file);
+    html = html.replace(/<p>(<img class="figure"[^>]*>)<\/p>\n<p><em>([\s\S]*?)<\/em><\/p>/g, '<figure class="figure-route">$1<figcaption>$2</figcaption></figure>');
+    html = gloss(decorate(html, extra.at, file), extra.gloss);
     const number = /^(\d\d)-/.exec(file);
     const connect = [prev && ['Builds on ←', prev[0]], next && ['Next →', next[0]]].filter(Boolean);
-    const header = `<header class="span">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><span aria-hidden="true">/</span><span>${level === 'all' ? 'Resources' : LEVEL[level]}</span></nav>
-<div class="kicker">${number ? 'Lesson ' + Number(number[1]) + ' of 11' : 'Resource'} · ${LEVEL[level]}</div>
-<h1>${esc(page.title.replace(/^Lesson \d+: /, ''))}</h1>
-<p class="lede">${lede}</p>
-<div class="facts">${facts}<span><a href="../help.html#wrong">Something looks different?</a></span></div>
-${extra.goals ? `<div class="split head-split"><div class="box outlined"><div class="lbl">By the end you can</div><ol>${extra.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol></div><nav class="m m-connect card" aria-label="Related lessons"><span class="m-lbl">Connections</span>${connect.map(([label, f]) => `<a href="${f}.html"><small>${label}</small><b>${esc(titles[f])}</b></a>`).join('')}</nav></div>` : ''}
-</header>`;
+    const header = layout.header({ up: '../', crumbs: [['Learn', 'learn.html'], [level === 'all' ? 'Resources' : LEVEL[level]]], kicker: `${number ? 'Lesson ' + Number(number[1]) + ' of 11' : 'Resource'} · ${LEVEL[level]}`,
+      title: page.title.replace(/^Lesson \d+: /, ''), lede, facts: `${facts}<span><a href="../help.html#wrong">Something looks different?</a></span>` })
+      .replace('</header>', () => `${extra.goals ? layout.objectives(extra.goals, connect.map(([label, f]) => [label, f + '.html', titles[f]])) : ''}</header>`);
     write(`lessons/${file}.html`, shell({
       file: `lessons/${file}.html`, title: page.title, description: summary, current: 'learn', bodyClass: file === 'ai-prompts' ? 'prompts' : '',
       sections: page.sections.filter(x => html.includes(`<h2 id="${x.id}">`)), activeFile: number ? file : '',

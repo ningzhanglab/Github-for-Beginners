@@ -42,18 +42,8 @@ function sprite() {
     `<symbol id="i-${name}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${glyphPath(glyph)}</g></symbol>`).join('')}</svg>`;
 }
 
-// The five course entries, the same on every page. `up` is '../' for pages in a folder.
-function courseNav(up, current) {
-  return [['index.html', 'Overview', 'overview'], ['learn.html', 'Learn', 'learn'], ['topics.html', 'Topics', 'topics'], ['help.html', 'Reference', 'reference'], ['examples.html', 'Examples', 'examples']]
-    .map(([href, label, key]) => `<a href="${up}${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-}
-function topbar(current, middle = '') {
-  return `<header class="bar">
-  <a class="brand" href="${current === 'overview' ? '#top' : 'index.html'}">${icon('branch', 28)}<span>GitHub for Research</span></a>
-  <nav class="top-links" aria-label="Course">${courseNav('', current)}</nav>
-  ${middle}
-</header>`;
-}
+const layout = require('./shell.cjs');
+const { widgets, RUN } = require('./widgets.js');
 
 function codeLines(ls) {
   return `<pre class="code">${ls.map(l => `<span class="${cls('ln', l.k)}">${l.k === 'add' ? '+' : l.k === 'del' ? '−' : l.k === 'warn' ? '!' : ' '} ${esc(l.t) || ' '}</span>`).join('')}</pre>`;
@@ -135,8 +125,16 @@ ${i === 13 ? '<p><a href="#step-5">Return to step 5</a> · <a href="lessons/07-w
 </section>`;
 }
 
-function page() {
-  const css = fs.readFileSync(path.join(__dirname, 'guide.css'), 'utf8');
+// [one-line recap, question, options, index of the answer, why]
+const ACT_CHECKS = [
+  ['A commit records on your computer; a push shares it.', 'Mia committed but did not push. What can Sam read?', ['The new line', 'The older online version', 'Nothing at all'], 1, 'GitHub.com changes only after a push.'],
+  ['Pull before you start; propose on a branch; merge after review.', 'Sam edited the online copy. What updates Mia’s folder?', ['Opening GitHub Desktop', 'Fetch, then Pull', 'Push'], 1, 'Fetch checks, Pull brings the change into the folder.'],
+  ['Read every change an assistant makes before you accept it.', 'The AI added the file you asked for and also edited a number. What now?', ['Merge, the file is there', 'Ask for the number to be restored before merging', 'Delete the repository'], 1, 'A correct file does not excuse an unrequested change.'],
+  ['Revert shared mistakes so the record stays honest.', 'A shared commit is wrong. Which is safest?', ['Revert it and push', 'Force push', 'Discard changes'], 0, 'Revert adds a new commit and keeps the history.'],
+];
+
+function page(favicon) {
+  const css = pageStyles();
   const js = fs.readFileSync(path.join(__dirname, 'guide.js'), 'utf8');
   const n = story.steps.length;
   let body = '';
@@ -144,36 +142,19 @@ function page() {
     const steps = story.steps.map((s, i) => [s, i]).filter(([s]) => s.act === act.id);
     body += `<section class="act" id="${act.id}"><h2>${esc(act.title)}</h2><p>${esc(act.blurb)}</p></section>\n`;
     body += steps.map(([s, i]) => stepSection(s, i, n)).join('\n');
+    const c = ACT_CHECKS[story.acts.indexOf(act)];
+    body += `<p class="oneline"><b>In one line</b>${esc(c[0])}</p>\n<div class="box check" data-answer="${c[3]}"><div class="lbl">Quick check</div><fieldset><legend>${esc(c[1])}</legend>${c[2].map((o, i) => `<label><input type="radio" name="check-${act.id}" value="${i}"> ${esc(o)}</label>`).join('')}</fieldset><p class="say" role="status"></p><details><summary>Show answer</summary><p>${esc(c[4])}</p></details></div>\n`;
   }
-  const navSteps = story.acts.map(act => `<li class="nav-act"><a href="#${act.id}">${esc(act.title.replace(/^Part \d: /, ''))}</a><ol>${story.steps.map((s, i) => [s, i]).filter(([s]) => s.act === act.id).map(([s, i]) => `<li><a href="#step-${i + 1}" data-nav="step-${i + 1}"><span class="n">${i + 1}</span>${esc(s.title)}</a></li>`).join('')}</ol></li>`).join('');
+  const navSteps = story.acts.map((act, a) => `<details class="unit" open><summary><span class="n">${String(a + 1).padStart(2, '0')}</span>${esc(act.title.replace(/^Part \d: /, ''))}</summary><ul class="lessons">${story.steps.map((s, i) => [s, i]).filter(([s]) => s.act === act.id).map(([s, i]) => `<li><a href="#step-${i + 1}" data-nav="step-${i + 1}"><span class="n">${i + 1}</span>${esc(s.title)}</a></li>`).join('')}</ul></details>`).join('');
 
   const recap = story.steps.map((s, i) => `<tr><td>${icon(s.icon, 26)}</td><td><a href="#step-${i + 1}">${i + 1}. ${esc(s.title)}</a></td><td>${icon(PLACE[s.active].icon, 18)} ${PLACE[s.active].name}</td><td>${fmt(s.do[s.do.length - 1])}</td></tr>`).join('');
 
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Learn GitHub by following one small project from start to finish. Every step shows your folder, GitHub Desktop and GitHub.com side by side. No coding, no terminal.">
-<meta property="og:title" content="GitHub for Research">
-<meta property="og:description" content="No coding, no terminal: learn GitHub Desktop by following one small project. Pick what you need, or start at step 1.">
-<meta name="theme-color" content="#fbfbfa">
-<title>GitHub for Research: follow one project from start to finish</title>
-<link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(path.join(root, 'assets/icons/branch.svg')).toString('base64')}">
-<style>${css}</style>
-</head>
-<body id="top">
-${sprite()}
-<a class="skip" href="#story">Skip to the story</a>
-${topbar('overview', `<div class="progress" id="progress" hidden><span id="progressText"></span><span class="meter" aria-hidden="true"><i id="progressFill"></i></span></div>
-  <details class="jump"><summary id="jumpLabel">All steps</summary><nav aria-label="All steps"><ol class="nav"><li class="nav-more"><a href="course.html">Practice simulator</a><a href="learn.html">All lessons</a></li>${navSteps}</ol></nav></details>`)}
-
-<div class="frame">
-<nav class="side" aria-label="All steps"><ol class="nav">${navSteps}</ol></nav>
-<main>
+  const goals = ['Say what is in your folder, in Desktop and on GitHub.com', 'Save, commit and push a change', 'Catch an unwanted edit and undo a shared one'];
+  const header = layout.header({ up: '', crumbs: [['Overview']], kicker: 'Illustrated guide · Beginner', title: 'GitHub for Research',
+    lede: 'Your coauthor sees a different draft. How do you find out which changes were saved and shared?', facts: `<span><b>${n}</b> steps</span><span>Level: <b>Introductory</b></span><span>Stop after any step</span>` });
+  const content = `<div class="frame"><div>
+${header}
 <section class="intro">
-  <p class="series">Ning Zhang Lab &nbsp; / &nbsp; Research Tools</p>
-  <h1>GitHub for Research</h1>
   <div class="opening"><div><h2>Where did the wage result go?</h2>
   <p>Mia added a line to her research notes. Switch to GitHub.com to see what her coauthor Sam can read.</p>
   <p class="start"><a class="button" id="startBtn" href="#step-1">Follow a file through three places</a><a class="button continue" id="continueBtn" href="#step-1" hidden></a></p>
@@ -189,6 +170,7 @@ ${topbar('overview', `<div class="progress" id="progress" hidden><span id="progr
     </fieldset>
   </section></div></div>
   <p class="quick-fixes"><b>Stuck?</b> <a href="help.html#old-version">My coauthor sees the old version</a> · <a href="help.html#changes-missing">I can’t see my changes</a> · <a href="help.html#pushed-mistake">Undo something I shared</a> · <a href="lessons/07-work-with-ai.html">Check an AI edit</a></p>
+  ${layout.objectives(goals, [['Practise →', 'course.html', 'Practice simulator'], ['Go deeper →', 'learn.html', 'Learning paths']])}
   <details class="before jumpto"><summary id="goals">Jump to what you need</summary><div class="goals">${extras.goals.map(g => `<a class="goal" href="${g.href || '#step-' + g.step}">${icon(g.icon, 36)}<span><b>${esc(g.title)}</b>${esc(g.hint)}</span></a>`).join('')}</div></details>
   <h2 id="start">One file, three places</h2>
   <p>Follow <code>notes.md</code> through steps 1–5. You can then <a href="#step-14">review an AI edit</a> or continue with Sam. The <a href="course.html">practice simulator</a> lets you try the buttons without changing your files.</p>
@@ -252,37 +234,41 @@ ${body}
   <p>Mia, Sam and the wage numbers are made up. For exact button names, see the <a href="https://docs.github.com/en/desktop">official GitHub Desktop documentation</a>. The screens on this page are simplified drawings, not screenshots.</p>
   <p>This page doesn’t connect to your GitHub account. <a href="${REPO}">Source on GitHub</a>.</p>
 </footer>
-</main>
-</div>
-<script type="application/json" id="glossary">${JSON.stringify(extras.glossary).replace(/</g, '\\u003c')}</script>
-<script>${js}</script>
-</body>
-</html>
-`;
+</div></div>`;
+  return layout.page({
+    current: 'overview', favicon, mainClass: 'guide-main', bodyAttrs: ' id="top"', styles: css, before: `${sprite()}\n<a class="skip" href="#story">Skip to the story</a>`,
+    title: 'GitHub for Research: follow one project from start to finish',
+    meta: `<meta name="description" content="Learn GitHub by following one small project from start to finish. Every step shows your folder, GitHub Desktop and GitHub.com side by side. No coding, no terminal.">
+<meta property="og:title" content="GitHub for Research">
+<meta property="og:description" content="No coding, no terminal: learn GitHub Desktop by following one small project. Pick what you need, or start at step 1.">`,
+    barTools: '<button class="tbtn" type="button" id="jumpLabel" data-open-outline aria-controls="outline" aria-expanded="false">All steps</button>',
+    outline: `<div class="prog" id="progress" hidden><span id="progressText"></span><div class="track"><i id="progressFill"></i></div></div>${navSteps}<p class="prog"><a href="course.html">Practice simulator</a> · <a href="learn.html">All lessons</a></p>`,
+    main: content,
+    scripts: `<script type="application/json" id="glossary">${JSON.stringify(extras.glossary).replace(/</g, '\\u003c')}</script>\n<script>${js}</script>`,
+  });
+}
+
+// Old page styles first, then the template components, so the template wins.
+function pageStyles() {
+  const read = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
+  const components = read('pages.css').split('\n').filter(l => /^\s*(\.(box|check|outlined|steps|answer|m-slider|m |m\b|card|stops|cases|range|widget|say|acts)|@media \(max-width: 1099px\) \{ \.content)/.test(l)).join('\n');
+  return [read('guide.css'), read('research.css'), components, read('guide-template.css')].join('\n');
 }
 
 function build() {
   const a = assets.build();
-  // Keep the downloadable guide, quick answers and simulator self-contained.
-  const reader = fs.readFileSync(path.join(__dirname, 'textbook.js'), 'utf8');
-  const style = fs.readFileSync(path.join(__dirname, 'research.css'), 'utf8');
+  // Every page is self-contained and uses the same layout.
   const favicon = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#205d9e" stroke-width="2" stroke-linecap="round">${drawings.branch}</svg>`).toString('base64');
-  const wrap = html => html.replace(/<link rel="icon"[^>]*>/, '')
-    .replace('</head>', () => `<link rel="icon" href="data:image/svg+xml;base64,${favicon}"><style>${style}</style></head>`)
-    .replace(/<script data-local-reader>[\s\S]*?<\/script>\n?/, '')
-    .replace('</body>', () => '<script data-local-reader>' + reader + '</script>\n</body>');
-  const pages = require('./build-pages.cjs').build({ icon, sprite, fmt, courseNav, favicon });
-  const simulator = path.join(root, 'course.html');
-  const practice = fs.readFileSync(path.join(__dirname,'simulator.html'), 'utf8')
-    .replace('[[COURSE_NAV]]', () => courseNav('', 'practice'))
+  const pages = require('./build-pages.cjs').build({ icon, sprite, fmt, favicon });
+  const source = fs.readFileSync(path.join(__dirname, 'simulator.html'), 'utf8')
     .replace('[[TERMS]]', () => JSON.stringify(extras.words).replace(/</g, '\\u003c'))
     .replace(/\[icon:([a-z-]+)\]/g, (_, key) => {
       if (!glyphPath(key)) throw new Error('Unknown symbol ' + key);
       return `<svg aria-hidden="true" class="pen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${glyphPath(key)}</svg>`;
     });
-  fs.writeFileSync(simulator, wrap(practice));
-  fs.writeFileSync(path.join(root, 'index.html'), wrap(page().replace(/^ +$/gm, '')));
-  fs.writeFileSync(path.join(root, 'help.html'), wrap(require('./build-help.cjs').page({ esc, fmt, icon, sprite, topbar, REPO, extras, index: pages.index })));
+  fs.writeFileSync(path.join(root, 'course.html'), require('./build-sim.cjs').page({ source, styles: pageStyles(), favicon }));
+  fs.writeFileSync(path.join(root, 'index.html'), page(favicon).replace(/^ +$/gm, ''));
+  fs.writeFileSync(path.join(root, 'help.html'), require('./build-help.cjs').page({ esc, fmt, icon, sprite, extras, index: pages.index, favicon, styles: pageStyles(), layout, widgets, RUN }));
   const kb = Math.round(fs.statSync(path.join(root, 'index.html')).size / 1024);
   console.log(`Built index.html (${kb} KB) and help.html: ${story.steps.length} story steps; ${pages.lessons} lesson pages, ${pages.items} catalog entries; ${a.icons} icons and ${a.routes} route pictures for the lessons.`);
 }

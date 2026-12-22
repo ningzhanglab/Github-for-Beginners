@@ -20,7 +20,8 @@ The build generates every `.html` page except `workflows.html` and the old forwa
 | To change… | Edit |
 |---|---|
 | A step's words, or what a place shows in a step | [`tools/story.cjs`](tools/story.cjs) |
-| Shared web styles | [`tools/research.css`](tools/research.css) |
+| The layout of every page (from the Econ101 lesson template) | [`tools/shell.cjs`](tools/shell.cjs), [`tools/shell.css`](tools/shell.css) |
+| Content styles of the guide, reference and simulator | [`tools/research.css`](tools/research.css), [`tools/guide-template.css`](tools/guide-template.css) |
 | Simulator content and behavior | [`tools/simulator.html`](tools/simulator.html) |
 | Base guide styles | [`tools/guide.css`](tools/guide.css) |
 | Lesson text | `lessons/*.md` |
@@ -31,7 +32,7 @@ The build generates every `.html` page except `workflows.html` and the old forwa
 | Objectives, margin notes and which section gets an interactive block | [`tools/asides.cjs`](tools/asides.cjs) |
 | The interactive blocks | [`tools/widgets.js`](tools/widgets.js) |
 | Contents highlighting and the phone step menu | [`tools/guide.js`](tools/guide.js) |
-| The page's layout, intro and closing sections | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
+| The guide's intro, parts, checks and closing sections | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
 | Web icon overrides and favicon | [`tools/build-guide.cjs`](tools/build-guide.cjs) |
 | Base glyphs and Markdown icons | [`tools/icons.cjs`](tools/icons.cjs) |
 | The route pictures in the Markdown lessons | [`tools/routes.cjs`](tools/routes.cjs) |
@@ -55,3 +56,5 @@ Pull requests that touch the guide run browser tests in `tests/`: the guide (`si
 Official reference: [GitHub Pages: configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 *GitHub Pages sites are public. Don't put personal or confidential information in the repository.*
+
+`tools/textbook.js` is the Econ101 site's reader. The standalone pages no longer embed it; the file is kept for the site.

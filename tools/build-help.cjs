@@ -59,8 +59,11 @@ const SCRIPT = `(function () {
   function dropSheet() { if (sheet) { sheet.remove(); sheet = null; } document.body.classList.remove("sheet"); }
   document.getElementById("print-sheet").addEventListener("click", function () { makeSheet(); window.print(); });
   addEventListener("afterprint", dropSheet);
-  var pre = (location.hash.match(/[#?&]q=([^&]*)/) || [])[1];
-  if (pre) { q.value = pre; try { q.value = decodeURIComponent(pre); } catch (_) {} run(); }
+  function fromHash() {
+    var pre = (location.hash.match(/[#?&]q=([^&]*)/) || [])[1];
+    if (pre) { q.value = pre; try { q.value = decodeURIComponent(pre); } catch (_) {} run(); q.scrollIntoView({ block: "center" }); }
+  }
+  addEventListener("hashchange", fromHash); fromHash();
 })();`;
 
 const OLD_VERSION = `<section class="guide-block" id="old-version">
@@ -80,16 +83,13 @@ const OLD_VERSION = `<section class="guide-block" id="old-version">
 const RECOVERY = `<section class="guide-block" id="recovery">
   <h2>Which recovery do I need?</h2>
   <p>Choose by how far the mistake has travelled.</p>
-  <details><summary>It is in my file, not committed</summary><p>Copy anything worth keeping. In <b class="ui">Changes</b>, right-click the file and choose <b class="ui">Discard changes…</b>. <a href="lessons/08-fix-mistakes.html#step-2-an-unwanted-edit-you-havent-committed">Details</a></p></details>
-  <details><summary>I committed it but have not pushed</summary><p>Click <b class="ui">Undo</b> at the bottom of the Changes tab. Your edits come back for you to fix. <a href="#unpushed-mistake">Details</a></p></details>
-  <details><summary>It is pushed or merged</summary><p>In <b class="ui">History</b>, right-click the commit, choose <b class="ui">Revert changes in commit</b>, then <b class="ui">Push origin</b>. <a href="#pushed-mistake">Details</a></p></details>
-  <details><summary>It is a password, key or private data</summary><p>Cancel the password or key first and tell the project owner. A revert leaves it readable in history. <a href="lessons/10-keep-things-out.html#act-on-the-secret-first">What to do</a></p></details>
-  <details><summary>Desktop shows a conflict</summary><p>Choose the right text, or abort and decide later. <a href="lessons/09-resolve-a-conflict.html">Practise it</a></p></details>
+  [[SLIDER]]
+  <p class="meta">Full steps: <a href="lessons/08-fix-mistakes.html#step-2-an-unwanted-edit-you-havent-committed">not committed</a> · <a href="#unpushed-mistake">not pushed</a> · <a href="#pushed-mistake">pushed or merged</a> · <a href="lessons/10-keep-things-out.html#act-on-the-secret-first">a secret</a> · <a href="lessons/09-resolve-a-conflict.html">Desktop shows a conflict</a></p>
 </section>`;
 
-function page({ esc, fmt, icon, sprite, topbar, REPO, extras, index }) {
+function page({ esc, fmt, icon, sprite, extras, index, favicon, styles, layout, widgets, RUN }) {
+  const REPO = "https://github.com/ningzhanglab/Github-for-Beginners";
   const search = fs.readFileSync(path.join(__dirname, 'search.js'), 'utf8').replace(/\nif \(typeof module[^\n]*\n/, '\n');
-  const css = fs.readFileSync(path.join(__dirname, 'guide.css'), 'utf8');
   const hay = (...parts) => esc(parts.join(' ').replace(/[*`]/g, '').toLowerCase());
 
   const symptoms = extras.symptoms.map(r => `<tr id="${r.id}" data-s="${hay(r.see, r.means, r.do, r.aliases)}"><td class="ic-cell">${icon(r.icon, 26)}</td><td data-label="What you see"><b>${esc(r.see)}</b></td><td data-label="Usually means">${esc(r.means)}</td><td data-label="Do this">${fmt(r.do)}${r.step ? ` <a class="seelink" href="index.html#step-${r.step}">See step ${r.step}</a>` : ''}</td></tr>`).join('');
@@ -97,25 +97,10 @@ function page({ esc, fmt, icon, sprite, topbar, REPO, extras, index }) {
   const words = extras.words.map(([w, d]) => `<tr data-s="${hay(w, d)}"><td data-label="Word"><b>${esc(w)}</b></td><td data-label="Meaning">${esc(d)}</td></tr>`).join('');
   const pairs = extras.pairs.map(p => `<div>${icon(p.icon, 32)}<p><b>${esc(p.a)} ≠ ${esc(p.b)}.</b> ${esc(p.text)}</p></div>`).join('');
 
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Quick answers for GitHub Desktop beginners: what to do when something looks different, where to click for each task, and every GitHub word in plain English. Searchable and printable.">
-<meta property="og:title" content="GitHub for Research: Help">
-<meta property="og:description" content="Search quick answers: push rejected, files disappeared, undo a commit, merge conflicts, and every GitHub word in plain English.">
-<meta name="theme-color" content="#fbfbfa">
-<title>Help: quick answers for GitHub Desktop beginners</title>
-<link rel="icon" href="data:image/svg+xml;base64,${fs.readFileSync(path.join(__dirname, '..', 'assets/icons/branch.svg')).toString('base64')}">
-<style>${css}</style>
-</head>
-<body id="top" class="help-page">
-${sprite()}
-<a class="skip" href="#answers">Skip to the answers</a>
-${topbar('help')}
-<main class="wrap">
-  <h1>Find a quick answer</h1>
+  const sections = [['old-version', 'My coauthor sees the old version'], ['recovery', 'Which recovery do I need?'], ['wrong', 'Something looks different'], ['want', 'I want to…'], ['words', 'Words']];
+  const main = `<div class="frame help-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Reference</span></nav><div class="kicker">Reference · Any level</div>
+<h1>Find a quick answer</h1>
   <p class="lede">Type a word, a button name or what you see, or scroll. New to GitHub? <a href="learn.html">Choose a learning path</a>.</p>
 
   <div class="search" role="search">
@@ -132,7 +117,7 @@ ${topbar('help')}
 
   <div id="answers">
   ${OLD_VERSION}
-  ${RECOVERY}
+  ${RECOVERY.replace('[[SLIDER]]', () => widgets.recover())}
   <section class="hsec" id="wrong">
     <h2>Something looks different</h2>
     <div class="table-wrap"><table><thead><tr><th></th><th>What you see</th><th>Usually means</th><th>Do this</th></tr></thead><tbody>${symptoms}</tbody></table></div>
@@ -159,12 +144,16 @@ ${topbar('help')}
   <footer class="foot">
     <p>Button names follow current GitHub Desktop. If yours look different, see the <a href="https://docs.github.com/en/desktop">official GitHub Desktop documentation</a>. This page doesn’t connect to your GitHub account. <a href="${REPO}">Source on GitHub</a>.</p>
   </footer>
-</main>
-<script type="application/json" id="search-index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script>
-<script>${search}${SCRIPT}</script>
-</body>
-</html>
-`;
+</div>`;
+  return layout.page({
+    current: 'reference', favicon, styles, bodyAttrs: ' class="help-page" id="top"', before: `${sprite()}\n<a class="skip" href="#answers">Skip to the answers</a>`,
+    title: 'Quick answers · GitHub for Research',
+    meta: '<meta name="description" content="Quick answers for GitHub Desktop beginners: what to do when something looks different, where to click for each task, and every GitHub word in plain English. Searchable and printable.">',
+    outline: `<ul class="onpage" aria-label="On this page">${sections.map(x => `<li><a href="#${x[0]}">${x[1]}</a></li>`).join('')}</ul><p class="prog"><a href="index.html">The illustrated guide</a> · <a href="topics.html">Topics</a></p>`,
+    main,
+    scripts: `<script type="application/json" id="search-index">${JSON.stringify(index).replace(/</g, '\\u003c')}</script>
+<script>${search}${SCRIPT}</script>\n<script>${RUN}</script>`,
+  });
 }
 
 module.exports = { page };

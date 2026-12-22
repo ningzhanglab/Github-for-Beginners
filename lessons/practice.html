@@ -3,98 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfbfa">
 <meta name="description" content="Hands-on labs with a clear finish line.">
 <title>Practise everything · GitHub for Research</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjA1ZDllIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYgNXYxMW0wLTJjMC01IDEyIDAgMTItNyIvPjxjaXJjbGUgY3g9IjYiIGN5PSIxOSIgcj0iMi41Ii8+PGNpcmNsZSBjeD0iMTgiIGN5PSI0LjUiIHI9IjIuNSIvPjwvc3ZnPg==">
-<style>/* Layout from the Econ 101 lesson template, with local font fallbacks: these pages make no network requests. */
-  :root {
-    --accent: #1F5C99;
-    --accent-soft: #EEF3F8;
-    --panel: #F4F5F6;
-    --bg: #FBFBFA;
-    --ink: #14171A;
-    --text: #24292F;
-    --muted: #4B535C;
-    --faint: #5B6169;
-    --line: #E3E5E8;
-    --serif: 'Source Serif 4', Georgia, serif;
-    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    --measure: 660px;   /* text column */
-    --note: 250px;      /* margin column */
-    --gap: 48px;        /* between text and margin */
-    --outline: 230px;   /* left outline */
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  button { font: inherit; color: inherit; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-  /* ---------- Top bar ---------- */
-  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
-  .topbar { border-bottom: 1px solid var(--line); font-family: var(--sans); }
-  .topbar .in { max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 28px; }
-  .brand { font-weight: 600; font-size: 17px; color: var(--ink); letter-spacing: -.01em; }
-  .brand span { color: var(--accent); }
-  .topnav { display: flex; gap: 22px; font-size: 14px; }
-  .topnav a { color: var(--muted); }
-  .topnav a[aria-current] { color: var(--ink); font-weight: 500; }
-  .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-  .search { width: 200px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font: 14px var(--sans); background: transparent; }
-  .tbtn { height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: 13.5px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .tbtn:hover { color: var(--ink); border-color: var(--faint); }
-  .tbtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-  .tbtn svg { width: 15px; height: 15px; }
-
-  /* ---------- Page grid ---------- */
-  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px 96px; display: grid; grid-template-columns: var(--outline) minmax(0, 1fr); gap: 40px; }
-  main { min-width: 0; }
-  .content { max-width: var(--measure); margin-right: calc(var(--note) + var(--gap)); }
-  .span { margin-right: calc(-1 * (var(--note) + var(--gap))); clear: both; }
-  .split { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--note); gap: 0 var(--gap); align-items: start; }
-
-  /* ---------- Left outline ---------- */
-  .rail { display: none; }
-  .outline { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 32px 0 40px; font-family: var(--sans); }
-  .outline-head { display: none; }
-  .outline summary { list-style: none; cursor: pointer; }
-  .outline summary::-webkit-details-marker { display: none; }
-  .prog { font-size: 12px; color: var(--faint); margin-bottom: 16px; }
-  .prog .bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; overflow: hidden; }
-  .prog .bar i { display: block; height: 100%; background: var(--accent); }
-  .unit { margin-bottom: 6px; }
-  .unit > summary { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--ink); }
-  .unit > summary .n { font: 500 11px var(--mono); color: var(--faint); min-width: 20px; }
-  .unit > summary::after { content: '+'; margin-left: auto; color: var(--faint); font-weight: 400; }
-  .unit[open] > summary::after { content: '–'; }
-  .lessons { list-style: none; margin: 2px 0 10px 9px; padding: 0; border-left: 1px solid var(--line); }
-  .lessons a { display: flex; gap: 8px; align-items: baseline; margin-left: -1px; padding: 5px 0 5px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); border-left: 2px solid transparent; }
-  .lessons a:hover { color: var(--ink); text-decoration: none; }
-  .lessons > li > a.done::before { content: '✓'; color: var(--faint); font-size: 11px; }
-  .lessons a[aria-current="page"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
-  .onpage { list-style: none; margin: 4px 0 6px; padding: 0 0 0 14px; }
-  .onpage a { display: block; padding: 3px 0 3px 12px; font-size: 13px; color: var(--faint); border-left: 1px solid var(--line); }
-  .onpage a.active { color: var(--accent); border-left-color: var(--accent); }
-  .outline-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; }
-  .outline-btn:hover { color: var(--ink); border-color: var(--faint); }
-  .outline-btn svg { width: 18px; height: 18px; }
-  .backdrop { display: none; }
-
-  /* ---------- Lesson header (spans text + margin) ---------- */
-  .crumbs { font: 13px var(--sans); color: var(--faint); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .crumbs a { color: var(--faint); }
-  .kicker { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-top: 32px; }
-  h1 { margin: 10px 0 0; font-size: 52px; line-height: 1.1; font-weight: 700; color: var(--ink); letter-spacing: -.02em; text-wrap: balance; max-width: 880px; }
-  .lede { margin: 18px 0 0; font-size: 22px; line-height: 1.5; font-style: italic; color: var(--muted); max-width: 760px; }
-  .facts { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 13.5px var(--sans); color: var(--faint); }
-  .facts b { color: var(--ink); font-weight: 500; }
-  .head-split { margin-top: 32px; }
-  .head-split .box { margin: 0; }
-
+<style>/* Text, margin and box components from the Econ 101 lesson template, plus this course’s interactive blocks. */
   /* ---------- Text ---------- */
   h2 { clear: both; font-size: 30px; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); margin: 52px 0 16px; scroll-margin-top: 24px; }
   h2 .num { font: 500 14px var(--mono); color: var(--faint); display: block; margin-bottom: 6px; letter-spacing: .04em; }
@@ -203,87 +116,7 @@
   .check details summary { cursor: pointer; font: 600 14px var(--sans); color: var(--accent); }
   .check details p { margin-top: 10px; }
 
-  .pager { clear: both; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-family: var(--sans); }
-  .pager a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
-  .pager a:hover { border-color: var(--accent); text-decoration: none; }
-  .pager small { display: block; font-size: 12px; color: var(--faint); margin-bottom: 4px; }
-  .pager .next { text-align: right; }
 
-  /* ---------- Focus mode: text only ---------- */
-  .focus .wrap { grid-template-columns: minmax(0, 1fr); }
-  .focus .outline, .focus .rail, .focus .margin, .focus .side, .focus .split > :last-child, .focus .topnav, .focus .search, .focus .outline-btn { display: none !important; }
-  .focus .content { margin: 0 auto; }
-  .focus .span { margin-right: 0; }
-  .focus .split, .focus .pin-row, .focus .wide figcaption { grid-template-columns: minmax(0, 1fr); }
-
-  /* ---------- Drawer (used below 1300px) ---------- */
-  @media (max-width: 1299px) {
-    .wrap { grid-template-columns: 44px minmax(0, 1fr); gap: 32px; }
-    .rail { display: block; }
-    .rail .outline-btn { display: inline-flex; position: sticky; top: 24px; margin-top: 36px; }
-    .outline { position: fixed; z-index: 40; left: 0; top: 0; height: 100vh; height: 100dvh; width: 300px; max-height: none; padding: 20px 24px 40px; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 0 10px 40px rgba(20,23,26,.12); transform: translateX(-105%); transition: transform .25s ease; visibility: hidden; }
-    .outline.open { transform: none; visibility: visible; }
-    .outline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-weight: 600; font-size: 14px; color: var(--ink); }
-    .outline-head .outline-btn { display: inline-flex; width: 36px; height: 36px; }
-    .backdrop.show { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(20,23,26,.25); }
-  }
-  /* Margin items drop below their paragraph */
-  @media (max-width: 1099px) {
-    .content { margin-right: 0; }
-    .span { margin-right: 0; }
-    .row { display: flex; flex-direction: column; }
-    .row > .margin { order: 2; float: none; width: auto; margin: 0 0 8px; }
-    .split, .pin-row, .wide figcaption { grid-template-columns: minmax(0, 1fr); }
-    .split > :last-child { margin-top: 16px; }
-    .m-branch::before, .m-branch::after { display: none; }
-    .m-pin { position: static; }
-    .gloss::after { width: 220px; }
-    .chart-slot { aspect-ratio: 16 / 10; }
-  }
-  /* Phone */
-  @media (max-width: 859px) {
-    .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .topnav, .search { display: none; }
-    .tbtn .tl { display: none; }
-    .rail .outline-btn { position: fixed; top: auto; bottom: 20px; right: 20px; margin: 0; z-index: 20; width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 4px 16px rgba(20,23,26,.15); color: var(--ink); }
-    .outline { width: min(320px, 86vw); }
-    h1 { font-size: 36px; }
-    .lede { font-size: 19px; }
-    .pager { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- Print: clean handout ---------- */
-  @media print {
-    @page { margin: 18mm 16mm; }
-    body { background: #fff; }
-    .progress, .topbar, .outline, .rail, .backdrop, .crumbs, .pager, .m-slider input, .tabs, .m .act { display: none !important; }
-    .wrap { display: block; padding: 0; max-width: none; }
-    .content { max-width: none; margin: 0; }
-    .span { margin: 0; }
-    .row { display: flex; flex-direction: column; }
-    .row > .margin, .side { order: 2; float: none; width: auto; margin: -6pt 0 14pt; padding: 6pt 0 0 12pt; border-left: 1.5pt solid #C4C8CD; }
-    .split, .pin-row, .wide figcaption { display: block; }
-    .note, .m { font-size: 9pt; margin-bottom: 6pt; border: 0 !important; padding: 0 !important; }
-    .m-branch::before, .m-branch::after, .gloss::after { display: none; }
-    .m-pin { position: static; }
-    .m-views [role=tabpanel] { display: block !important; }
-    .m-views [role=tabpanel]::before { content: attr(data-name) ': '; font-weight: 600; color: var(--ink); }
-    p { font-size: 11pt; line-height: 1.55; orphans: 3; widows: 3; }
-    h1 { font-size: 24pt; } h2 { font-size: 16pt; margin-top: 18pt; break-after: avoid; }
-    .box, figure, .equation { break-inside: avoid; }
-    .chart-slot { aspect-ratio: 16 / 7; }
-    a { color: var(--ink); }
-  }
-
-/* ---------- This course: additions to the template ---------- */
-:root { color-scheme: light; --serif: 'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: #fff; padding: 10px; z-index: 60; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-[id] { scroll-margin-top: 16px; }
-.topbar .in { min-height: 60px; height: auto; flex-wrap: wrap; row-gap: 0; }
-.topnav { flex-wrap: wrap; }
-.topnav a { display: inline-block; padding: 11px 0; }
-.topnav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
 main a { overflow-wrap: anywhere; } main td a { overflow-wrap: normal; }
 .content h3 { font-size: 21px; line-height: 1.3; color: var(--ink); margin: 34px 0 8px; }
 .content h4 { font-size: 19px; color: var(--ink); margin: 22px 0 6px; }
@@ -329,11 +162,8 @@ summary { cursor: pointer; }
 .topic { border-top: 1px solid var(--line); }
 .index { columns: 2; padding-left: 18px; } .content .index li { font: 15px/1.9 var(--sans); }
 .donebtn[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-.foot { margin-top: 48px; font: 13px/1.6 var(--sans); color: var(--faint); }
 @media (max-width: 1099px) { .content { max-width: var(--measure); margin-left: auto; margin-right: auto; } .row::after { display: none; } }
 @media (max-width: 859px) {
-  .topbar .in { padding: 4px 16px; column-gap: 12px; }
-  .topnav { display: flex; order: 3; width: 100%; column-gap: 14px; }
   .content li { font-size: 18px; } p { font-size: 18px; }
   .places { grid-template-columns: minmax(0, 1fr); }
   .path dl { grid-template-columns: minmax(0, 1fr); }
@@ -341,37 +171,236 @@ summary { cursor: pointer; }
   table { font-size: 14px; }
 }
 @media print { .skip, .copy, .acts, .range, .stops, .donebtn, .progress { display: none !important; } .cases li[hidden] { display: list-item !important; } body { background: #fff; } pre { white-space: pre-wrap; } }
+
+/* Template components used on lesson pages */
+.content figure.figure-route { margin: 18px 0 24px; }
+.content figure.figure-route img { margin: 0; }
+.check label:has(input:checked) { border-color: var(--accent); }
+.check .say { margin: 8px 0; }
+.gloss::after { white-space: normal; text-align: left; }
+.content .m-slider li, .content .m-slider ol { font-size: 13px; line-height: 1.55; }
+/* The template's hover card must take no room while hidden, and must not run off a phone. */
+.gloss::after { display: none; }
+.gloss:hover::after, .gloss:focus::after { display: block; }
+@media (max-width: 859px) { .gloss::after { position: fixed; left: 16px; right: 16px; bottom: 16px; width: auto; } }
+.margin .stops{display:none}
+
+/* The Econ 101 lesson template: top bar, outline, drawer and lesson header. Fonts fall back to local ones; no network requests. */
+  :root {
+    --accent: #1F5C99;
+    --accent-soft: #EEF3F8;
+    --panel: #F4F5F6;
+    --bg: #FBFBFA;
+    --ink: #14171A;
+    --text: #24292F;
+    --muted: #4B535C;
+    --faint: #5B6169;
+    --line: #E3E5E8;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --measure: 660px;   /* text column */
+    --note: 250px;      /* margin column */
+    --gap: 48px;        /* between text and margin */
+    --outline: 230px;   /* left outline */
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  body { line-height: 1.5; margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- Top bar ---------- */
+  .readbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
+  .topbar { border-bottom: 1px solid var(--line); font-family: var(--sans); }
+  .topbar .in { max-width: 1360px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 28px; }
+  .brand { font-weight: 600; font-size: 17px; color: var(--ink); letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .topnav { display: flex; gap: 22px; font-size: 14px; }
+  .topnav a { color: var(--muted); }
+  .topnav a[aria-current] { color: var(--ink); font-weight: 500; }
+  .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .site-search { width: 200px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; font: 14px var(--sans); background: transparent; }
+  .tbtn { height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: 13.5px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .tbtn:hover { color: var(--ink); border-color: var(--faint); }
+  .tbtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .tbtn svg { width: 15px; height: 15px; }
+
+  /* ---------- Page grid ---------- */
+  .layout { max-width: 1360px; margin: 0 auto; padding: 0 24px 96px; display: grid; grid-template-columns: var(--outline) minmax(0, 1fr); gap: 40px; }
+  main#content { min-width: 0; max-width: none; margin: 0; padding: 0; }
+  .content { max-width: var(--measure); margin-right: calc(var(--note) + var(--gap)); }
+  .span { margin-right: calc(-1 * (var(--note) + var(--gap))); clear: both; }
+  .split { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--note); gap: 0 var(--gap); align-items: start; }
+
+  /* ---------- Left outline ---------- */
+  .rail { display: none; }
+  .outline { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 32px 0 40px; font-family: var(--sans); }
+  .outline-head { display: none; }
+  .outline summary { list-style: none; cursor: pointer; }
+  .outline summary::-webkit-details-marker { display: none; }
+  .prog { font-size: 12px; color: var(--faint); margin-bottom: 16px; }
+  .prog .track { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; overflow: hidden; }
+  .prog .track i { display: block; height: 100%; background: var(--accent); }
+  .unit { margin-bottom: 6px; }
+  .unit > summary { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .unit > summary .n { font: 500 11px var(--mono); color: var(--faint); min-width: 20px; }
+  .unit > summary::after { content: '+'; margin-left: auto; color: var(--faint); font-weight: 400; }
+  .unit[open] > summary::after { content: '–'; }
+  .lessons { list-style: none; margin: 2px 0 10px 9px; padding: 0; border-left: 1px solid var(--line); }
+  .lessons a { display: flex; gap: 8px; align-items: baseline; margin-left: -1px; padding: 5px 0 5px 14px; font-size: 13.5px; line-height: 1.45; color: var(--muted); border-left: 2px solid transparent; }
+  .lessons a:hover { color: var(--ink); text-decoration: none; }
+  .lessons > li > a.done::before { content: '✓'; color: var(--faint); font-size: 11px; }
+  .lessons a[aria-current="page"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+  .onpage { list-style: none; margin: 4px 0 6px; padding: 0 0 0 14px; }
+  .onpage a { display: block; padding: 3px 0 3px 12px; font-size: 13px; color: var(--faint); border-left: 1px solid var(--line); }
+  .onpage a.active { color: var(--accent); border-left-color: var(--accent); }
+  .outline-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; }
+  .outline-btn:hover { color: var(--ink); border-color: var(--faint); }
+  .outline-btn svg { width: 18px; height: 18px; }
+  .backdrop { display: none; }
+
+  /* ---------- Lesson header (spans text + margin) ---------- */
+  .crumbs { font: 13px var(--sans); color: var(--faint); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .crumbs a { color: var(--faint); }
+  .kicker { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-top: 32px; }
+  .span h1 { margin: 10px 0 0; font-size: 52px; line-height: 1.1; font-weight: 700; color: var(--ink); letter-spacing: -.02em; text-wrap: balance; max-width: 880px; }
+  .lede { margin: 18px 0 0; font-size: 22px; line-height: 1.5; font-style: italic; color: var(--muted); max-width: 760px; }
+  .facts { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 13.5px var(--sans); color: var(--faint); }
+  .facts b { color: var(--ink); font-weight: 500; }
+  .head-split { margin-top: 32px; }
+  .head-split .box { margin: 0; }
+
+  .pager { clear: both; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-family: var(--sans); }
+  .pager a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
+  .pager a:hover { border-color: var(--accent); text-decoration: none; }
+  .pager small { display: block; font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+  .pager .next { text-align: right; }
+
+  /* ---------- Focus mode: text only ---------- */
+  .focus .layout { grid-template-columns: minmax(0, 1fr); }
+  .focus .outline, .focus .rail, .focus .margin, .focus .side, .focus .split > :last-child, .focus .topnav, .focus .site-search, .focus .outline-btn { display: none !important; }
+  .focus .content { margin: 0 auto; }
+  .focus .span { margin-right: 0; }
+  .focus .split, .focus .pin-row, .focus .wide figcaption { grid-template-columns: minmax(0, 1fr); }
+
+  /* ---------- Drawer (used below 1300px) ---------- */
+  @media (max-width: 1299px) {
+    .layout { grid-template-columns: 44px minmax(0, 1fr); gap: 32px; }
+    .rail { display: block; }
+    .rail .outline-btn { display: inline-flex; position: sticky; top: 24px; margin-top: 36px; }
+    .outline { position: fixed; z-index: 40; left: 0; top: 0; height: 100vh; height: 100dvh; width: 300px; max-height: none; padding: 20px 24px 40px; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 0 10px 40px rgba(20,23,26,.12); transform: translateX(-105%); transition: transform .25s ease; visibility: hidden; }
+    .outline.open { transform: none; visibility: visible; }
+    .outline-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-weight: 600; font-size: 14px; color: var(--ink); }
+    .outline-head .outline-btn { display: inline-flex; width: 36px; height: 36px; }
+    .backdrop.show { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(20,23,26,.25); }
+  }
+  /* Margin items drop below their paragraph */
+  @media (max-width: 1099px) {
+    .content { margin-right: 0; }
+    .span { margin-right: 0; }
+    .row { display: flex; flex-direction: column; }
+    .row > .margin { order: 2; float: none; width: auto; margin: 0 0 8px; }
+    .split, .pin-row, .wide figcaption { grid-template-columns: minmax(0, 1fr); }
+    .split > :last-child { margin-top: 16px; }
+    .m-branch::before, .m-branch::after { display: none; }
+    .m-pin { position: static; }
+    .gloss::after { width: 220px; }
+    .chart-slot { aspect-ratio: 16 / 10; }
+  }
+  /* Phone */
+  @media (max-width: 859px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .topnav, .site-search { display: none; }
+    .tbtn .tl { display: none; }
+    .rail .outline-btn { position: fixed; top: auto; bottom: 20px; right: 20px; margin: 0; z-index: 20; width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 4px 16px rgba(20,23,26,.15); color: var(--ink); }
+    .outline { width: min(320px, 86vw); }
+    h1 { font-size: 36px; }
+    .lede { font-size: 19px; }
+    .pager { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Print: clean handout ---------- */
+  @media print {
+    @page { margin: 18mm 16mm; }
+    body { background: #fff; }
+    .readbar, .topbar, .outline, .rail, .backdrop, .crumbs, .pager, .m-slider input, .tabs, .m .act { display: none !important; }
+    .layout { display: block; padding: 0; max-width: none; }
+    .content { max-width: none; margin: 0; }
+    .span { margin: 0; }
+    .row { display: flex; flex-direction: column; }
+    .row > .margin, .side { order: 2; float: none; width: auto; margin: -6pt 0 14pt; padding: 6pt 0 0 12pt; border-left: 1.5pt solid #C4C8CD; }
+    .split, .pin-row, .wide figcaption { display: block; }
+    .note, .m { font-size: 9pt; margin-bottom: 6pt; border: 0 !important; padding: 0 !important; }
+    .m-branch::before, .m-branch::after, .gloss::after { display: none; }
+    .m-pin { position: static; }
+    .m-views [role=tabpanel] { display: block !important; }
+    .m-views [role=tabpanel]::before { content: attr(data-name) ': '; font-weight: 600; color: var(--ink); }
+    p { font-size: 11pt; line-height: 1.55; orphans: 3; widows: 3; }
+    h1 { font-size: 24pt; } h2 { font-size: 16pt; margin-top: 18pt; break-after: avoid; }
+    .box, figure, .equation { break-inside: avoid; }
+    .chart-slot { aspect-ratio: 16 / 7; }
+    a { color: var(--ink); }
+  }
+
+/* ---------- This course: shell additions ---------- */
+:root { color-scheme: light; --serif: 'Source Serif 4', 'Source Serif 4 Variable', Georgia, serif; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: #fff; padding: 10px; z-index: 60; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[id] { scroll-margin-top: 16px; }
+.topbar .in { min-height: 60px; height: auto; flex-wrap: wrap; row-gap: 0; }
+.topbar .brand { display: inline-block; }
+.topnav { flex-wrap: wrap; }
+.topbar .topnav a { display: inline-block; padding: 11px 0; color: var(--muted); }
+.topbar .topnav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+.tbtn { white-space: nowrap; }
+.outline .lessons button { display: flex; width: 100%; text-align: left; gap: 8px; margin-left: -1px; padding: 6px 0 6px 14px; border: 0; border-left: 2px solid transparent; background: none; font: 13.5px/1.45 var(--sans); color: var(--muted); cursor: pointer; }
+.outline .lessons button.active { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+.outline .lessons button.done::after { content: '\2713'; margin-left: auto; color: var(--faint); }
+.outline .lessons a[aria-current="step"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+.outline .lessons a .n { min-width: 1.6em; color: var(--faint); font: 500 11px/1.9 var(--mono); }
+.foot { margin-top: 48px; font: 13px/1.6 var(--sans); color: var(--faint); }
+@media (max-width: 859px) {
+  .topbar .in { padding: 4px 16px; column-gap: 12px; }
+  .topnav { display: flex; order: 3; width: 100%; column-gap: 14px; }
+  .span h1 { font-size: clamp(30px, 8vw, 36px); }
+}
+@media print { .skip, .donebtn, .readbar { display: none !important; } body { background: #fff; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-place-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-place-desktop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h5"/></g></symbol><symbol id="i-place-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-account" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6"/></g></symbol><symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></g></symbol><symbol id="i-new-repo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9 13.5h6"/></g></symbol><symbol id="i-open-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></g></symbol><symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.5L19.5 9 15 4.5 4 15.5z"/><path d="M12.5 7l4.5 4.5"/></g></symbol><symbol id="i-changes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M12 9v6M9 17.5h6"/></g></symbol><symbol id="i-commit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></g></symbol><symbol id="i-publish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></g></symbol><symbol id="i-push" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9a4.5 4.5 0 0 1 .5 9"/><path d="M12 12.5v8M9 15.5l3-3 3 3"/></g></symbol><symbol id="i-fetch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V9h-5.5"/></g></symbol><symbol id="i-pull" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.5 4.5 0 0 1 .5 9"/><path d="M12 11v9M9 17l3 3 3-3"/></g></symbol><symbol id="i-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v11m0-2c0-5 12 0 12-7"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="4.5" r="2.5"/></g></symbol><symbol id="i-clone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5A2 2 0 0 0 13.5 3.5h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol><symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol><symbol id="i-pull-request" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v10M18 17V9a3 3 0 0 0-3-3h-4"/><path d="M13 3.5 10.5 6 13 8.5"/></g></symbol><symbol id="i-review" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="13" r="2"/><path d="M6 7v10M6 8.5c0 3.5 5 4.5 10 4.5"/></g></symbol><symbol id="i-issue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/></g></symbol><symbol id="i-view-online" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M5 6h.1M8 6h.1M11 6h.1"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.8.2 4.5 2.2 4.5 5.4"/></g></symbol><symbol id="i-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol><symbol id="i-ai-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol><symbol id="i-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.3"/></g></symbol><symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a6 6 0 0 1 0 12H11"/></g></symbol><symbol id="i-revert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5V9h5.5"/><path d="M9 12h6"/></g></symbol><symbol id="i-conflict" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13M12.5 4.5 16 8l-3.5 3.5M21 16H8M11.5 12.5 8 16l3.5 3.5"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g></symbol><symbol id="i-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.7 .8 1.4.8 2.4h6c0-1 .1-1.7.8-2.4A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol><symbol id="i-practice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol><symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5A1.5 1.5 0 0 1 18 6v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></g></symbol><symbol id="i-question" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7v.6M12 16.8v.4"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></g></symbol></svg>
 <a class="skip" href="#content">Skip to the content</a>
-<div class="progress" aria-hidden="true"></div>
+<div class="readbar" aria-hidden="true"></div>
 <header class="topbar"><div class="in">
-<a class="brand" href="../index.html">GitHub <span>for Research</span></a>
-<nav class="topnav" aria-label="Course"><a href="../index.html">Overview</a><a href="../learn.html" aria-current="page">Learn</a><a href="../topics.html">Topics</a><a href="../help.html">Reference</a><a href="../examples.html">Examples</a></nav>
+<a class="brand" href="../index.html">econ<span>101</span></a>
+<nav class="topnav top-links" aria-label="Course"><a href="../index.html">Overview</a><a href="../learn.html" aria-current="page">Learn</a><a href="../topics.html">Topics</a><a href="../help.html">Reference</a><a href="../examples.html">Examples</a></nav>
 <div class="tools">
+
 <label class="sr-only" for="site-search">Search</label>
-<input class="search" id="site-search" type="search" placeholder="Search, then press Enter" data-help="../help.html">
+<input class="site-search" id="site-search" type="search" placeholder="Search, then press Enter" data-help="../help.html">
 <button class="tbtn" id="focusBtn" type="button" aria-pressed="false" aria-label="Focus mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/></svg><span class="tl">Focus</span></button>
 <button class="tbtn" id="printBtn" type="button" aria-label="Print"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z"/></svg><span class="tl">Print</span></button>
 </div>
 </div></header>
-<div class="wrap">
+<div class="layout">
 <div class="rail"><button class="outline-btn" type="button" data-open-outline aria-controls="outline" aria-expanded="false" aria-label="Open course outline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button></div>
-<aside class="outline" id="outline" aria-label="Course outline">
+<aside class="outline " id="outline" aria-label="Course outline">
 <div class="outline-head">Course outline<button class="outline-btn" type="button" data-close-outline aria-label="Close course outline"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
 <ul class="onpage" aria-label="On this page"><li><a href="#warm-up-inspect-a-real-example-no-clicking-needed">Warm-up: inspect a real example (no clicking needed)</a></li><li><a href="#lab-1-branch-and-commit-10-minutes">Lab 1: Branch and commit (10 minutes)</a></li><li><a href="#lab-2-pull-request-and-merge-10-minutes">Lab 2: Pull request and merge (10 minutes)</a></li><li><a href="#lab-3-an-ai-assistants-proposal-15-minutes">Lab 3: An AI assistant's proposal (15 minutes)</a></li><li><a href="#lab-4-break-it-and-fix-it-10-minutes">Lab 4: Break it and fix it (10 minutes)</a></li><li><a href="#lab-5-a-conflict-on-purpose-10-minutes">Lab 5: A conflict on purpose (10 minutes)</a></li><li><a href="#files-to-start-from">Files to start from</a></li><li><a href="#can-you-do-all-of-these">Can you do all of these?</a></li></ul><div class="prog"><span id="count-done">Lessons</span><div class="bar"><i id="bar-done" style="width:0"></i></div></div><details class="unit" open><summary><span class="n">01</span>Beginner</summary><ul class="lessons"><li><a href="../lessons/01-what-is-github.html" data-lesson="01-what-is-github">1. What is GitHub, and why use it?</a></li><li><a href="../lessons/02-get-set-up.html" data-lesson="02-get-set-up">2. Get set up</a></li><li><a href="../lessons/03-your-first-project.html" data-lesson="03-your-first-project">3. Your first project</a></li><li><a href="../lessons/04-save-and-sync.html" data-lesson="04-save-and-sync">4. Save and sync every day</a></li><li><a href="../lessons/08-fix-mistakes.html" data-lesson="08-fix-mistakes">8. Fix mistakes</a></li></ul></details><details class="unit"><summary><span class="n">02</span>Intermediate</summary><ul class="lessons"><li><a href="../lessons/05-branches-and-pull-requests.html" data-lesson="05-branches-and-pull-requests">5. Branches and pull requests</a></li><li><a href="../lessons/06-work-with-other-people.html" data-lesson="06-work-with-other-people">6. Work with other people</a></li></ul></details><details class="unit"><summary><span class="n">03</span>Advanced</summary><ul class="lessons"><li><a href="../lessons/07-work-with-ai.html" data-lesson="07-work-with-ai">7. Work with an AI assistant</a></li><li><a href="../lessons/09-resolve-a-conflict.html" data-lesson="09-resolve-a-conflict">9. Resolve a conflict</a></li><li><a href="../lessons/10-keep-things-out.html" data-lesson="10-keep-things-out">10. Keep things out of a project</a></li><li><a href="../lessons/11-trace-and-share.html" data-lesson="11-trace-and-share">11. Trace a result and share a package</a></li></ul></details><p class="prog"><a href="../lessons/practice.html">Practice labs</a> · <a href="../lessons/ai-prompts.html">AI instructions</a> · <a href="../course.html">Simulator</a></p>
 </aside>
 <div class="backdrop" data-close-outline></div>
-<main id="content"><div class="content">
+<main id="content">
+<div class="content">
 <header class="span">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../learn.html">Learn</a><span aria-hidden="true">/</span><span>Resources</span></nav>
 <div class="kicker">Resource · Any level</div>
 <h1>Practise everything</h1>
 <p class="lede">Hands-on labs with a clear finish line.</p>
 <div class="facts"><span><a href="../help.html#wrong">Something looks different?</a></span></div>
-
 </header>
 <p>Read the <b>Done when</b> lines for example outcomes. All labs are optional. With no account, compare the two proposed files in <a href="https://ningzhanglab.github.io/Github-for-Beginners/#step-14">step 14</a>. Keep the dictionary and request restoration of the 4.5% row.</p>
 <blockquote>
@@ -407,23 +436,14 @@ summary { cursor: pointer; }
 
 <nav class="pager" aria-label="Lessons"><a href="ai-prompts.html"><small>← Previous</small>AI prompt library</a><a class="next" href="../examples.html"><small>Next →</small>Examples</a></nav>
 <p class="foot">Fictional examples. Button names were checked against GitHub Desktop 4.0.1 on a Mac; Windows wording and capital letters differ slightly. See the <a href="https://docs.github.com/en/desktop">official documentation</a>.</p>
-</div></main>
+</div>
+</main>
 </div>
 <script>(function () {
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   var one = function (s) { return document.querySelector(s); };
-  all("pre:not([data-p]), .prompts blockquote").forEach(function (el) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";
-    b.addEventListener("click", function () {
-      function manual() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: press Ctrl or Cmd + C"; }
-      if (navigator.clipboard) navigator.clipboard.writeText(el.innerText.trim()).then(function () { b.textContent = "Copied"; }, manual); else manual();
-    });
-    el.after(b);
-  });
-  function openTarget() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; }
-  addEventListener("hashchange", openTarget); openTarget();
   var opened = [];
-  addEventListener("beforeprint", function () { opened = all("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  addEventListener("beforeprint", function () { opened = all("main details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
   addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); });
   one("#printBtn").addEventListener("click", function () { print(); });
   var fb = one("#focusBtn");
@@ -431,7 +451,7 @@ summary { cursor: pointer; }
   var q = one("#site-search");
   q.addEventListener("keydown", function (e) { if (e.key === "Enter" && q.value.trim()) location.href = q.getAttribute("data-help") + "#q=" + encodeURIComponent(q.value.trim()); });
 
-  var bar = one(".progress"), links = all(".onpage a");
+  var bar = one(".readbar"), links = all(".onpage a");
   function onScroll() {
     var max = document.documentElement.scrollHeight - innerHeight;
     bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
@@ -441,15 +461,16 @@ summary { cursor: pointer; }
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  var outline = one("#outline"), backdrop = one(".backdrop"), opener = one("[data-open-outline]");
+  var outline = one("#outline"), backdrop = one(".backdrop"), opener = null;
   function setOutline(open) {
-    outline.classList.toggle("open", open); backdrop.classList.toggle("show", open); opener.setAttribute("aria-expanded", open);
-    if (open) one("[data-close-outline]").focus(); else opener.focus();
+    outline.classList.toggle("open", open); backdrop.classList.toggle("show", open);
+    all("[data-open-outline]").forEach(function (b) { b.setAttribute("aria-expanded", open); });
+    if (open) one("[data-close-outline]").focus(); else if (opener) opener.focus({ preventScroll: true });
   }
-  opener.addEventListener("click", function () { setOutline(true); });
+  all("[data-open-outline]").forEach(function (b) { b.addEventListener("click", function () { opener = b; setOutline(true); }); });
   all("[data-close-outline]").forEach(function (b) { b.addEventListener("click", function () { setOutline(false); }); });
-  outline.addEventListener("keydown", function (e) { if (e.key === "Escape" && outline.classList.contains("open")) setOutline(false); });
-  all(".onpage a").forEach(function (a) { a.addEventListener("click", function () { if (outline.classList.contains("open")) setOutline(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && outline.classList.contains("open")) setOutline(false); });
+  outline.addEventListener("click", function (e) { if (e.target.closest("a, .lessons button") && outline.classList.contains("open")) { opener = null; setOutline(false); } });
 
   all("[data-link]").forEach(function (el) {
     var key = el.getAttribute("data-link");
@@ -464,6 +485,24 @@ summary { cursor: pointer; }
       t.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var j = (i + 1) % tabs.length; select(j); tabs[j].focus(); } });
     });
   });
+  all(".check[data-answer]").forEach(function (box) {
+    var say = box.querySelector(".say");
+    box.addEventListener("change", function (e) { say.textContent = e.target.value === box.getAttribute("data-answer") ? "Correct. " + box.querySelector("details p").textContent : "Not quite. Try another, or open the answer."; });
+  });
+})();</script>
+<script>(function () {
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  var one = function (s) { return document.querySelector(s); };
+  all("pre:not([data-p]), .prompts blockquote").forEach(function (el) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+    b.addEventListener("click", function () {
+      function manual() { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected: press Ctrl or Cmd + C"; }
+      if (navigator.clipboard) navigator.clipboard.writeText(el.innerText.trim()).then(function () { b.textContent = "Copied"; }, manual); else manual();
+    });
+    el.after(b);
+  });
+  function openTarget() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; }
+  addEventListener("hashchange", openTarget); openTarget();
 
   // Ticks stay in this browser.
   var KEY = "gh-course-lessons-done", done = [];
