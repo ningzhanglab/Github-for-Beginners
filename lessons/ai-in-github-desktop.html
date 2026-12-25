@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copilot in GitHub Desktop · GitHub for Research</title>
+</head>
+<body>
+<main>
+<h1>Copilot in GitHub Desktop</h1>
+<p data-lede>GitHub Desktop has a few buttons that let an AI write your notes, or suggest an answer when two versions collide. You don’t need any of them, and everything in this tutorial works without them. If you use them, read the result before you go on.</p>
+<section id="buttons">
+<h2>What each one does</h2>
+<div data-econ-kit>
+<div class="scroll"><table>
+<thead><tr><th>Button</th><th>What it does</th><th>Worth using?</th></tr></thead>
+<tbody>
+<tr><td><b>Generate commit message with Copilot,</b> the small icon under the note</td><td>Reads your changes and writes a note</td><td>Yes, if you correct it</td></tr>
+<tr><td><b>Commit with Copilot,</b> in the menu next to the commit button</td><td>Sorts your changes into one or more commits, and writes the notes</td><td>Not while you are learning</td></tr>
+<tr><td><b>Resolve with Copilot,</b> in the window about conflicts</td><td>Suggests one version out of two</td><td>Rarely, for a text</td></tr>
+</tbody></table></div>
+<p>All three send your changes to an AI service. Don’t use them if the changes contain something confidential. You only see them if your account has Copilot.</p>
+</div>
+</section>
+<section id="note">
+<h2>Let it write a note</h2>
+<div data-econ-kit>
+<ol>
+<li><b>Under Changes,</b> read the lines yourself first. If you haven’t, you can’t tell whether the note is right.</li>
+<li><b>Select the Copilot icon</b> under the note.<br>You should see a title and a description. Nothing has been committed yet.</li>
+<li><b>Correct it.</b> The AI sees what changed. It doesn’t know why.</li>
+<li><b>Commit</b> as usual.</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>What it can write</th><th>What only you know</th></tr></thead>
+<tbody>
+<tr><td>Update sample size in draft.md</td><td>Drop two countries without income data</td></tr>
+<tr><td>Revise introduction</td><td>Answer the second comment from Sam</td></tr>
+</tbody></table></div>
+<p>In six months you will look for the reason, not for the file name. The file name is in the history anyway.</p>
+</div>
+</section>
+<section id="group">
+<h2>Why not let it make the commits?</h2>
+<div data-econ-kit>
+<p><b>Commit with Copilot</b> makes the commits right away. You see the notes only afterwards, in <b>History</b>. If you want to try it, read them there before you push. Until then, <b>Undo</b> takes back the last one.</p>
+<p>GitHub Desktop remembers your choice for each project. To go back, open the same menu and choose <b>Commit</b>.</p>
+</div>
+</section>
+<section id="conflict">
+<h2>Let it settle a conflict?</h2>
+<div data-econ-kit>
+<p>Your version says 140 countries, and Sam’s says 142. An AI can choose one, or make a smooth sentence out of both. It hasn’t counted the countries. Only your data can answer this one.</p>
+<p>It is more useful when both of you changed the wording and nothing else. Even then, read the whole paragraph before you accept it. The steps for doing it yourself are in <a href="09-resolve-a-conflict.html">Resolve a conflict</a></p>
+</div>
+</section>
+<section id="off">
+<h2>Turn it off</h2>
+<div data-econ-kit>
+<p>Open the <a href="https://github.com/settings/copilot/features">Copilot settings on GitHub</a> and turn off <b>Copilot in GitHub Desktop</b>. The rest of the program stays the same.</p>
+</div>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div data-econ-kit>
+<fieldset class="quiz"><legend>You left out two countries because their income data were missing. Which note will help you most next year?</legend>
+<div><label><input type="radio" name="quiz"> Update draft.md and countries.csv</label><p><b>Not quite.</b> The history already shows which files changed.</p></div>
+<div><label><input type="radio" name="quiz"> Change 142 to 140</label><p><b>Better, but the lines show this too.</b> You would still ask why.</p></div>
+<div><label><input type="radio" name="quiz"> Drop two countries without income data</label><p class="ok"><b>Yes.</b> This is the part that no AI can read from the lines.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>An AI can say what changed. You add why.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

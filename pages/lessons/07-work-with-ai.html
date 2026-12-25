@@ -1,0 +1,61 @@
+<!-- title: Check what an AI changed -->
+<p class="lede">Commit before you ask, give it one small task, and read every red and green line before you keep anything. What it says about its work is not evidence. The lines are.</p>
+
+<section id="before">
+<h2>Before you ask</h2>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit your own work, so that the list under <b>Changes</b> is empty. From now on, everything that appears there comes from the AI.</li>
+<li><b>Think about what it may see.</b> Many tools send your files to a company. Don’t give one a folder with restricted data.</li>
+<li><b>Ask for one small thing,</b> and say what must not change:
+<pre>In draft.md, make the first
+paragraph easier to read.
+Keep every number and every
+claim. Change nothing else.</pre></li>
+</ol>
+<p>Is it your first time? <a href="ai-in-your-folder.html">Use an AI in your folder</a> explains each step.</p>
+</section>
+
+<section id="read">
+<h2>Read what it did</h2>
+<p>If the AI works directly in your folder, its changes are already there. If you use a chat window, paste the new text into your file and save.</p>
+<ol>
+<li><b>In GitHub Desktop, under Changes.</b> Which files are in the list? Only the ones you named?</li>
+<li><b>Select each file</b> and read every red line. What was taken away?</li>
+<li><b>Read every green line.</b> Compare these four things with the original:</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Look for</th><th>For example</th></tr></thead>
+<tbody>
+<tr><td>Numbers, units and years</td><td>142 has become 140</td></tr>
+<tr><td>Strength of a claim</td><td>“is related to” has become “leads to”</td></tr>
+<tr><td>Missing limits</td><td>“in our sample” has disappeared</td></tr>
+<tr><td>New sources</td><td>A reference you have never seen</td></tr>
+</tbody></table></div>
+<p>If a number changed, go to your data or your output. Don’t ask the AI whether it is right.</p>
+</section>
+
+<section id="decide">
+<h2>Decide</h2>
+<ul>
+<li><b>All of it is good.</b> Commit it, and say so in the note: <code>Shorten paragraph 1, with AI help</code>.</li>
+<li><b>Some of it is good.</b> Correct the rest in your editor, save, and read the lines again. Then commit.</li>
+<li><b>None of it is good.</b> Right-click the file and choose <b>Discard Changes…</b> You are back where you started.</li>
+</ul>
+<p>For larger work, let it happen on <a href="05-branches-and-pull-requests.html">a branch</a>. If an AI sends you a pull request, <a href="check-a-pull-request.html">check it like any other</a>.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>It says it is done, but I see no changes</summary><p>It may have worked in another folder, <a href="ai-in-your-folder.html#trouble">on another branch</a>, or only shown you the text. Until something appears under <b>Changes</b>, nothing in your project is different.</p></details>
+<details><summary>So much changed that I can’t read it all</summary><p>Discard it, and ask for a smaller piece. If you can’t check it, you can’t put your name on it.</p></details>
+<details><summary>It has already committed</summary><p>Select <b>History</b> and read those versions. If they haven’t been pushed, use <b>Undo</b>. If they have, <a href="08-fix-mistakes.html#pushed">revert</a> what you don’t want.</p></details>
+<details><summary>Do I have to say that I used an AI?</summary><p>Rules differ between journals and universities. Look them up before you submit. Your notes in the history will help you remember what was done.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>Mia asked for “shorter sentences, same content”. The AI answered: “Done. I only improved the style.” Two changes go too far. Which ones?</p>
+<div class="diff"><div class="codebar"><span>draft.md</span><span>3 lines changed</span></div><pre><span class="ln del"><b>-</b>We look at data on 142 countries.</span><span class="ln add"><b>+</b>We study 142 countries.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>Income is related to longer life.</span><span class="ln add"><b>+</b>Income leads to longer life.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>This holds in most continents.</span><span class="ln add"><b>+</b>This holds everywhere.</span></pre></div>
+<details><summary>Show the answer</summary><p>The second and the third. “Is related to” became “leads to”, which claims a cause the data don’t show. “In most continents” became “everywhere”. Both sentences are shorter, and both are no longer what Mia found. The findings in this example are made up.</p></details>
+<p class="remember"><b>What to remember</b>Commit first. Then trust the lines, not the summary.</p>
+</section>

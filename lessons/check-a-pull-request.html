@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a pull request · GitHub for Research</title>
+</head>
+<body>
+<main>
+<h1>Check a pull request</h1>
+<p data-lede>Don’t read only the description. Open the list of changed lines, look at every one, and ask about what you don’t understand. Merge it when you would put your own name on it.</p>
+<section id="read">
+<h2>Read what really changed</h2>
+<div data-econ-kit>
+<p>At the end of this part, you know what the pull request does. Nothing has changed yet.</p>
+<ol>
+<li><b>On GitHub.</b> Open the project, and select <b>Pull requests</b> in the row under its name. Select the request.</li>
+<li><b>Read the description.</b> What should have changed? Which files would you expect?</li>
+<li><b>Select Files changed.</b><br>You should see the old lines in red and the new ones in green.</li>
+<li><b>Go through every file.</b> Tick <b>Viewed</b> beside each one when you are done.</li>
+</ol>
+<p>Look hardest at four things: numbers, words like “causes” and “significant”, lines that were deleted, and files nobody mentioned.</p>
+<p>Did the change come from an AI? Read it in the same way. A confident description doesn’t make the lines correct.</p>
+</div>
+</section>
+<section id="ask">
+<h2>Ask about a line</h2>
+<div data-econ-kit>
+<ol>
+<li><b>In Files changed,</b> move the mouse over the line, and select the blue plus sign.</li>
+<li><b>Write what you would like to know.</b> “Where does 140 come from? The data has 142.” is better than “This is wrong.”</li>
+<li><b>Select Start a review</b> if you have more to say, and go on to the next line. If this is all, select <b>Comment</b>.</li>
+<li><b>When you are done,</b> select <b>Submit review</b> or <b>Review changes</b> at the top, whichever you see. Then choose one:
+<ul><li><b>Comment</b> if you only have questions</li><li><b>Approve</b> if you agree</li><li><b>Request changes</b> if something has to be corrected first</li></ul></li>
+</ol>
+<p><b>You can stop here.</b> The author gets a message, and you wait for an answer.</p>
+</div>
+</section>
+<section id="merge">
+<h2>Merge it, and get it onto your computer</h2>
+<div data-econ-kit>
+<ol>
+<li><b>On the pull request’s first page,</b> scroll down. Select <b>Merge pull request</b>, then <b>Confirm merge</b>.<br>You should see the word “Merged”.</li>
+<li><b>Select Delete branch,</b> if it is offered. The changes are in <code>main</code> now.</li>
+<li><b>In GitHub Desktop.</b> Select <b>Current Branch</b>, then <code>main</code>.</li>
+<li><b>Select Fetch origin,</b> then <b>Pull origin</b>.<br>You should see the change in your own folder. Until you do this, your files are still the old ones.</li>
+</ol>
+<p>Don’t want it after all? Select <b>Close pull request</b> instead. <code>main</code> stays as it is.</p>
+</div>
+</section>
+<section id="issues">
+<h2>What about things to do later?</h2>
+<div data-econ-kit>
+<p>You notice something that doesn’t belong in this pull request. Don’t leave it in a comment, where it will be forgotten. Select <b>Issues</b> in the row under the project’s name, then <b>New issue</b>. An issue is a note with a title, for example “Check the income data for 1997”. You can close it when it is done.</p>
+</div>
+</section>
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<div data-econ-kit>
+<details><summary>It says there are conflicts, and I can’t merge</summary><p><code>main</code> has changed in the same place. The author can solve it: in GitHub Desktop, go to the branch, open <b>Branch</b>, and choose <b>Update from main</b>. Then <a href="09-resolve-a-conflict.html">choose the sentence you want</a>, and push.</p></details>
+<details><summary>I can’t approve my own request</summary><p>That is how GitHub works. You can still merge it, unless somebody has set a rule against it.</p></details>
+<details><summary>I merged something wrong</summary><p>At the bottom of the pull request, select <b>Revert</b>. This makes a new pull request that does the opposite. Merge that one.</p></details>
+<details><summary>The Merge button is missing</summary><p>You may not have the right to change this project, or the request may still be a draft.</p></details>
+</div>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div data-econ-kit>
+<p>The description of this pull request says “Make the sentences shorter”. Which change doesn’t belong there?</p>
+<div class="diff"><div class="codebar"><span>draft.md</span><span>3 lines changed</span></div><pre><span class="ln del"><b>-</b>Here, we study 142 countries.</span><span class="ln add"><b>+</b>We study 142 countries.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>We leave out all missing values.</span><span class="ln add"><b>+</b>We leave out missing values.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>We do find a gap of 14 years.</span><span class="ln add"><b>+</b>We find a gap of 12 years.</span></pre></div>
+<details><summary>Show the answer</summary><p>The last one. It is shorter, but 14 has become 12. Ask where the 12 comes from before you approve. The numbers in this example are made up.</p></details>
+<p class="remember"><b>What to remember</b>Read the lines, not the description. Then merge, and pull.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did my change go? · GitHub for Research</title>
+</head>
+<body>
+<main>
+<h1>Where did my change go?</h1>
+<p data-lede>You changed a file, but it isn’t on GitHub. Your work is most likely still on your computer, waiting at one of four points. Find the point, and you know what to do next.</p>
+<section id="quick">
+<h2>Look at GitHub Desktop first</h2>
+<div data-econ-kit>
+<p>Find the line that matches your screen. You are only looking here, so nothing can go wrong.</p>
+<div class="scroll"><table>
+<thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Your file isn’t under <b>Changes</b> or <b>History</b></td><td>It isn’t saved, or it is in another folder</td><td><a href="#saved">Is the file saved?</a></td></tr>
+<tr><td>Your file is under <b>Changes</b></td><td>It is saved, but not committed</td><td><a href="#committed">Is it committed?</a></td></tr>
+<tr><td>The button at the top says <b>Push origin</b> and shows a number</td><td>It is committed, but only on your computer</td><td><a href="#pushed">Is it on GitHub?</a></td></tr>
+<tr><td>The button says <b>Fetch origin</b>, and your version is under <b>History</b></td><td>It is most likely on GitHub</td><td><a href="#right-place">Is it the right place?</a></td></tr>
+</tbody></table></div>
+<p>Not sure which line fits? Go through the four checks in order. Stop at the first one that explains it.</p>
+</div>
+</section>
+<section id="saved">
+<h2>Is the file saved?</h2>
+<div data-econ-kit>
+<ol>
+<li><b>In your editor.</b> Save the file once more.</li>
+<li><b>In GitHub Desktop.</b> Look at the top left, under “Current Repository”. Is it the project you are working on? If not, select it and choose the right one.</li>
+<li><b>Open the Repository menu</b> and choose <b>Show in Finder</b> on a Mac, or <b>Show in Explorer</b> on Windows.<br>You should see the folder that GitHub Desktop is watching.</li>
+<li><b>In that folder.</b> Open your file. Is your change in it?</li>
+</ol>
+<p>If the change is there, go to check 2. If it isn’t, you have been editing another copy, perhaps in Downloads or in an email attachment. Find that copy first. Before you replace anything, compare the two files, because each may have something the other lacks.</p>
+</div>
+</section>
+<section id="committed">
+<h2>Is it committed?</h2>
+<div data-econ-kit>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>Changes</b> on the left.</li>
+<li><b>Look for your file in the list.</b> If it is there, it is saved but not yet committed.</li>
+<li><b>Select the file</b> and read the green and red lines. Are these the changes you meant to make?</li>
+<li><b>Write a short summary</b> at the bottom left, and select the blue <b>Commit</b> button.<br>You should see the file leave the list.</li>
+</ol>
+<div class="row"><aside class="side"><small>Common mistake</small><p class="q">“The list is empty, so my work is gone.”</p><details><summary>Why not?</summary><p>The list shows only what is not committed yet. After a commit it is empty, and your version is under History.</p></details></aside>
+<p>Is the list empty? Select <b>History</b>. If your version is there, go to check 3.</p></div>
+</div>
+</section>
+<section id="pushed">
+<h2>Is it on GitHub?</h2>
+<div data-econ-kit>
+<p>Look at the button in the bar at the top of GitHub Desktop.</p>
+<div class="scroll"><table>
+<thead><tr><th>The button says</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><b>Push origin</b>, with a number and an arrow pointing up</td><td>That many versions are waiting on your computer. Select it to send them.</td></tr>
+<tr><td><b>Pull origin</b></td><td>GitHub has something you don’t have yet. Select it to bring that in. Then push, if the button asks you to.</td></tr>
+<tr><td><b>Fetch origin</b></td><td>Nothing is waiting, as far as Desktop knows. Selecting it only looks for news. It doesn’t change your files.</td></tr>
+<tr><td><b>Publish branch</b></td><td>You are on a side version that GitHub has never seen. Ask yourself first whether you meant to be there.</td></tr>
+<tr><td><b>Publish repository</b></td><td>The whole project is only on your computer.</td></tr>
+</tbody></table></div>
+<p>“Origin” is simply the name for the copy on GitHub.</p>
+</div>
+</section>
+<section id="right-place">
+<h2>Is it the right place?</h2>
+<div data-econ-kit>
+<ol>
+<li><b>In GitHub Desktop.</b> Open the <b>Repository</b> menu and choose <b>View on GitHub</b>. Now you know you have the right project.</li>
+<li><b>In the browser.</b> Load the page again.</li>
+<li><b>Look at the small button above the list of files.</b> It usually says <code>main</code>. In GitHub Desktop, look under “Current Branch”. The two names should be the same. If they aren’t, choose the matching name on the web page.</li>
+<li><b>Open your file</b> and look for your change.</li>
+</ol>
+<p>Can you see it, but your coauthor can’t? Then your part is done. Your coauthor needs to select <b>Fetch origin</b>, and then <b>Pull origin</b>. If they downloaded a ZIP, they have a copy from that day. It never updates, so they need to download it again.</p>
+</div>
+</section>
+<section id="none">
+<h2>If none of this fits</h2>
+<div data-econ-kit>
+<details><summary>The file is in the folder, but never shows up under Changes</summary><p>The project may have a list of files to leave out, called <code>.gitignore</code>. Look for a file with that name in the project folder, and see whether yours is on the list. It may be there for a good reason, such as private data. If so, leave it out.</p></details>
+<details><summary>I see “Stashed Changes”</summary><p>GitHub Desktop has put your unfinished changes aside, usually when you switched branches. They are safe. Select “Stashed Changes” to look at them, and <b>Restore</b> to put them back in your files.</p></details>
+<details><summary>I switched branches, and my file is gone from the folder</summary><p>It was committed on the other branch. Under “Current Branch”, choose that branch again, and the file comes back.</p></details>
+<details><summary>I added a folder, but it isn’t there</summary><p>Git keeps track of files, not of empty folders. Put a file in the folder, and it will show up.</p></details>
+</div>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div data-econ-kit>
+<p>Four people can’t find their change. Where did each one stop? Decide first, then compare.</p>
+<details><summary>Mia sees draft.md under Changes. The page on GitHub is old.</summary><p>It isn’t committed. The file is only saved. She needs to commit, and then push.</p></details>
+<details><summary>Sam’s list of changes is empty. The button says “Push origin” with a 2.</summary><p>It isn’t on GitHub yet. Two versions are waiting on Sam’s computer. One push sends both.</p></details>
+<details><summary>Mia pushed. Sam opens the ZIP from Monday and sees the old table.</summary><p>Sam is looking in the wrong place. Mia is done. The ZIP is a copy from Monday, so Sam needs a new one, or the project in GitHub Desktop.</p></details>
+<details><summary>Sam edited the draft that Mia sent by email. GitHub Desktop shows no changes.</summary><p>It isn’t in the project folder. Sam changed the copy from the email, not the one in the project folder.</p></details>
+<p class="remember"><b>What to remember</b>A change that isn’t on GitHub is usually not lost. It is saved, committed or pushed, and you can check which.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

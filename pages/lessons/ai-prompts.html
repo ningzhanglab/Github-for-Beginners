@@ -1,0 +1,123 @@
+<!-- title: Write a request for an AI -->
+<p class="lede">Say five things: the goal, the files, what it must not do, what it should show you, and how you will check. Copy a request from this page and change the words in capitals.</p>
+
+<section id="five">
+<h2>Five parts</h2>
+<p>Mia wants a shorter introduction. “Improve my introduction” leaves everything open. This doesn’t:</p>
+<pre># Goal
+Make the introduction shorter,
+about 150 words.
+
+# Materials
+Only draft.md, the section
+"Introduction".
+
+# Do not
+- change numbers or claims
+- add sources
+- touch other files
+- commit or push
+
+# Show me
+The files you changed, and
+anything you were unsure about.
+
+# My check
+I will read every changed line
+in GitHub Desktop.</pre>
+<p>The part people forget is <b>Do not</b>. The part that saves the most time is a small <b>Goal</b>: if you can read the result in five minutes, you will really read it.</p>
+</section>
+
+<section id="copy">
+<h2>Requests to copy</h2>
+<details><summary>Explain a project I don’t know</summary><pre>Read this project. Tell me what
+each folder is for, and which
+file to open first.
+
+Do not change anything.
+Tell me what you could not
+open or did not understand.</pre></details>
+<details><summary>Make one change in my folder</summary><pre>First tell me which folder and
+which branch you are in. Stop
+if it is not PROJECT and BRANCH.
+
+Goal: ONE SENTENCE
+Change only: FILE
+
+Do not change numbers, claims
+or other files. Do not commit,
+push, or delete anything.
+
+Then list what you changed.</pre></details>
+<details><summary>Do a task on GitHub</summary><pre>Goal: ONE SENTENCE
+Change only: FILES
+
+Work on a new branch. Open a
+pull request into main. Say what
+you changed, what you checked,
+and what I still have to decide.
+
+Do not merge it.</pre></details>
+<details><summary>Look for mistakes before I commit</summary><pre>Compare my changes in FILE with
+the last commit. Look for changed
+numbers, stronger claims, missing
+limits and new sources.
+
+Quote each line. Do not correct
+anything.</pre><p>This is a second look. It doesn’t replace your own.</p></details>
+<details><summary>Explain a message</summary><pre>GitHub Desktop shows this:
+"MESSAGE"
+
+What does it mean? Is my work in
+danger? Tell me what to click in
+GitHub Desktop. Do not run any
+command.</pre><p>Leave out names, addresses and passwords. The most common messages are also in <a href="../help.html">Something is wrong</a>.</p></details>
+<details><summary>Continue tomorrow, or in a new chat</summary><pre>Write a short note for the next
+session: the goal, the files you
+changed, what is checked, what is
+not, and the next step.
+
+Say which changes are committed
+and which are not.</pre></details>
+</section>
+
+<section id="rules">
+<h2>Tired of repeating yourself?</h2>
+<p>Put your rules into the project. Many AI tools look for a file with a certain name and read it before they start.</p>
+<ol>
+<li><b>In your project folder.</b> Make a plain text file called <code>AGENTS.md</code>, next to your <code>README.md</code>. Copilot, Claude Code and several other tools look for this name. If the project already has a file called <code>CLAUDE.md</code>, Claude Code reads that one, so put the rules there too.</li>
+<li><b>Write a few lines:</b>
+<pre># Rules for AI tools
+
+- Never change files in data/.
+- Never change a number in the
+  text. Ask me.
+- Do not add sources.
+- Do not commit, push or merge.
+- Say which files you changed.</pre></li>
+<li><b>Commit it.</b> Now your coauthor’s AI gets the same rules.</li>
+<li><b>Test it.</b> Start a new chat in the project and ask: “Which rules do you follow here?”<br>You should see your own lines. If you don’t, look up which file name your tool reads.</li>
+</ol>
+<p>Keep it short. In a public project, everyone can read this file.</p>
+</section>
+
+<section id="answer">
+<h2>What a good answer looks like</h2>
+<div class="scroll"><table>
+<thead><tr><th>It says</th><th>Ask</th></tr></thead>
+<tbody>
+<tr><td>Done.</td><td>Which files did you change, and on which branch?</td></tr>
+<tr><td>I checked everything.</td><td>What did you check, and what didn’t you check?</td></tr>
+<tr><td>I corrected the data.</td><td>Which value, and where does the new one come from?</td></tr>
+</tbody></table></div>
+<p>Even a good answer is only a description. <a href="07-work-with-ai.html">The lines are what counts.</a></p>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<fieldset class="quiz"><legend>“In draft.md, shorten the introduction to 150 words. List what you changed. I will read every line.” Which part is missing?</legend>
+<div><label><input type="radio" name="quiz"> The goal</label><p><b>Not this one.</b> It is there: a shorter introduction, with a number you can check.</p></div>
+<div><label><input type="radio" name="quiz"> What it must not do</label><p class="ok"><b>Yes.</b> Nothing stops it from changing a number, adding a source or committing. Add those limits.</p></div>
+<div><label><input type="radio" name="quiz"> What it should show you</label><p><b>Not this one.</b> It is there: a list of what it changed.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>A small goal, clear limits, and a result you can read in five minutes.</p>
+</section>

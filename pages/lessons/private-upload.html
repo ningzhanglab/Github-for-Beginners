@@ -1,0 +1,64 @@
+<!-- title: I uploaded something private -->
+<p class="lede">Don’t start by deleting the file. That doesn’t remove it from the older versions. Find your case below, and do the first step now.</p>
+
+<section id="which">
+<h2>Which one is it?</h2>
+<div class="scroll"><table>
+<thead><tr><th>What happened</th><th>First step</th></tr></thead>
+<tbody>
+<tr><td>I committed it, but haven’t pushed</td><td><a href="#not-pushed">Don’t push</a></td></tr>
+<tr><td>A password or a key is on GitHub</td><td><a href="#password">Make it useless</a></td></tr>
+<tr><td>Data about people, or restricted data, is on GitHub</td><td><a href="#data">Limit it, and tell someone</a></td></tr>
+</tbody></table></div>
+<p>Not sure whether you pushed? Look at the top of GitHub Desktop. <b>Push origin</b> with a number means that this many commits are still only on your computer.</p>
+</section>
+
+<section id="not-pushed">
+<h2>It hasn’t been pushed</h2>
+<p>Then it hasn’t left your computer.</p>
+<ol>
+<li><b>Don’t push.</b></li>
+<li><b>Was it your last commit?</b> Select <b>Undo</b> at the bottom left. The files go back to the list.</li>
+<li><b>Open Repository,</b> <b>Repository Settings…</b>, <b>Ignored Files</b>. Add the name of the file, and save.<br>You should see it leave the list.</li>
+<li><b>Commit the rest.</b> Then select <b>History</b>, and check that the file isn’t in any version you haven’t pushed.</li>
+</ol>
+<p>Was it an earlier commit? Use the steps for <a href="10-keep-things-out.html#refused">a file that is too large</a>. They take a file out of commits you haven’t pushed.</p>
+</section>
+
+<section id="password">
+<h2>A password or a key</h2>
+<ol>
+<li><b>Go to the service it belongs to,</b> and change the password or cancel the key. Do this before anything else, even if the project is private.</li>
+<li><b>Look at your account there.</b> Is there anything you didn’t do? If so, contact the service.</li>
+<li><b>Take the old one out of your file.</b> Keep the new one in a file that is on your list of files to leave out.</li>
+<li><b>Commit and push.</b></li>
+</ol>
+<p>The old password can still be read in the history, but it doesn’t open anything any more. You usually don’t need to clean the history.</p>
+</section>
+
+<section id="data">
+<h2>Data about people, or restricted data</h2>
+<ol>
+<li><b>Is the project public?</b> Make it private now: on GitHub, <b>Settings</b>, “Danger Zone”, <b>Change visibility</b>.</li>
+<li><b>Tell the person responsible today.</b> That is usually the head of the project, and the data protection or ethics office at your university. There may be a deadline for reporting. Don’t wait until you have repaired it.</li>
+<li><b>Write down</b> what was uploaded, when, and who could see it. Don’t put the data themselves in the message.</li>
+<li><b>Ask your coauthors</b> to stop pulling and pushing until you tell them.</li>
+<li><b>Have the history cleaned by someone who has done it before,</b> such as your IT office. A mistake can bring the data back or destroy other work. GitHub explains <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">what is involved</a>.</li>
+</ol>
+<div class="warn"><b>Making it private doesn’t bring it back</b><p>Someone may have a copy already. That is why telling the right people comes before cleaning up.</p></div>
+</section>
+
+<section id="not-enough">
+<h2>Why isn’t deleting enough?</h2>
+<p>Because GitHub keeps every version. That is what it is for. Here is what happens to a password in a file.</p>
+<div class="play" data-watch>
+<div class="hd"><p class="kind">Watch</p><b>Can the password still be read?</b><p>Each row is a version on GitHub.</p></div>
+<div class="bd"><div class="duo"><div class="codeb"><button type="button">Push the password</button><button type="button">Delete the file, push</button><button type="button">Ignore the file, push</button><button type="button">Change the password</button></div>
+<ol class="stack"><li data-line="0"><p>Anyone who can open the project can read it.</p><table><thead><tr><th>version</th><th>password</th></tr></thead><tbody><tr class="hot"><td>1</td><td>can be read</td></tr></tbody></table></li>
+<li data-line="1"><p>The newest version is clean. Version 1 is still there, and one click away.</p><table><thead><tr><th>version</th><th>password</th></tr></thead><tbody><tr class="hot"><td>1</td><td>can be read</td></tr><tr><td>2</td><td>not there</td></tr></tbody></table></li>
+<li data-line="2"><p>The list only affects what you commit from now on. It doesn’t change version 1.</p><table><thead><tr><th>version</th><th>password</th></tr></thead><tbody><tr class="hot"><td>1</td><td>can be read</td></tr><tr><td>2</td><td>not there</td></tr><tr><td>3</td><td>not there</td></tr></tbody></table></li>
+<li data-line="3"><p>It can still be read, but it no longer works. This is the step that helps.</p><table><thead><tr><th>version</th><th>password</th></tr></thead><tbody><tr class="hot"><td>1</td><td>no longer works</td></tr><tr><td>2</td><td>not there</td></tr><tr><td>3</td><td>not there</td></tr></tbody></table></li></ol></div>
+<p class="sr" aria-live="polite"></p><div class="btns needjs"><button type="button" class="btn">Back</button><button type="button" class="btn main">Next step</button><div class="dots" aria-hidden="true"></div></div></div>
+</div>
+<p class="remember"><b>What to remember</b>Passwords: change them. Data: tell someone. Deleting comes later, and isn’t enough.</p>
+</section>

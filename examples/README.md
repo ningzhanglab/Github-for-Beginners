@@ -2,7 +2,11 @@
 
 These are **practice files only**. They are not real research, actual student projects, or verified economic findings.
 
-## Main example: economics research
+## One small paper from start to finish
+
+[Open the files](income-and-life/), or follow the [seven steps on the website](https://ningzhanglab.github.io/Github-for-Beginners/examples.html). The data are made up.
+
+## Economics research
 
 [Open the fictional economics project](economics/)
 

@@ -1,0 +1,75 @@
+<!-- title: Something is wrong -->
+<p class="lede">Find the message, or what you see. Every answer first tells you whether your work is safe, and then what to do.</p>
+
+<section id="first">
+<h2>First: is anything lost?</h2>
+<p><span id="wrong"></span>Almost never. A message usually means that GitHub Desktop stopped before doing something. Close nothing and delete nothing. Find your message below. Each answer begins with what happened to your work.</p>
+<p><span id="want"></span><span id="words"></span><span id="mixups"></span>Looking for a button or a word instead? See <a href="lessons/i-want-to.html">I want to…</a> and <a href="topics.html">What does this mean?</a></p>
+<p>Did you upload a password or private data? Then don’t read on. Go to <a href="lessons/private-upload.html">I uploaded something private</a>.</p>
+</section>
+
+<section id="in">
+<h2>I can’t get in</h2>
+<details><summary>The confirmation email doesn’t arrive</summary><p><b>Nothing is lost.</b> Look in the spam folder. Then open <b>Settings</b>, <b>Emails</b>, and select <b>Resend verification email</b>. If it still doesn’t come, use a personal address.</p></details>
+<details><summary>I forgot my password</summary><p><b>Nothing is lost.</b> On the sign-in page, select <b>Forgot password?</b> GitHub sends a link to your main address.</p></details>
+<details><summary>I have a new phone, and the six digits don’t work</summary><p><b>Your projects are safe, but you need another way in.</b> Use one of your recovery codes instead of the six digits. Then set up the app on the new phone. If you don’t have the codes, look for the file <code>github-recovery-codes.txt</code> on your computer.</p></details>
+<details><summary>GitHub Desktop says “Authentication failed”</summary><p><b>Nothing is lost.</b> Sign out under <b>Accounts</b> in the settings, and sign in again. Check that it is the account that belongs to the project.</p></details>
+</section>
+
+<section id="missing">
+<h2>Something is missing</h2>
+<details id="changes-missing"><summary>My change isn’t under Changes</summary><p><b>It is probably in your file.</b> Save the file. Then check that you are working in the project folder. <a href="lessons/where-is-my-change.html#saved">Is the file saved?</a> shows how.</p></details>
+<details id="ai-nothing"><summary>An AI says it is done, but nothing changed</summary><p><b>Nothing is lost.</b> It may only have written in the chat, or worked in another folder. <a href="lessons/ai-in-your-folder.html#trouble">What to look for</a>.</p></details>
+<details id="online-old"><summary>GitHub shows the old version</summary><p><span id="old-version"></span><b>Your version is on your computer.</b> Commit, then push. If you have done both, load the page again. <a href="lessons/where-is-my-change.html">All four checks</a>.</p></details>
+<details id="folder-old"><summary>I don’t have my coauthor’s changes</summary><p><b>They are on GitHub, or still with your coauthor.</b> Select <b>Fetch origin</b>, then <b>Pull origin</b>. If nothing is offered, ask whether they pushed.</p></details>
+<details id="files-gone"><summary>A file disappeared after I switched branches</summary><p><b>It is on the other branch.</b> Select that branch again under “Current Branch”.</p></details>
+<details><summary>My unfinished changes disappeared after I switched</summary><p><b>They were put aside.</b> Go back to the branch where you made them. Select <b>Stashed Changes</b>, then <b>Restore</b>.</p></details>
+<details><summary>Files are missing on my other computer</summary><p><b>They were never on GitHub.</b> They are probably on the list of files to leave out. Copy them yourself.</p></details>
+<details><summary>A folder is empty on GitHub, or won’t open</summary><p><b>The files are still on your computer.</b> It contains a project of its own. Copy its files into a normal folder in your project, and commit that.</p></details>
+</section>
+
+<section id="refused">
+<h2>It won’t let me</h2>
+<details id="push-rejected"><summary>“Newer Commits on Remote”</summary><p><b>Nothing is lost.</b> Someone pushed before you. Select <b>Fetch</b>, then <b>Pull origin</b>, then push again.</p></details>
+<details id="push-denied"><summary>I can’t push, and I don’t have write access</summary><p><b>Your commits are safe on your computer.</b> Ask the owner to invite you, or accept the invitation. Check which account you are using.</p></details>
+<details id="zip"><summary>GitHub Desktop doesn’t know the folder I downloaded</summary><p><b>Your files are fine.</b> A ZIP is a plain copy, with no connection to GitHub. <a href="lessons/two-computers.html">Clone the project</a>, and then copy the files you changed into the new folder.</p></details>
+<details id="too-large"><summary>“exceeds GitHub’s file size restriction of 100MB”</summary><p><b>Your commits are safe on your computer.</b> The file has to leave the history too. Follow <a href="lessons/10-keep-things-out.html#refused">these steps</a>.</p></details>
+<details><summary>The push was stopped because of a secret</summary><p><b>The secret has not been uploaded.</b> GitHub found something that looks like a key or a password. Don’t select anything that allows it anyway. If it is in your newest commit, select <b>Undo</b>, take it out of the file, and commit again.</p></details>
+<details><summary>I can’t pull, because my changes would be overwritten</summary><p><b>Your changes haven’t been touched.</b> Commit them, then pull again.</p></details>
+<details><summary>I can’t switch branches</summary><p><b>Your changes haven’t been touched.</b> Commit them first. Then switch.</p></details>
+</section>
+
+<section id="scary">
+<h2>It looks frightening</h2>
+<details id="conflicted"><summary>A window about conflicts</summary><p><b>Both versions are safe.</b> You and someone else changed the same place. Select <b>Abort Merge</b> if you need time. <a href="lessons/09-resolve-a-conflict.html">How to solve it</a>.</p></details>
+<details><summary>There are lines with &lt;&lt;&lt;&lt;&lt;&lt;&lt; in my draft</summary><p><b>Both versions are in the file.</b> A conflict wasn’t finished. Write the sentence you want, and delete the three lines with signs. <a href="lessons/09-resolve-a-conflict.html#solve">The steps</a>.</p></details>
+<details><summary>It says “Detached HEAD”</summary><p><b>Nothing is lost if you haven’t written anything there.</b> You are looking at an old version. Select <code>main</code> under “Current Branch”. If you have already committed something, first select <b>Branch</b>, <b>New Branch…</b>, so that it has a place.</p></details>
+<details><summary>Every line is red and green</summary><p><b>Your text is the same.</b> Your editor changed something invisible. Select the gear above the lines, and turn on “Hide Whitespace Changes” to check. Don’t commit it if you share the file.</p></details>
+<details><summary>It says “Can’t find” my project</summary><p><b>The folder was moved, renamed or deleted.</b> If you moved it, select <b>Locate…</b> If it is gone, select <b>Clone Again</b>. You get everything that was pushed.</p></details>
+</section>
+
+<section id="undo">
+<h2>I made a mistake</h2>
+<span id="recovery"></span>
+<details id="discard"><summary>I haven’t committed it</summary><p><b>You decide what goes.</b> Right-click the file, <b>Discard Changes…</b> <a href="lessons/08-fix-mistakes.html#not-committed">Read this first</a>.</p></details>
+<details id="unpushed-mistake"><summary>I committed it, but haven’t pushed</summary><p><b>Your text stays.</b> Select <b>Undo</b> at the bottom left.</p></details>
+<details id="pushed-mistake"><summary>I pushed it</summary><p><b>Everything stays in the history.</b> Under <b>History</b>, right-click the version, and choose <b>Revert Changes in Commit</b>. Then push.</p></details>
+</section>
+
+<section id="deleted">
+<h2>I deleted something</h2>
+<details><summary>A file</summary><p><b>If it was ever committed, it can be found.</b> Not committed yet: right-click it under <b>Changes</b>, then <b>Discard Changes…</b> Already committed: revert that version.</p></details>
+<details><summary>A branch</summary><p><b>What you merged into main is safe.</b> If it was pushed and had a pull request, open that page and select <b>Restore branch</b>. Otherwise, ask someone with experience soon, and don’t delete the project folder.</p></details>
+<details><summary>The whole folder</summary><p><b>Everything you pushed is on GitHub.</b> Look in the Trash first. If it isn’t there, clone the project again. Commits you hadn’t pushed, and files on your list to leave out, don’t come back this way.</p></details>
+<details><summary>The project on GitHub</summary><p><b>Your folder still has the complete history.</b> Most projects can be restored within 90 days: <b>Settings</b>, <b>Repositories</b>, <b>Deleted repositories</b>.</p></details>
+</section>
+
+<section id="none">
+<h2>If it isn’t here</h2>
+<ol>
+<li><b>Copy the project folder</b> to another place. Then nothing you try can make it worse.</li>
+<li><b>Write down the exact message,</b> and what you did just before it.</li>
+<li><b>Search the <a href="https://docs.github.com/en/desktop">official help</a></b> for the words in the message, or show both to someone who uses GitHub.</li>
+<li><b>Be careful with advice that contains <code>--force</code>, <code>--hard</code> or <code>rm</code>.</b> These can really delete work.</li>
+</ol>
+</section>

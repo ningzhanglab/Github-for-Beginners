@@ -1,0 +1,66 @@
+<!-- title: Use an AI on GitHub -->
+<p class="lede">An AI on GitHub never touches your computer. It makes its own branch and offers you a pull request. Nothing reaches your main version until you merge it, so this is where you check.</p>
+
+<section id="when">
+<h2>Do you need this?</h2>
+<p>Probably not for a paragraph. It helps when a task is clear, takes a while, and you don’t want to sit next to it: “Use the same variable names in all three tables”, or “Find every place that still says 140 countries”.</p>
+<p>GitHub’s own AI is called Copilot. The free plan includes a limited amount. Students can apply for a larger one. What you get changes often, so look at the <a href="https://docs.github.com/en/copilot/get-started/plans">list of plans</a>. Other AI tools can also send pull requests, if you connect them to your account.</p>
+<div class="warn"><b>Before you use it with a private project</b><p>Copilot reads the project to do its work. On some plans, including the free one, GitHub may also use what you write and what it answers to train AI. You can turn this off: select your picture at the top right, then <b>Copilot settings</b>, and set <b>Allow GitHub to use my data for AI model training</b> to <b>Disabled</b>.</p></div>
+</section>
+
+<section id="start">
+<h2>Give it the task</h2>
+<p>At the end of this part, the AI is working on a copy. Your project is the same as before.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit and push. The AI only sees what is on GitHub.</li>
+<li><b>On GitHub.</b> Open your project, and select <b>Agents</b> in the row under its name.</li>
+<li><b>Write the task.</b> Ask for a pull request, or you may only get an answer:
+<pre>In draft.md, find every place
+that says 140 countries and
+change it to 142.
+
+Change nothing else. Open a
+pull request, and list every
+line you changed. Do not
+merge it.</pre></li>
+<li><b>Send it.</b><br>You should see a new session in the list. You can close the page and come back later.</li>
+</ol>
+<p><b>You can stop here.</b></p>
+</section>
+
+<section id="check">
+<h2>Check what it offers</h2>
+<ol>
+<li><b>Select Pull requests</b> in the row under the project’s name, and open the new one. If there isn’t one, nothing has been offered yet, whatever the AI says.</li>
+<li><b>Look at the top.</b> It should want to go from its own branch into <code>main</code>.</li>
+<li><b>Select Files changed.</b> Did it change only <code>draft.md</code>?</li>
+<li><b>Read every line,</b> as you would for <a href="check-a-pull-request.html">any other pull request</a>. For this task, also search your draft for “140”. A missing change doesn’t show up as a line.</li>
+</ol>
+</section>
+
+<section id="answer">
+<h2>Answer it</h2>
+<ul>
+<li><b>Something is wrong.</b> Write a comment that begins with <code>@copilot</code>, and name the file and the line: “@copilot In draft.md, the title of Table 2 still says 140.” It adds a new version to the same pull request. Read the lines again.</li>
+<li><b>It is right.</b> Select <b>Merge pull request</b>, then <b>Confirm merge</b>. In GitHub Desktop, go to <code>main</code> and pull. Now it is in your folder too.</li>
+<li><b>You don’t want it.</b> Select <b>Close pull request</b>. Your main version was never touched.</li>
+</ul>
+<p>An AI can also review a pull request. That is a second pair of eyes, and it may miss things or complain about nothing. You are still the one who merges.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>I don’t see Agents</summary><p>Your plan may not include it, or the project belongs to a group or a university that has turned it off. You lose nothing. An AI <a href="ai-in-your-folder.html">in your folder</a>, or in a chat, does the same work.</p></details>
+<details><summary>It answered, but there is no pull request</summary><p>Ask for one: “Open a pull request with these changes.”</p></details>
+<details><summary>It used an old version of my draft</summary><p>You hadn’t pushed. Close its pull request, push your work, and start again.</p></details>
+<details><summary>I can’t remember what was written by the AI</summary><p>Open <b>History</b> and look at the names. What Copilot commits on GitHub carries its name, and yours beside it. An AI on your own computer often commits under your name, so say it in the note.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<fieldset class="quiz"><legend>You asked the AI to change 140 to 142 in every place. The pull request shows three changed lines, and all three are right. What now?</legend>
+<div><label><input type="radio" name="quiz"> Merge it, because every line is right</label><p><b>Not this one.</b> The lines show what was changed. They don’t show a place that was missed.</p></div>
+<div><label><input type="radio" name="quiz"> Search the draft on that branch for “140”</label><p class="ok"><b>Yes.</b> If nothing is left, or only a 140 that belongs there, you can merge.</p></div>
+<div><label><input type="radio" name="quiz"> Ask the AI whether it found all of them</label><p><b>Not this one.</b> Its answer is only a description. A search takes ten seconds and settles it.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>The AI may offer. Only you merge.</p>
+</section>

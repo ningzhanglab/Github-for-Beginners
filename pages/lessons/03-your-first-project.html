@@ -1,0 +1,81 @@
+<!-- title: Save your first version -->
+<p class="lede">Write one sentence, keep a version of it, and put it on GitHub where only you can see it. This is a practice project, so nothing here can harm your real work.</p>
+
+<section id="make">
+<h2>Make a practice project</h2>
+<p>At the end of this part you will have a new folder on your computer that remembers its own versions. You need GitHub Desktop open, and you need to be signed in.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Open the <b>File</b> menu at the top and choose <b>New Repository…</b><br>You should see a window called “Create a New Repository”. A repository is a project folder that keeps its history.</li>
+<li><b>In the Name box,</b> type <code>my-first-project</code>.</li>
+<li><b>Look at Local Path.</b> This is where the folder will go. Keep it, unless the place is inside iCloud Drive, OneDrive or Dropbox. In that case, select <b>Choose…</b> and pick a folder that isn’t.</li>
+<li><b>Tick “Initialize this repository with a README”.</b> This puts a first file in the folder. Leave everything else as it is.</li>
+<li><b>Select Create Repository.</b><br>You should see <code>my-first-project</code> at the top left, and the words “No local changes”.</li>
+</ol>
+<p><b>You can stop here.</b> The project is saved on your computer. When you come back, open GitHub Desktop and it will be there.</p>
+</section>
+
+<section id="commit">
+<h2>Keep a first version</h2>
+<p>At the end of this part, your sentence will have a version you can come back to. It stays on your computer, and nobody else can see it.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>Show in Finder</b> on a Mac, or <b>Show in Explorer</b> on Windows.<br>You should see a folder with a file called <code>README.md</code>. Your computer may show it as <code>README</code>.</li>
+<li><b>In that folder.</b> Open the file in a plain text editor. Your computer already has one.
+<div class="tabs"><fieldset><legend class="sr">Which computer do you have?</legend><label><input type="radio" name="tab" value="a" checked>Mac</label><label><input type="radio" name="tab" value="b">Windows</label></fieldset>
+<p class="pa">Hold <kbd>Control</kbd> and click the file. Choose <b>Open With</b>, then <b>TextEdit</b>. If it isn’t in the list, choose <b>Other…</b> and find it there.</p><p class="pb">Right-click the file. Choose <b>Open with</b>, then <b>Notepad</b>. If it isn’t in the list, choose another app and find it there.</p></div></li>
+<li><b>In the editor.</b> Go to the end of the file and add this line. Then save with <kbd>⌘</kbd> <kbd>S</kbd> or <kbd>Ctrl</kbd> <kbd>S</kbd>.
+<pre>Is life longer in rich countries?</pre></li>
+<li><b>Back in GitHub Desktop.</b> Select <b>Changes</b> on the left, then <code>README.md</code>.<br>You should see your new line in green, with a plus sign in front.
+<div class="diff"><div class="codebar"><span>README.md</span><span>1 line added</span></div><pre><span class="ln"><b> </b># my-first-project</span><span class="ln"><b> </b></span><span class="ln add"><b>+</b>Is life longer in rich countries?</span></pre></div>
+Nothing there? The file is probably not saved yet. Go back to the editor and save it again.</li>
+<li><b>At the bottom left.</b> In the box that says “Summary”, or shows a suggestion in gray, type <code>Add my question</code>. This is a note to yourself about what you changed.</li>
+<li><b>Select the blue Commit button</b> below it.<br>You should see the list of changes become empty. That is a good sign. Your change has moved into the history.</li>
+</ol>
+<p><b>You can stop here.</b> Select <b>History</b> on the left to see your version. “Add my question” is at the top.</p>
+<div class="def"><small>Definition</small><b>Commit</b><p>A version you decided to keep, with a short note on what changed. Saving a file replaces what was there. Committing adds a version to the history.</p></div>
+</section>
+
+<section id="publish">
+<h2>Put it on GitHub</h2>
+<p>At the end of this part, you will have a second copy of the project on GitHub. It is private, so only you can open it.</p>
+<div class="row"><aside class="side"><small>Think first</small><p class="q">You have committed your sentence. Could a coauthor see it now?</p><details><summary>Answer</summary><p>No. A commit is only on your computer. A coauthor can see it after you send it to GitHub, and only if you invited them.</p></details></aside>
+<p>Until now, everything has happened on your own computer. These three steps send it to GitHub.</p></div>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>Publish repository</b> in the bar at the top.<br>You should see a window with the name of your project.</li>
+<li><b>Check that “Keep this code private” is ticked.</b> If it isn’t, tick it now. Then select <b>Publish Repository</b>.<br>You should see the button at the top change to <b>Fetch origin</b>. This means the project is on GitHub.</li>
+<li><b>Go and look at it.</b> Open the <b>Repository</b> menu and choose <b>View on GitHub</b>.<br>You should see your project in the browser, with the word “Private” next to its name and your sentence further down.</li>
+</ol>
+<p><b>You have finished the whole round.</b> You can write, keep a version and send it to GitHub.</p>
+</section>
+
+<section id="where">
+<h2>Where is your work now?</h2>
+<p>To push means to send your commits to GitHub. The first time, the button says “Publish repository”. After that it says “Push origin”.</p>
+<p>Your change went through three places. Here is the same thing for Mia, who is writing a paper with Sam and has invited Sam to the project. Choose each step and see who has the new line.</p>
+<div class="wide" id="places" data-places><fieldset class="choice"><legend>What has Mia done so far?</legend><label><input type="radio" name="pl" value="0" checked> Saved the file</label><label><input type="radio" name="pl" value="1"> Committed</label><label><input type="radio" name="pl" value="2"> Pushed</label></fieldset>
+<div class="three" aria-live="polite"><div><b>Her folder</b><span class="st">New line is here</span><p>The file on her computer.</p></div><div><b>GitHub Desktop</b><span class="st">Shown as a change</span><p>The history on her computer.</p></div><div><b>GitHub.com</b><span class="st">Still the old version</span><p>What Sam can see.</p></div></div><script type="application/json">{"text": [["New line is here", "Shown as a change", "Still the old version"], ["New line is here", "In the history", "Still the old version"], ["New line is here", "In the history", "New line is here"]], "on": [[1, 0, 0], [1, 1, 0], [1, 1, 1]]}</script></div>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>I published it, but I can’t find it in the browser</summary><p>A page that says 404 usually means the browser isn’t signed in, or is signed in to another account. Sign in with the account you used in GitHub Desktop, then load the page again.</p></details>
+<details><summary>I forgot to tick “Keep this code private”</summary><p>Your project is public, so anyone can read it. For this practice sentence that does no harm. On the project’s page on GitHub, open <b>Settings</b>, go to the “Danger Zone” at the bottom, and change the visibility to private. With real work, treat anything that was public as already seen by others.</p></details>
+<details><summary>My editor saved a different kind of file</summary><p>Word and Pages save their own kind of file, not plain text. Close the file without saving, and open it again with TextEdit or Notepad.</p></details>
+<details><summary>My buttons have other names</summary><p>GitHub Desktop changes now and then. These steps were written for version 4.0.1. The <a href="https://docs.github.com/en/desktop">official help pages</a> show the newest version.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>This is optional, and it is what you will do on a normal working day. Go round once more with the same project.</p>
+<ol>
+<li>Change your sentence in <code>README.md</code>, and save.</li>
+<li>In GitHub Desktop, write a summary and commit.</li>
+<li>Select <b>Push origin</b> at the top.</li>
+<li>Load the page on GitHub again. Your new sentence should be there.</li>
+</ol>
+<fieldset class="quiz"><legend>You commit at five o’clock and close your laptop. Overnight, the laptop breaks. What is on GitHub?</legend>
+<div><label><input type="radio" name="quiz"> Everything, including the last commit</label><p><b>Not quite.</b> The last commit was never pushed, so it was only on the laptop.</p></div>
+<div><label><input type="radio" name="quiz"> Everything up to the last time you pushed</label><p class="ok"><b>Yes.</b> GitHub has what you sent to it. This is why it helps to push before you stop for the day.</p></div>
+<div><label><input type="radio" name="quiz"> Nothing</label><p><b>Not quite.</b> The versions you pushed earlier are still there.</p></div></fieldset>
+<p>Not ready to install anything? <a href="../course.html#lesson-3">Try the same buttons in a pretend GitHub Desktop</a>. It never touches your files.</p>
+<p class="remember"><b>What to remember</b>Save the file, commit the version, then push it to GitHub.</p>
+</section>

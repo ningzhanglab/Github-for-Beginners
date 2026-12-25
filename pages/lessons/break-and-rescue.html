@@ -1,0 +1,69 @@
+<!-- title: Break it, then rescue it -->
+<p class="lede">The fear of losing something is what keeps most people from using GitHub. So lose something on purpose, in a project that doesn’t matter, and get it back. You can skip this page.</p>
+
+<section id="ready">
+<h2>Before you start</h2>
+<p>Open <code>my-first-project</code> in GitHub Desktop. Under <b>Changes</b> the list should be empty, and the button at the top should say <b>Fetch origin</b>. That means everything is committed and pushed. Never do this with a real paper.</p>
+</section>
+
+<section id="delete-file">
+<h2>Delete a file</h2>
+<ol>
+<li><b>In the project folder,</b> put <code>README.md</code> in the Trash.</li>
+<li><b>In GitHub Desktop, under Changes,</b> you should see the file with a red mark. It is gone from the folder, but not from the history.</li>
+<li><b>Right-click it</b> and choose <b>Discard Changes…</b> Here, the change is the deletion.<br>You should see the file in the folder again.</li>
+</ol>
+</section>
+
+<section id="commit-deletion">
+<h2>Delete it and commit that</h2>
+<ol>
+<li><b>Delete the file again.</b> This time, commit the deletion with the note <code>Delete README</code>, and push.</li>
+<li><b>Look on GitHub.</b> The file is gone there too.</li>
+<li><b>In GitHub Desktop,</b> select <b>History</b>, right-click <code>Delete README</code>, and choose <b>Revert Changes in Commit</b>. Then push.<br>You should see the file in both places again.</li>
+</ol>
+</section>
+
+<section id="wrong-number">
+<h2>Hide a mistake among other changes</h2>
+<ol>
+<li><b>Add the line</b> <code>We study 142 countries.</code> to <code>README.md</code>. Commit it.</li>
+<li><b>Change 142 to 124,</b> and commit it with the useless note <code>update</code>.</li>
+<li><b>Add another line</b> at the end of the file, with an empty line before it. Commit that too.</li>
+<li><b>Now find the wrong number.</b> Go through <b>History</b> and read the red and green lines. Then revert only that version.<br>You should see 142 again, and your last line should still be there.</li>
+</ol>
+</section>
+
+<section id="folder">
+<h2>Lose the whole folder</h2>
+<ol>
+<li><b>Check that the button says Fetch origin.</b> If it says <b>Push origin</b>, push first. Only what is on GitHub will come back.</li>
+<li><b>Move the project folder</b> to your desktop. For GitHub Desktop, it is now lost.</li>
+<li><b>In GitHub Desktop,</b> you should see a message that it can’t find the project. Select <b>Clone Again</b>.<br>You should see the project with its files and its history.</li>
+<li><b>Compare the two folders,</b> then delete the one on your desktop.</li>
+</ol>
+</section>
+
+<section id="not-back">
+<h2>What wouldn’t have come back?</h2>
+<p>Three things would have been lost with the folder, because GitHub never had them:</p>
+<ul>
+<li>commits you hadn’t pushed</li>
+<li>changes you hadn’t committed</li>
+<li>files on your list of things to leave out, such as private data</li>
+</ul>
+<p>So keep a separate backup of your data, in a place that your data rules allow.</p>
+</section>
+
+<section id="ready-now">
+<h2>Can you do these without looking?</h2>
+<p>If so, you know enough to work on your own. If not, the link takes you to the right page.</p>
+<ul>
+<li>Say where a change is now, and who can see it. <a href="where-is-my-change.html">Where did my change go?</a></li>
+<li>Carry on with your work on another computer. <a href="two-computers.html">Two computers</a></li>
+<li>Get back one file from last week, and leave the rest alone. <a href="old-version.html">Old versions</a></li>
+<li>Choose the right way to undo a mistake. <a href="08-fix-mistakes.html">Undo</a></li>
+<li>Tell which files should not be uploaded. <a href="bring-in-your-paper.html#decide">What stays out</a></li>
+<li>Read a message you have never seen, and first ask whether anything is lost. <a href="../help.html">Something is wrong</a></li>
+</ul>
+</section>

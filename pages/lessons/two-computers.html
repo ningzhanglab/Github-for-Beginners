@@ -1,0 +1,63 @@
+<!-- title: Work on two computers -->
+<p class="lede">Set the second computer up once. After that, pull before you start and push before you stop.</p>
+
+<section id="once">
+<h2>Set up the second computer</h2>
+<p>At the end of this part, the whole project is on both computers, with its history.</p>
+<ol>
+<li><b>On the first computer.</b> Commit everything, and select <b>Push origin</b>. When the button says <b>Fetch origin</b>, everything has been sent.</li>
+<li><b>On the second computer.</b> <a href="install-github-desktop.html">Install GitHub Desktop</a> and sign in with the same account.</li>
+<li><b>Open the File menu</b> and choose <b>Clone Repository…</b><br>You should see a list of your projects. To clone means to make a full copy that stays connected.</li>
+<li><b>Select your project.</b> Under <b>Local Path</b>, choose a folder that isn’t in iCloud Drive, OneDrive or Dropbox.</li>
+<li><b>Select Clone.</b><br>You should see the project open, with the same list under <b>History</b>.</li>
+</ol>
+<p><b>You can stop here.</b> You only do this once for each project.</p>
+</section>
+
+<section id="habit">
+<h2>The habit that keeps them the same</h2>
+<div class="scroll"><table>
+<thead><tr><th>When</th><th>What to do in GitHub Desktop</th></tr></thead>
+<tbody>
+<tr><td>Before you start</td><td>Select <b>Fetch origin</b>. If the button changes to <b>Pull origin</b>, select it again.</td></tr>
+<tr><td>Before you stop</td><td>Commit, then select <b>Push origin</b>. Wait until it says <b>Fetch origin</b>.</td></tr>
+</tbody></table></div>
+<p>To fetch is to ask whether there is something new. It doesn’t touch your files. To pull is to bring it into your folder.</p>
+<div class="play" data-watch>
+<div class="hd"><p class="kind">Watch</p><b>Where is the new sentence?</b><p>You write at the office, and continue at home.</p></div>
+<div class="bd"><div class="duo"><div class="codeb"><button type="button">Office: save and commit</button><button type="button">Office: push</button><button type="button">Home: fetch</button><button type="button">Home: pull</button></div>
+<ol class="stack"><li data-line="0"><p>Only the office computer has it. If you go home now, you can’t reach it.</p><table><thead><tr><th>place</th><th>new sentence</th></tr></thead><tbody><tr class="hot"><td>Office</td><td>yes</td></tr><tr><td>GitHub</td><td>no</td></tr><tr><td>Home</td><td>no</td></tr></tbody></table></li>
+<li data-line="1"><p>Now it is on GitHub too. The computer at home hasn’t heard about it.</p><table><thead><tr><th>place</th><th>new sentence</th></tr></thead><tbody><tr><td>Office</td><td>yes</td></tr><tr class="hot"><td>GitHub</td><td>yes</td></tr><tr><td>Home</td><td>no</td></tr></tbody></table></li>
+<li data-line="2"><p>The computer at home knows that something is new. Your files there are still the old ones.</p><table><thead><tr><th>place</th><th>new sentence</th></tr></thead><tbody><tr><td>Office</td><td>yes</td></tr><tr><td>GitHub</td><td>yes</td></tr><tr class="hot"><td>Home</td><td>not yet</td></tr></tbody></table></li>
+<li data-line="3"><p>All three are the same. You can start writing.</p><table><thead><tr><th>place</th><th>new sentence</th></tr></thead><tbody><tr><td>Office</td><td>yes</td></tr><tr><td>GitHub</td><td>yes</td></tr><tr class="hot"><td>Home</td><td>yes</td></tr></tbody></table></li></ol></div>
+<p class="sr" aria-live="polite"></p><div class="btns needjs"><button type="button" class="btn">Back</button><button type="button" class="btn main">Next step</button><div class="dots" aria-hidden="true"></div></div></div>
+</div>
+</section>
+
+<section id="forgot">
+<h2>I forgot to push</h2>
+<p>Nothing is lost. The sentence is on the other computer. You have two choices.</p>
+<ul>
+<li><b>Work on something else for now.</b> Choose a different file, and push from the first computer when you are back.</li>
+<li><b>Carry on in the same file.</b> Commit and push as usual. When you are back at the first computer, pull there. If you changed the same sentence in both places, GitHub Desktop asks <a href="09-resolve-a-conflict.html">which one you want</a>.</li>
+</ul>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>Some files are missing on the second computer</summary><p>They are probably on your list of files to leave out, such as private data. GitHub never had them, so they can’t arrive this way. Copy them yourself, in a way that your data rules allow.</p></details>
+<details><summary>My project isn’t in the list</summary><p>Check that you signed in with the same account. If the project belongs to somebody else, you need <a href="invite-a-coauthor.html">an invitation</a> first.</p></details>
+<details><summary>Can I just download the ZIP?</summary><p>For reading, yes. For working, no. A ZIP has no connection to GitHub, so you can’t push from it, and it never updates.</p></details>
+<details><summary>I use a shared computer</summary><p>When you have finished, push, then sign out in GitHub Desktop under <b>Accounts</b>, sign out on github.com, and delete the project folder.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>You need only one computer. The website plays the second one.</p>
+<ol>
+<li>Change a sentence in <code>my-first-project</code> and commit it, but don’t push.</li>
+<li>Select <b>Repository</b>, then <b>View on GitHub</b>. Your sentence isn’t there. This is what the computer at home would see.</li>
+<li>Push, and load the page again. Now it is there.</li>
+</ol>
+<p class="remember"><b>What to remember</b>Pull before you start, push before you stop.</p>
+</section>

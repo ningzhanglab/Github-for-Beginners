@@ -1,0 +1,77 @@
+<!-- title: Use an AI in your folder -->
+<p class="lede">Commit first, open only one project, and say what must not change. Then whatever the AI does shows up as red and green lines, and you can take it back.</p>
+
+<section id="kind">
+<h2>Where does your AI work?</h2>
+<p>This decides where you look for its changes. You don’t need a special AI for GitHub.</p>
+<div class="scroll"><table>
+<thead><tr><th>Your AI</th><th>What happens to your files</th><th>Where you see it</th></tr></thead>
+<tbody>
+<tr><td><b>Only answers in a chat</b></td><td>Nothing, until you paste the text and save</td><td><b>Changes</b>, after you save</td></tr>
+<tr><td><b>Works in a folder on your computer,</b> such as Claude Code or Codex</td><td>It changes the files itself</td><td><b>Changes</b>, or <b>History</b> if it commits</td></tr>
+<tr><td><b>Works on GitHub,</b> such as Copilot</td><td>Your folder stays the same until you pull</td><td>A <a href="ai-on-github.html">pull request</a></td></tr>
+</tbody></table></div>
+<p>Not sure? Ask it: “Can you change files on my computer? In which folder?” The rest of this page is about the first two kinds.</p>
+</section>
+
+<section id="ready">
+<h2>Make it safe to try</h2>
+<p>At the end of this part, you have a version to go back to. The AI hasn’t started yet.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit your own work.<br>You should see an empty list under <b>Changes</b>. From now on, what appears there comes from the AI.</li>
+<li><b>Is it more than a small edit?</b> Open the <b>Branch</b> menu, choose <b>New Branch…</b>, and call it something like <code>ai-shorter-intro</code>. Your main version stays as it is. For one paragraph, you don’t need this.</li>
+<li><b>Think about what is in the folder.</b> Most of these tools send what they read to a company. If the project has restricted data in it, don’t open it with an AI.</li>
+<li><b>Copy anything that GitHub doesn’t keep.</b> Files on your <a href="bring-in-your-paper.html">list of things to leave out</a> have no history. If an AI deletes one of them, GitHub can’t bring it back.</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>If the AI ruins…</th><th>Can GitHub bring it back?</th></tr></thead>
+<tbody>
+<tr><td>A file you committed</td><td>Yes</td></tr>
+<tr><td>A paragraph you saved, but didn’t commit</td><td>No</td></tr>
+<tr><td>A file that is left out of GitHub, such as private data</td><td>No</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ask">
+<h2>Give it one small task</h2>
+<ol>
+<li><b>In GitHub Desktop.</b> Open the <b>Repository</b> menu and choose <b>Show in Finder</b>, or <b>Show in Explorer</b> on Windows. This is the folder to open in your AI tool. Don’t give it your whole Documents folder.</li>
+<li><b>Ask where it is.</b> “Which folder and which branch are you in? Don’t change anything yet.”<br>You should see the name of your project, and the branch that GitHub Desktop shows at the top.</li>
+<li><b>Write the task.</b> Name the file, and say what has to stay:
+<pre>Make the first paragraph of
+draft.md easier to read.
+
+Do not change any number or
+claim. Do not touch any other
+file. Do not commit or push.
+
+Then list what you changed.</pre></li>
+<li><b>Read what it asks you.</b> Many tools ask before they run something. If you don’t understand the question, say no, and ask what it is for.</li>
+</ol>
+<p>With an AI that only chats, paste the paragraph and ask for the new text. Then put it into your file yourself, and save.</p>
+<p>“Do not” is a request, not a lock. That is why the next step matters most. More requests to copy are in <a href="ai-prompts.html">Write a request for an AI</a></p>
+</section>
+
+<section id="next">
+<h2>Look before you keep it</h2>
+<p>Go to GitHub Desktop and select <b>Changes</b>. Count the files first. You named one, so there should be one. Then <a href="07-work-with-ai.html#read">read the lines</a>, and decide what stays.</p>
+<p>Finish with one task before you ask for the next. If three tasks are mixed together, you can’t take back only one of them.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>It says it is done, but the list is empty</summary><p>Look in three places. Select <b>History</b>, because it may have committed. Select <b>Current Branch</b>, because it may have made its own branch. Then ask it for the full path of the file it changed, because it may be in another folder.</p></details>
+<details><summary>It is changing things I didn’t ask for</summary><p>Stop it. In GitHub Desktop, right-click each file you don’t want changed and choose <b>Discard Changes…</b> Then ask again, with a smaller task.</p></details>
+<details><summary>I forgot to commit first</summary><p>Your changes and its changes are now in one list. Read all the lines, and correct what isn’t yours by hand. Don’t discard the file, because your own work would go too.</p></details>
+<details><summary>It wants to install something, or use the internet</summary><p>For a change in a text, it needs neither. Say no, and ask why.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>You can practise this without an AI. In <code>my-first-project</code>, commit everything, and then play the AI: change one number and delete one sentence. Save, wait a minute, and find both under <b>Changes</b>. Then discard them.</p>
+<fieldset class="quiz"><legend>You wrote for an hour, saved, and didn’t commit. Now you want an AI to shorten the text. What comes first?</legend>
+<div><label><input type="radio" name="quiz"> Ask it to be careful</label><p><b>Not enough.</b> If it goes wrong, there is no version with your hour of work in it.</p></div>
+<div><label><input type="radio" name="quiz"> Commit</label><p class="ok"><b>Yes.</b> Now your work is in the history, and the next red and green lines are only the AI’s.</p></div>
+<div><label><input type="radio" name="quiz"> Make a branch, and start</label><p><b>Not yet.</b> A branch doesn’t keep what you haven’t committed.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>Commit, one folder, one task. What isn’t in the history can’t come back.</p>
+</section>

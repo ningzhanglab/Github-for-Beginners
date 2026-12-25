@@ -30,12 +30,12 @@ This repository teaches **GitHub Desktop graphical workflows** to complete begin
 - For normal agent tasks, use a dedicated feature branch and a PR; do not directly modify `main` unless the human explicitly instructs and the tooling permits.
 - Do not force push, rewrite published history, change access rules, or merge a PR automatically.
 - Preserve relative links. After edits, check internal links in any changed Markdown files.
-- Lessons live in `lessons/*.md` and follow one pattern: each step is a `###` heading with an icon, a "where" line (folder, GitHub Desktop or GitHub.com), **Do this**, **You'll see**, and an optional **Watch out**. Keep new steps in that pattern.
-- Generated files: `index.html`, `help.html`, `course.html`, `learn.html`, `topics.html`, `examples.html`, `lessons/*.html`, `econ101.catalog.json`, `lessons/dictionary.md`, `lessons/cheat-sheet.md`, `assets/icons/` and `assets/routes/`. Edit the sources in `tools/` (and the lesson Markdown), run `node tools/build-guide.cjs`, and never hand-edit generated files.
-- The guide story stays one page (`index.html`) with one running example. Lessons, topics, reference and examples may be separate pages; they explain or look things up and don't start a second story.
+- Pages live in `pages/`, written with components from the Econ101 library. Titles are short, so that they fit on one line in the contents list. Never type a number in front of a title or a section heading: the template numbers them. Each page answers one question: an opening paragraph with the answer, short parts with numbered steps and what the reader should see, then help if something looks different. Long explanations are folded.
+- Generated files: every `.html` page outside `pages/` and `tools/` except `workflows.html`, `lessons/*.md` and `econ101.catalog.json`. Edit `pages/`, `tools/catalog.cjs` or `tools/simulator.html`, run `node tools/build-guide.cjs`, and never hand-edit generated files.
+- One running example, Mia and Sam’s short paper on income and life expectancy, runs through all pages. Explain each idea on one page and link to it from the others.
 - Catalog IDs in `tools/catalog.cjs` and published page anchors are permanent. Add new ones; don't rename or remove old ones without a forwarding link.
-- Write each definition and button path once, in `tools/extras.cjs` or `tools/topics.cjs`.
-- Progress ticks are saved only in the reader's own browser (`localStorage`). Never add accounts, tracking, analytics or network requests.
+- Write each definition once, in `pages/topics.html`, and each look-up step in `pages/lessons/i-want-to.html` or `pages/help.html`.
+- Never add accounts, tracking, analytics, progress ticks or network requests.
 - The folders `01_Start_Here/` to `05_Help/` only forward old links. Don't add content there.
 - Clearly report changed files, actual checks performed, limitations, and unresolved items.
 
@@ -54,7 +54,7 @@ This repository teaches **GitHub Desktop graphical workflows** to complete begin
 4. Checks performed: passed / failed / not run / not applicable
 5. Remaining issues and assumptions
 
-Read [Lesson 7: Work with an AI assistant](lessons/07-work-with-ai.md) before proposing workflows.
+Read [Check what an AI changed](pages/lessons/07-work-with-ai.html) before proposing workflows.
 
 ## Course publishing
 

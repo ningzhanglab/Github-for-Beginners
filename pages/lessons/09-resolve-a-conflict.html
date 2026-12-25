@@ -1,0 +1,77 @@
+<!-- title: Resolve a conflict -->
+<p class="lede">GitHub Desktop stops and shows you both versions. Nothing is broken, and nothing is lost. It is asking you a question that only an author can answer: which sentence do you want?</p>
+
+<section id="message">
+<h2>What the message means</h2>
+<p>Mia and Sam both start from “We study 142 countries.” Mia changes a word, Sam adds the year, and neither knows about the other.</p>
+<div class="wide two"><div><p class="lab">Mia’s computer</p><pre>We compare 142 countries.</pre></div><div><p class="lab">Sam’s version, already on GitHub</p><pre>We study 142 countries in 2007.</pre></div></div>
+<p>Mia tries to push, and sees “Newer Commits on Remote”. This only means that Sam was first. She selects <b>Fetch</b>, then <b>Pull origin</b>. Now a window opens with the title “Resolve conflicts before Merge”.</p>
+<p>Both versions are committed, so both are in the history. You can take your time.</p>
+<div class="def"><small>Definition</small><b>Conflict</b><p>Two people changed the same place, or lines right next to each other. The computer can’t know which one is right, so it asks.</p></div>
+</section>
+
+<section id="back">
+<h2>Not sure? Go back first</h2>
+<p>You don’t have to solve it now. In the window, select <b>Abort Merge</b>. Your file goes back to the way you had it, and Sam’s version is still on GitHub. Nobody else notices anything.</p>
+<p>This is a good choice when you need to ask your coauthor. When you are ready, select <b>Pull origin</b>, and the same window opens again.</p>
+</section>
+
+<section id="solve">
+<h2>Choose the sentence you want</h2>
+<p>At the end of this part, the file has one sentence that you both agree with. Your coauthor sees it only after you push.</p>
+<ol>
+<li><b>In the window.</b> Next to the file name, select the button that opens your editor, such as <b>Open in Visual Studio Code</b>. If you don’t have an editor there, open the file from the project folder with TextEdit or Notepad.</li>
+<li><b>In the editor.</b> Look for the line that starts with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>. You should see both sentences:
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+We compare 142 countries.
+=======
+We study 142 countries in 2007.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; d2c7ff0…</pre>
+Your version is above the line of equals signs. The version from GitHub is below it. The letters and numbers at the end will be different on your screen.</li>
+<li><b>Write the sentence you want.</b> You can keep one, or make one out of both. Here you can take Mia’s word and Sam’s year:
+<pre>We compare 142 countries in 2007.</pre></li>
+<li><b>Delete the three lines with the signs,</b> and any sentence you don’t need. Then save.</li>
+<li><b>Back in GitHub Desktop.</b> You should see “No conflicts remaining” next to the file. If there is still a conflict, search the file for <code>&lt;&lt;&lt;</code>. There may be another one further down.</li>
+<li><b>Select Continue Merge.</b><br>You should see “Successfully merged” at the top.</li>
+</ol>
+<p><b>You can stop here,</b> but your coauthor doesn’t have the new sentence yet. Read the next part before you push.</p>
+</section>
+
+<section id="read">
+<h2>Read it once more before you push</h2>
+<p>GitHub Desktop compares lines. It doesn’t know what they say. If you change a number in the text and Sam changes another line further down, the two changes are put together without a question, even when they no longer agree.</p>
+<div class="diff"><div class="codebar"><span>draft.md, put together without a conflict</span></div><pre><span class="ln del"><b>-</b>We compare 142 countries in 2007.</span><span class="ln add"><b>+</b>We compare 140 countries in 2007.</span><span class="ln"><b> </b></span><span class="ln"><b> </b>See Table 1.</span><span class="ln"><b> </b></span><span class="ln del"><b>-</b>Table 1. Averages by continent.</span><span class="ln add"><b>+</b>Table 1. Averages, 142 countries.</span></pre></div>
+<p class="cap">Mia changed the first line. Sam changed the last one. There was no conflict, but the draft now gives two numbers.</p>
+<ol>
+<li><b>Open the file</b> and read the whole paragraph, not only the line you fixed.</li>
+<li><b>Check the numbers.</b> Do the text, the tables and the figures still agree?</li>
+<li><b>In GitHub Desktop,</b> select <b>Push origin</b>. If you had to correct something, commit it first.</li>
+<li><b>Tell your coauthor</b> what you decided, and ask them to pull.</li>
+</ol>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>Continue Merge is gray</summary><p>A file still has the lines with the signs in it, or it isn’t saved. Search each file for <code>&lt;&lt;&lt;</code>, delete what is left, and save.</p></details>
+<details><summary>I closed the window</summary><p>That is fine. In the message at the top of GitHub Desktop, select <b>View conflicts</b>, and it opens again.</p></details>
+<details><summary>It is a Word file</summary><p>GitHub Desktop can’t put two Word files together. First make a copy of your version outside the project folder. Then use the small arrow next to the file to choose which whole file to keep. Add the missing changes by hand in Word.</p></details>
+<details><summary>I see a button called “Resolve with Copilot”</summary><p>It offers to let an AI choose the sentence. You don’t need it. If you do use it, read the result as carefully as you would read a coauthor’s change. It can’t know which number is in your data. <a href="ai-in-github-desktop.html">More about these buttons</a></p></details>
+<details><summary>I see a message about changes that would be overwritten</summary><p>You have changes that aren’t committed yet. Your files haven’t been touched. Commit your changes first, then pull again.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>This is optional, but it helps. After you have made a conflict on purpose and solved it, the real one is much less frightening. You need no partner. Use your practice project, never a real paper.</p>
+<ol>
+<li><b>On your computer.</b> Add the line <code>We study 142 countries.</code> to <code>README.md</code> and save. Commit it, and push it.</li>
+<li><b>On GitHub, you play Sam.</b> Open <code>README.md</code> and select the pencil. Change the line to <code>We study 142 countries in 2007.</code> Select <b>Commit changes…</b>, choose to commit directly to <code>main</code>, and confirm.</li>
+<li><b>On your computer again, without pulling.</b> Change the same line to <code>We compare 142 countries.</code> Save it, and commit it.</li>
+<li><b>Select Push origin.</b> You should see “Newer Commits on Remote”. Select <b>Fetch</b>, then <b>Pull origin</b>. If the button already says “Pull origin”, just select it.</li>
+<li><b>The window opens.</b> Select <b>Abort Merge</b> once, and check that your sentence is still there. Then pull again, and solve it with the steps above.</li>
+</ol>
+<fieldset class="quiz"><legend>The text says 140 countries in your version and 142 in Sam’s. Which one do you keep?</legend>
+<div><label><input type="radio" name="quiz"> Mine, because I know why I wrote it</label><p><b>Not yet.</b> Sam may have a reason too. The conflict tells you that you disagree, not who is right.</p></div>
+<div><label><input type="radio" name="quiz"> The newer one</label><p><b>Not quite.</b> The later change isn’t always the correct one.</p></div>
+<div><label><input type="radio" name="quiz"> Neither, until I have counted the countries in the data</label><p class="ok"><b>Yes.</b> Select Abort Merge, check the data, and come back with the right number.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>A conflict is a question, not an accident. If you aren’t sure of the answer, go back and ask.</p>
+</section>
