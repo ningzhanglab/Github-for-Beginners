@@ -1,0 +1,63 @@
+<!-- title: Try an idea on a branch -->
+<p class="lede">Make a branch. You can change anything there, and <code>main</code> stays as it is. If the idea works, you bring it back. If it doesn’t, you leave it.</p>
+
+<section id="when">
+<h2>When is it worth it?</h2>
+<p>Use a branch when a change takes more than a day and might fail: a new structure for the introduction, another way to define the sample, a rewrite by an AI. For a normal day of writing, stay on <code>main</code>. A paper with two authors can be finished without a single branch.</p>
+<div class="def"><small>Definition</small><b>Branch</b><p>A second line of versions that starts from the main one. Your folder shows one branch at a time. The first branch is called <code>main</code>.</p></div>
+</section>
+
+<section id="make">
+<h2>Make one and work there</h2>
+<p>At the end of this part, you have a new table that <code>main</code> knows nothing about.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit what you have, so that the list under <b>Changes</b> is empty.</li>
+<li><b>Open the Branch menu</b> and choose <b>New Branch…</b></li>
+<li><b>Type a name</b> that says what you are trying, for example <code>try-new-table</code>. Use hyphens, not spaces. Select <b>Create Branch</b>.<br>You should see the name at the top, under “Current Branch”.</li>
+<li><b>In your editor.</b> Change something, for example the first line of <code>notes.md</code>. Save it.</li>
+<li><b>In GitHub Desktop.</b> Commit it. The button now says “Commit to <code>try-new-table</code>”.</li>
+</ol>
+</section>
+
+<section id="switch">
+<h2>Go back and forth</h2>
+<span id="choose-where-the-edits-go"></span>
+<ol>
+<li><b>Select Current Branch</b> at the top, then <code>main</code>.</li>
+<li><b>Open the file.</b> Your change is gone. This is the moment that frightens people, but it only means that your folder now shows <code>main</code>.</li>
+<li><b>Select <code>try-new-table</code></b> in the same place, and open the file again.<br>You should see your change.</li>
+</ol>
+<p>Before you start writing, look at the top. The name there tells you where your work will go.</p>
+<div class="play" data-watch>
+<div class="hd"><p class="kind">Watch</p><b>What does your folder show?</b><p>The first line of <code>notes.md</code> said “old”. On the branch, you change it to “new”.</p></div>
+<div class="bd"><div class="duo"><div class="codeb"><button type="button">Commit on try-new-table</button><button type="button">Select main</button><button type="button">Select try-new-table</button><button type="button">Select main, then merge</button></div>
+<ol class="stack"><li data-line="0"><p>Your folder shows the branch. <code>main</code> knows nothing about the new line.</p><table><thead><tr><th>where</th><th>first line</th></tr></thead><tbody><tr><td>main</td><td>old</td></tr><tr class="hot"><td>try-new-table</td><td>new</td></tr><tr class="hot"><td>Your folder</td><td>new</td></tr></tbody></table></li>
+<li data-line="1"><p>The file in your folder changes back. The new line is safe on the branch.</p><table><thead><tr><th>where</th><th>first line</th></tr></thead><tbody><tr><td>main</td><td>old</td></tr><tr><td>try-new-table</td><td>new</td></tr><tr class="hot"><td>Your folder</td><td>old</td></tr></tbody></table></li>
+<li data-line="2"><p>There it is again.</p><table><thead><tr><th>where</th><th>first line</th></tr></thead><tbody><tr><td>main</td><td>old</td></tr><tr><td>try-new-table</td><td>new</td></tr><tr class="hot"><td>Your folder</td><td>new</td></tr></tbody></table></li>
+<li data-line="3"><p>Now <code>main</code> has the new line too. The next part shows how.</p><table><thead><tr><th>where</th><th>first line</th></tr></thead><tbody><tr class="hot"><td>main</td><td>new</td></tr><tr><td>try-new-table</td><td>new</td></tr><tr><td>Your folder</td><td>new</td></tr></tbody></table></li></ol></div>
+<p class="sr" aria-live="polite"></p><div class="btns needjs"><button type="button" class="btn">Back</button><button type="button" class="btn main">Next step</button><div class="dots" aria-hidden="true"></div></div></div>
+</div>
+</section>
+
+<section id="bring">
+<h2>Did it work? Bring it back</h2>
+<ol>
+<li><b>Select Current Branch,</b> then <code>main</code>. You have to stand where the change should arrive.</li>
+<li><b>Open the Branch menu</b> and choose <b>Merge into Current Branch…</b></li>
+<li><b>Select <code>try-new-table</code>.</b><br>You should see a sentence such as “This will merge 1 commit from try-new-table into main”. Read it. Is the direction right?</li>
+<li><b>Select Create a merge commit.</b></li>
+<li><b>Open the file,</b> read it, and push.</li>
+</ol>
+<p>If you want your coauthor to look first, don’t merge it yourself. Make a <a href="open-a-pull-request.html">pull request</a>.</p>
+<p><b>Did it fail?</b> Go back to <code>main</code> and carry on. The branch does no harm. If you delete it later, what was only on that branch is gone, so there is no hurry.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>It asks what to do with my changes</summary><p>You had changes that weren’t committed. <b>Leave my changes on main</b> puts them aside, and you find them there when you return. <b>Bring my changes to try-new-table</b> takes them along. If you aren’t sure, select <b>Cancel</b> and commit first.</p></details>
+<details><summary>My unfinished work has disappeared</summary><p>It was probably put aside. Go back to the branch where you were writing. Under <b>Changes</b>, select <b>Stashed Changes</b>, then <b>Restore</b>.</p></details>
+<details><summary>I wrote on the wrong branch, but haven’t committed</summary><p>Select the right branch, and choose <b>Bring my changes</b>.</p></details>
+<details><summary>My coauthor can’t see the branch</summary><p>It is only on your computer. Go to the branch and select <b>Publish branch</b> at the top.</p></details>
+<details><summary>Private files suddenly appear under Changes</summary><p>Your list of files to leave out was not committed on this branch. Don’t commit anything. Go back to <code>main</code>, commit the list there, and then merge <code>main</code> into your branch.</p></details>
+<p class="remember"><b>What to remember</b>Your folder shows one branch at a time. A missing file may just be on another one.</p>
+</section>

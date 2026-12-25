@@ -1,0 +1,64 @@
+<!-- title: Mark what you submitted -->
+<p class="lede">Give that version a name, called a tag. When the reviewers write in six months, you can open exactly what they read.</p>
+
+<section id="tag">
+<h2>Name the version</h2>
+<p>At the end of this part, the submitted version has a name that anyone in the project can find. Do this on the day you submit.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit everything that went into the submission. If you can, commit the PDF you uploaded as well.</li>
+<li><b>Select History.</b> The version at the top is the one you submitted.</li>
+<li><b>Right-click it</b> and choose <b>Create Tag…</b></li>
+<li><b>Type a name</b> such as <code>submitted-2026-05</code>. Use hyphens, not spaces. Select <b>Create Tag</b>.<br>You should see the name beside the version.</li>
+<li><b>Select Push origin.</b> The name is only on your computer until you do.</li>
+</ol>
+<p><b>You can stop here.</b> Go on writing as usual. The name stays with that version, and your new work doesn’t change it.</p>
+</section>
+
+<section id="return">
+<h2>Open it again when the reviews arrive</h2>
+<ol>
+<li><b>On GitHub.</b> Select the button above the list of files that says <code>main</code>.</li>
+<li><b>Select Tags,</b> then the name of your version.<br>You should see the files as they were on that day.</li>
+<li><b>To have it on your computer,</b> select <b>Code</b>, then <b>Download ZIP</b>. Keep it outside your project folder, and only read it.</li>
+</ol>
+<p>The page numbers in the reviews now match what you see. Write your changes in the current version, not in this one.</p>
+</section>
+
+<section id="when">
+<h2>When did this number change?</h2>
+<p>A reviewer asks why Table 2 says 142 countries when the first submission said 140.</p>
+<ol>
+<li><b>On GitHub,</b> open the file and select <b>Blame</b> above the text.<br>You should see, beside each line, the note and the date of its last change. The word sounds harsh, but it only means “who wrote this line last”.</li>
+<li><b>Select the note</b> beside the line. You see everything that changed on that day.</li>
+</ol>
+<p>This is where clear notes pay off. “Correct the number of countries to 142” answers the reviewer. “Update” doesn’t.</p>
+</section>
+
+<section id="names">
+<h2>Names worth giving</h2>
+<div class="scroll"><table>
+<thead><tr><th>Day</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td>Sent to a journal</td><td><code>submitted-2026-05</code></td></tr>
+<tr><td>Sent back after reviews</td><td><code>revision-1-2026-11</code></td></tr>
+<tr><td>Accepted</td><td><code>accepted-2027-02</code></td></tr>
+<tr><td>Shown at a conference</td><td><code>conference-2026-08</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>My coauthor can’t see the tag</summary><p>You haven’t pushed since you made it. If the button says <b>Fetch origin</b> but there is a small arrow beside the name in <b>History</b>, make one more commit and push.</p></details>
+<details><summary>I submitted weeks ago and forgot</summary><p>You can still do it. In <b>History</b>, find the version from that day, right-click it, and create the tag there.</p></details>
+<details><summary>I named the wrong version</summary><p>If you haven’t pushed yet, right-click it and choose <b>Delete Tag</b>. If you have, leave it and add a second name that is clear, such as <code>submitted-2026-05-correct</code>.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<fieldset class="quiz"><legend>The reviews are here. Table 2 needs one more column. Where do you add it?</legend>
+<div><label><input type="radio" name="quiz"> In the version called <code>submitted-2026-05</code></label><p><b>Not this one.</b> That name belongs to one version for good. Open it to read what the reviewers read.</p></div>
+<div><label><input type="radio" name="quiz"> In the ZIP you downloaded from that version</label><p><b>Not this one.</b> The ZIP isn’t connected to the project, so your column would never reach your coauthor.</p></div>
+<div><label><input type="radio" name="quiz"> In the current version, on <code>main</code></label><p class="ok"><b>Yes.</b> The submitted version stays as it was, and you can compare the two at any time.</p></div></fieldset>
+<p>Then do it once for real. In <code>my-first-project</code>, name the newest version <code>practice-1</code> and push. On GitHub, look for it under <b>Tags</b>.</p>
+<p class="remember"><b>What to remember</b>Name it on the day you submit, then push.</p>
+</section>

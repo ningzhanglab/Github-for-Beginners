@@ -1,0 +1,75 @@
+<!-- title: Write with a coauthor -->
+<p class="lede">Pull before you write, make small commits, and push often. If you both do this, most of your changes will fit together without anyone noticing.</p>
+
+<section id="round">
+<h2>One round with a coauthor</h2>
+<ol>
+<li><b>In GitHub Desktop, before you write.</b> Select <b>Fetch origin</b>. If it changes to <b>Pull origin</b>, select it.<br>Under <b>History</b> you should see what your coauthor did since yesterday.</li>
+<li><b>Read their changes.</b> Select each new version, and look at the red and green lines.</li>
+<li><b>Write.</b> When one thing is finished, commit it.</li>
+<li><b>Push soon,</b> at the latest when you stop. The longer you wait, the more has to fit together.</li>
+</ol>
+<div class="row"><aside class="side"><small>Think first</small><p class="q">Mia changes the introduction and Sam changes the last table. Both are in draft.md. Does the second one to push destroy the other’s work?</p><details><summary>Answer</summary><p>No. GitHub refuses the second push. After a pull, both changes are in the file. Only if they changed the same place does someone have to choose.</p></details></aside>
+<p>GitHub never replaces your coauthor’s version silently. If they were faster, your push is refused, and you are asked to pull first. Nothing is lost.</p></div>
+</section>
+
+<section id="refused">
+<h2>When your push is refused</h2>
+<p>You see a window called “Newer Commits on Remote”. It means that your coauthor pushed before you.</p>
+<ol>
+<li><b>In the window,</b> select <b>Fetch</b>.</li>
+<li><b>At the top,</b> select <b>Pull origin</b>. GitHub Desktop puts both changes together.<br>If a window with the word “conflicts” opens, you both changed the same place. Go to <a href="09-resolve-a-conflict.html">Resolve a conflict</a></li>
+<li><b>Open the file</b> and read the places you both worked on. The lines fit together, but do the sentences?</li>
+<li><b>Select Push origin.</b></li>
+</ol>
+<div class="play" data-watch>
+<div class="hd"><p class="kind">Watch</p><b>Who has which change?</b><p>Sam changed the last table. You changed the introduction. Sam pushes first.</p></div>
+<div class="bd"><div class="duo"><div class="codeb"><button type="button">Sam: push</button><button type="button">You: push</button><button type="button">You: fetch</button><button type="button">You: pull</button><button type="button">You: push again</button></div>
+<ol class="stack"><li data-line="0"><p>GitHub has Sam’s change. Yours is a commit on your computer.</p><table><thead><tr><th>place</th><th>Sam’s change</th><th>your change</th></tr></thead><tbody><tr class="hot"><td>GitHub</td><td>yes</td><td>no</td></tr><tr><td>Your computer</td><td>no</td><td>yes</td></tr></tbody></table></li>
+<li data-line="1"><p>Refused. GitHub has something you haven’t seen, so it doesn’t accept yours yet. Nothing has changed anywhere.</p><table><thead><tr><th>place</th><th>Sam’s change</th><th>your change</th></tr></thead><tbody><tr><td>GitHub</td><td>yes</td><td>no</td></tr><tr><td>Your computer</td><td>no</td><td>yes</td></tr></tbody></table></li>
+<li data-line="2"><p>GitHub Desktop now knows about Sam’s change. Your file is still the same.</p><table><thead><tr><th>place</th><th>Sam’s change</th><th>your change</th></tr></thead><tbody><tr><td>GitHub</td><td>yes</td><td>no</td></tr><tr class="hot"><td>Your computer</td><td>not yet</td><td>yes</td></tr></tbody></table></li>
+<li data-line="3"><p>Both changes are in your file. Read it once.</p><table><thead><tr><th>place</th><th>Sam’s change</th><th>your change</th></tr></thead><tbody><tr><td>GitHub</td><td>yes</td><td>no</td></tr><tr class="hot"><td>Your computer</td><td>yes</td><td>yes</td></tr></tbody></table></li>
+<li data-line="4"><p>This time it works. Sam gets your change with the next pull.</p><table><thead><tr><th>place</th><th>Sam’s change</th><th>your change</th></tr></thead><tbody><tr class="hot"><td>GitHub</td><td>yes</td><td>yes</td></tr><tr><td>Your computer</td><td>yes</td><td>yes</td></tr></tbody></table></li></ol></div>
+<p class="sr" aria-live="polite"></p><div class="btns needjs"><button type="button" class="btn">Back</button><button type="button" class="btn main">Next step</button><div class="dots" aria-hidden="true"></div></div></div>
+</div>
+</section>
+
+<section id="line">
+<h2>Write one sentence on each line</h2>
+<p>GitHub compares lines. If a whole paragraph is one long line, two people who change two different sentences have changed the same line. Put each sentence on its own line instead.</p>
+<pre>We study 142 countries in 2007.
+Income is measured per person.
+Life is longer in rich countries.</pre>
+<p>In LaTeX and Markdown, this still becomes one paragraph. Leave an empty line only where a new paragraph begins. It also makes the red and green lines much easier to read.</p>
+</section>
+
+<section id="files">
+<h2>Some files don’t mix</h2>
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>What happens</th><th>What helps</th></tr></thead>
+<tbody>
+<tr><td>Word, Excel, PDF</td><td>Two versions can’t be put together. You have to choose one.</td><td>Take turns, and say when you are done</td></tr>
+<tr><td>Data as CSV</td><td>If someone sorts it again, every line looks new</td><td>Never change the original. Let the code do it.</td></tr>
+<tr><td>Jupyter notebooks</td><td>Running one changes hidden parts of the file</td><td>One person at a time. Clear the output first.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>I can’t pull, because my changes would be overwritten</summary><p>You have changes that aren’t committed. Your files are safe, and nothing was touched. Commit your changes, then pull again.</p></details>
+<details><summary>My coauthor says nothing arrived</summary><p>Does your button say <b>Push origin</b>? Then it is still with you. If it says <b>Fetch origin</b>, your coauthor needs to pull.</p></details>
+<details><summary>There is a version called “Merge branch”, but I didn’t make it</summary><p>GitHub Desktop did, when it put your work and your coauthor’s together. It is normal.</p></details>
+<details><summary>The whole file is red and green, though I changed one word</summary><p>Your editor probably changed every line in a way you can’t see, for example the line endings. Select the small gear above the red and green lines, and turn on “Hide Whitespace Changes”. If only your word is left, that is the reason. Tell your coauthor before you commit.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>You need no partner. On the website, you play Sam.</p>
+<ol>
+<li><b>On your computer.</b> In <code>my-first-project</code>, write three sentences in <code>notes.md</code>, one on each line, with an empty line between them. Commit and push.</li>
+<li><b>On GitHub, as Sam.</b> Open <code>notes.md</code> and select the pencil. Change the last sentence. Select <b>Commit changes…</b>, and commit directly to <code>main</code>.</li>
+<li><b>On your computer, without pulling.</b> Change the first sentence, and commit.</li>
+<li><b>Push.</b> You are refused. Fetch, pull, and open the file.<br>You should see both changes in it. Push again.</li>
+</ol>
+<p class="remember"><b>What to remember</b>Pull first, small commits, one sentence on each line.</p>
+</section>

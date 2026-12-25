@@ -1,0 +1,114 @@
+<!-- title: One paper, start to finish -->
+<p class="lede">Take a tiny paper through everything: the first commit, a second computer, a conflict, a pull request, a submission and a public package. Do one step or all seven. Each says what you need to begin and what you should have at the end.</p>
+
+<section id="files">
+<h2>Get the practice files</h2>
+<ul class="files"><li><a href="examples/income-and-life.zip" download>income-and-life.zip</a><span>A draft, a small table of made-up data, and a short program. You don’t need to run it.</span></li></ul>
+<p>Unpack it and keep it as your “old folder”. Everything you make here is practice, so keep it private and delete it when you are done.</p>
+</section>
+
+<section id="step-1">
+<h2>Bring it in</h2>
+<p><b>You need</b> the unpacked folder.</p>
+<ol>
+<li>Make an empty project called <code>income-and-life</code>.</li>
+<li>Put <code>data/private/</code> on the list of files to leave out, and commit the list.</li>
+<li>Copy the files in, and replace the README. Read the names under <b>Changes</b>, commit, and publish it as private.</li>
+</ol>
+<p><b>You should have</b> four files and a <code>data</code> folder with one file in it on GitHub, counting <code>.gitignore</code>. GitHub Desktop may have added a file called <code>.gitattributes</code>. Leave it. Help: <a href="lessons/bring-in-your-paper.html">bring in a paper</a>.</p>
+</section>
+
+<section id="step-2">
+<h2>Make three changes</h2>
+<p><b>You need</b> the project from “Bring it in”.</p>
+<ol>
+<li>In <code>draft.md</code>, change the title. Commit.</li>
+<li>Add a sentence that says the data are made up. Commit.</li>
+<li>Change “6 countries” to “9 countries”. Commit, and push all three.</li>
+<li>You see that 9 is wrong. Take back only that change.</li>
+</ol>
+<p><b>You should have</b> four new versions under <b>History</b>, the newest beginning with “Revert”. The draft says 6 again, and your other two changes are still there. Help: <a href="lessons/08-fix-mistakes.html#pushed">undo a change you shared</a>.</p>
+</section>
+
+<section id="step-3">
+<h2>Go to another computer</h2>
+<p><b>You need</b> the project on GitHub, with everything pushed.</p>
+<ol>
+<li>Clone it on a second computer. If you don’t have one, change a sentence in <code>README.md</code> on the website instead, as if you were there.</li>
+<li>Back on the first computer, fetch and pull.</li>
+</ol>
+<p><b>You should have</b> the same newest version in both places. Help: <a href="lessons/two-computers.html">two computers</a>.</p>
+</section>
+
+<section id="step-4">
+<h2>Disagree with Sam</h2>
+<p><b>You need</b> a draft that says “We compare 6 countries.” on both sides.</p>
+<ol>
+<li>On the website, as Sam, change the sentence to <code>We compare 6 made-up countries.</code></li>
+<li>On your computer, without pulling, change it to <code>We study 6 countries.</code> Commit.</li>
+<li>Push, and follow the messages until you see the conflict.</li>
+<li>Make one sentence out of both, and push.</li>
+</ol>
+<p><b>You should have</b> <code>We study 6 made-up countries.</code> on GitHub, and no lines with <code>&lt;&lt;&lt;</code> anywhere. Help: <a href="lessons/09-resolve-a-conflict.html">the same line</a>.</p>
+</section>
+
+<section id="step-5">
+<h2>Suggest a table</h2>
+<p><b>You need</b> an empty list under <b>Changes</b>.</p>
+<ol>
+<li>Make a branch called <code>add-table</code>. At the end of <code>draft.md</code>, add:
+<pre>Poorer countries: 63 years
+Richer countries: 78 years</pre></li>
+<li>Commit, publish the branch, and open a pull request.</li>
+<li>Now be the reviewer. Open <code>data/countries.csv</code>, and check both averages by hand. The first three countries are the poorer ones.</li>
+<li>Merge it. Then go back to <code>main</code> and pull.</li>
+</ol>
+<details><summary>Are the averages right?</summary><p>Yes. (58 + 63 + 68) ÷ 3 = 63, and (74 + 79 + 81) ÷ 3 = 78.</p></details>
+<p><b>You should have</b> the two lines in <code>draft.md</code> on <code>main</code>. Help: <a href="lessons/open-a-pull-request.html">make</a> and <a href="lessons/check-a-pull-request.html">check</a> a pull request.</p>
+</section>
+
+<section id="step-6">
+<h2>Submit it</h2>
+<p><b>You need</b> everything committed on <code>main</code>.</p>
+<ol>
+<li>Give the newest version the tag <code>submitted-practice</code>, and push.</li>
+<li>Change the draft once more, commit, and push.</li>
+<li>On the website, open the tag.</li>
+</ol>
+<p><b>You should have</b> two different drafts: the new one on <code>main</code>, and the old one under the tag. Help: <a href="lessons/11-trace-and-share.html">the submitted version</a>.</p>
+</section>
+
+<section id="step-7">
+<h2>Prepare a public package</h2>
+<p><b>You need</b> the finished project.</p>
+<ol>
+<li>Make a second, empty project called <code>income-and-life-replication</code>.</li>
+<li>Copy in the program, the data and a new README. Leave out the draft.</li>
+<li>Look under <b>History</b>. Nothing from the first project should be there.</li>
+</ol>
+<p><b>You should have</b> a project that a stranger could follow. Stop here, and don’t make it public. Help: <a href="lessons/share-replication-files.html">replication materials</a>.</p>
+</section>
+
+<section id="small">
+<h2>Only a few minutes?</h2>
+<p>These four exercises come with the files to start from and the finished version.</p>
+<ul class="files">
+<li id="own-paper"><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/own-paper">Start your own note</a><span>Add one sentence, and commit it.</span></li>
+<li id="one-file-edit"><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/one-file-edit">Change exactly one file</a><span>Do it on a branch, and leave the data alone.</span></li>
+<li id="ai-overreach"><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/ai-overreach">Catch a changed number</a><span>An AI was asked for a new file, and changed a second one.</span></li>
+<li id="undo-shared-wording"><a href="https://github.com/ningzhanglab/Github-for-Beginners/tree/main/examples/undo-shared-wording">Take back a sentence you pushed</a><span>Revert it, and compare with the finished version.</span></li>
+</ul>
+</section>
+
+<section id="own">
+<h2>Now your own paper</h2>
+<p>Go through this list before you start. If one of the answers is no, do that first.</p>
+<ul>
+<li>Is there a copy of the paper outside the project?</li>
+<li>Have you written down which files must not go online?</li>
+<li>Is the new folder outside iCloud Drive, OneDrive and Dropbox?</li>
+<li>Do your coauthors know about it, and agree?</li>
+<li>Are you allowed to keep the data on this computer?</li>
+</ul>
+<p>Then begin with <a href="lessons/bring-in-your-paper.html">Bring in your paper</a>, and don’t do the rest until you need it.</p>
+</section>

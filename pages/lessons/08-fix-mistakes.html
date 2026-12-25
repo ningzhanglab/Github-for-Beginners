@@ -1,0 +1,69 @@
+<!-- title: Undo a mistake -->
+<p class="lede">It depends on how far the mistake has gone. Not committed: discard it. Committed but not pushed: undo it. Already pushed: revert it.</p>
+
+<section id="which">
+<h2>How far has it gone?</h2>
+<p>Look at GitHub Desktop, and find the first line that fits.</p>
+<div class="scroll"><table>
+<thead><tr><th>What you see</th><th>Use</th><th>What happens to your text</th></tr></thead>
+<tbody>
+<tr><td>The file is under <b>Changes</b></td><td><a href="#not-committed">Discard Changes</a></td><td><b>The change leaves your file.</b> Look twice.</td></tr>
+<tr><td>You just committed, and there is an <b>Undo</b> button at the bottom left</td><td><a href="#not-pushed">Undo</a></td><td>The commit is gone, the text stays</td></tr>
+<tr><td>It is on GitHub already</td><td><a href="#pushed">Revert</a></td><td>A new version cancels the old one</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="not-committed">
+<h2>Not committed: discard it</h2>
+<p>This puts the file back to the last version you committed.</p>
+<ol>
+<li><b>In GitHub Desktop, under Changes.</b> Select the file, and read the green lines. Everything green will go.</li>
+<li><b>Right-click the file</b> and choose <b>Discard Changes…</b></li>
+<li><b>Read the name in the window,</b> then select <b>Discard Changes</b>.<br>You should see the file leave the list.</li>
+</ol>
+<div class="warn"><b>This is the one to be careful with</b><p>What you discard was never committed, so it isn’t in the history. GitHub Desktop puts a copy in the Trash or Recycle Bin. Once that is emptied, the text is gone. If you aren’t sure, commit it first and undo it later.</p></div>
+</section>
+
+<section id="not-pushed">
+<h2>Committed, not pushed: undo it</h2>
+<p>Use this when you forgot a file, or wrote the wrong note.</p>
+<ol>
+<li><b>In GitHub Desktop, under Changes.</b> At the bottom left, select <b>Undo</b>.</li>
+<li><b>If a window warns you</b> that you have changes in progress, select <b>Cancel</b>. Copy the files you are still working on to a place outside the project. Then select <b>Undo</b> again, and <b>Continue</b>.</li>
+<li><b>Look at the list.</b> You should see your files there again, with your old note in the Summary box. Not a word of the text has changed.</li>
+<li><b>Correct what was wrong,</b> and commit again.</li>
+</ol>
+</section>
+
+<section id="pushed">
+<h2>Already pushed: revert it</h2>
+<p>Others may have this version by now, so you don’t remove it. You add a new version that does the opposite.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>History</b>.</li>
+<li><b>Select the version with the mistake,</b> and read its red and green lines. Is it only the mistake, or is there something in it that you want to keep?</li>
+<li><b>Right-click it</b> and choose <b>Revert Changes in Commit</b>.<br>You should see a new version at the top, with a name that starts with “Revert”.</li>
+<li><b>Open the file</b> and check that the text is right.</li>
+<li><b>Select Push origin.</b></li>
+</ol>
+<p>Everything you did after the mistake stays. You can revert a version from last month without losing this month’s work.</p>
+<p>Reverting takes back a wrong sentence, but it doesn’t remove a secret. A password or a private file can still be read in the old version. If that is what happened, go to <a href="private-upload.html">I uploaded something private</a>.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>There is no Undo button</summary><p>You have already pushed, or nothing was committed recently. Use <b>Revert</b>.</p></details>
+<details><summary>I discarded too much</summary><p>Open the Trash on a Mac, or the Recycle Bin on Windows, and look for the file’s name. It holds your text from just before you discarded it.</p></details>
+<details><summary>Revert says there are conflicts</summary><p>You have changed the same lines again since then. GitHub Desktop asks which text you want. The steps are the same as for <a href="09-resolve-a-conflict.html">two people who changed the same line</a>.</p></details>
+<details><summary>I reverted the wrong version</summary><p>Right-click the new version that starts with “Revert”, and revert that one. Then your text is back.</p></details>
+<details><summary>I want to undo three commits, not one</summary><p>If you pushed them, revert them one at a time, starting with the newest.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>In <code>my-first-project</code>, add a silly sentence three times, and get rid of it in a different way each time: once before you commit, once before you push, and once after.</p>
+<fieldset class="quiz"><legend>You pushed a wrong number yesterday. This morning you pushed a good new paragraph. What do you do?</legend>
+<div><label><input type="radio" name="quiz"> Discard Changes</label><p><b>Not this one.</b> It only works on changes you haven’t committed yet.</p></div>
+<div><label><input type="radio" name="quiz"> Undo</label><p><b>Not this one.</b> Both versions are already on GitHub.</p></div>
+<div><label><input type="radio" name="quiz"> Revert yesterday’s version</label><p class="ok"><b>Yes.</b> The wrong number goes, and this morning’s paragraph stays.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>Discard before you commit, undo before you push, revert after.</p>
+</section>

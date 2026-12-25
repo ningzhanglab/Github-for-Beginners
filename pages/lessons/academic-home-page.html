@@ -1,0 +1,105 @@
+<!-- title: Make a home page -->
+<p class="lede">Make one public project with a special name, write your page in its README, and GitHub shows it as a website. It is free, you do everything in the browser, and you don’t write any code.</p>
+
+<section id="know">
+<h2>Before you start</h2>
+<p>The address will be your user name followed by <code>.github.io</code>, for example <code>mia-keller.github.io</code>. If you don’t like your user name, change it first.</p>
+<p>The page and every earlier version of it are public. Write only what you would put on a poster at a conference.</p>
+</section>
+
+<section id="create">
+<h2>Make the project</h2>
+<ol>
+<li><b>On GitHub.</b> Select the plus sign at the top right, then <b>New repository</b>.</li>
+<li><b>As the name,</b> type your own user name, followed by <code>.github.io</code>. It has to match exactly.</li>
+<li><b>Choose Public,</b> and turn on <b>Add README</b>.</li>
+<li><b>Select Create repository.</b><br>You should see a project with one file, <code>README.md</code>.</li>
+</ol>
+<p><b>You can stop here.</b></p>
+</section>
+
+<section id="publish">
+<h2>Turn on the website</h2>
+<ol>
+<li><b>In the row under the name,</b> select <b>Settings</b>. On the left, select <b>Pages</b>.</li>
+<li><b>Under Source,</b> choose <b>Deploy from a branch</b>.</li>
+<li><b>Under Branch,</b> choose <code>main</code>, and select <b>Save</b>.</li>
+<li><b>Wait up to ten minutes.</b> Then open your address in a new tab.<br>You should see an almost empty page with your user name. That is your website.</li>
+</ol>
+<p><b>You can stop here.</b></p>
+</section>
+
+<section id="content">
+<h2>Write your page</h2>
+<p>The text uses a few signs from Markdown. Try them here first: change a word, or add a line that begins with a hyphen.</p>
+<div class="wide two" data-preview><div><label class="lab" for="md">Your text</label><textarea id="md" rows="9" spellcheck="false"># Mia Keller
+
+PhD student in economics.
+
+## Papers
+- Income and life, 2026
+- **New:** Schools and wages</textarea></div><div><p class="lab">What visitors see</p><div id="mdout" data-out aria-live="polite"><p>The preview needs JavaScript.</p></div></div></div>
+<p>Now make your own.</p>
+<ol>
+<li><b>On GitHub,</b> select the <b>Code</b> tab, then <code>README.md</code>, and then the pencil.</li>
+<li><b>Delete what is there,</b> paste this text, and replace everything in square brackets.
+<pre># [Your name]
+
+PhD student in [economics]
+at [your university].
+
+I study [your topic] and
+[your second topic].
+
+## Papers
+
+- [Title], [year].
+  With [coauthor]. [Status]
+
+## Teaching
+
+- [Course], [term]
+
+## Contact
+
+[you] at [university.edu]</pre>
+<code>#</code> makes a heading, <code>-</code> makes a list, and an empty line begins a new paragraph.</li>
+<li><b>Select Commit changes…,</b> and confirm.</li>
+<li><b>Wait a few minutes,</b> and load your address again.<br>You should see your own page.</li>
+</ol>
+<p><b>You can stop here.</b> This is already a home page you can put on your CV.</p>
+</section>
+
+<section id="files">
+<h2>Add your CV and papers</h2>
+<div class="warn"><b>Before you upload a PDF</b><p>Take your home address, phone number and date of birth out of the CV. For a paper, check whether the journal lets you share this version. Many allow the manuscript, but not their own PDF.</p></div>
+<ol>
+<li><b>Give the file a simple name</b> with no spaces, such as <code>cv.pdf</code>.</li>
+<li><b>On GitHub,</b> on the project’s page, select <b>Add file</b>, then <b>Upload files</b>. Drag the PDF in, and select <b>Commit changes</b>.</li>
+<li><b>Edit <code>README.md</code> again,</b> and add a link. The words go in square brackets, and the file name in round ones:
+<pre>[Download my CV](cv.pdf)</pre></li>
+<li><b>Commit, wait, and try the link</b> on your website.</li>
+</ol>
+</section>
+
+<section id="title">
+<h2>Give it a title</h2>
+<p>The tab in the browser still shows the address. To put your name there:</p>
+<ol>
+<li><b>Select Add file,</b> then <b>Create new file</b>. If there is already a file called <code>_config.yml</code>, open that one instead.</li>
+<li><b>As the name,</b> type <code>_config.yml</code>, with the line at the front.</li>
+<li><b>Write one line</b> and commit:
+<pre>title: Mia Keller</pre></li>
+</ol>
+<p>From now on, updating your page always works in the same way: pencil, change, commit, wait.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>I see “404”</summary><p>Has it been ten minutes? Then compare the name of the project with your user name, letter by letter. Also check that the project is public, and that <b>Pages</b> says <code>main</code>.</p></details>
+<details><summary>I changed something, but the page is the same</summary><p>Wait ten minutes. Then load it again, or open it in a private window. Your browser may be showing you the copy it kept.</p></details>
+<details><summary>The link to my CV doesn’t work</summary><p>The name has to be the same, including capital letters. <code>CV.pdf</code> and <code>cv.pdf</code> are two different files.</p></details>
+<details><summary>I want it to look nicer</summary><p>Add a second line to <code>_config.yml</code>: <code>theme: jekyll-theme-minimal</code>. A plain page is enough for most people. If you need several pages, look for an academic template later.</p></details>
+<details><summary>I don’t want it any more</summary><p>Open <b>Settings</b>, then <b>Pages</b>. In the menu beside “Your site is live at”, select <b>Unpublish site</b>. The project itself stays. Make it private or delete it if you want that to go too.</p></details>
+<p class="remember"><b>What to remember</b>A plain page with your name, your papers and a way to reach you is a complete home page.</p>
+</section>

@@ -1,0 +1,66 @@
+<!-- title: Get an old version back -->
+<p class="lede">You rarely need the whole project from last week. Usually you want to read an old sentence, or get one file back. Both are possible without touching anything else.</p>
+
+<section id="which">
+<h2>What do you need?</h2>
+<div class="scroll"><table>
+<thead><tr><th>You want</th><th>Go to</th><th>Your files now</th></tr></thead>
+<tbody>
+<tr><td>To read what it said</td><td><a href="#look">Only look</a></td><td>Stay as they are</td></tr>
+<tr><td>One file from an earlier day</td><td><a href="#one-file">Get one file back</a></td><td>Only that file changes</td></tr>
+<tr><td>To cancel one particular change</td><td><a href="08-fix-mistakes.html#pushed">Undo a change you shared</a></td><td>Only that change goes</td></tr>
+<tr><td>To carry on from an old version</td><td><a href="#restart">Start again from there</a></td><td>Stay safe on <code>main</code></td></tr>
+</tbody></table></div>
+<p>All of this works for versions you committed. If you saved a file several times between two commits, the steps in between are not in the history.</p>
+</section>
+
+<section id="look">
+<h2>Only look</h2>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>History</b> on the left.</li>
+<li><b>Select a version.</b> The notes help you find it.</li>
+<li><b>Select a file.</b><br>You should see the lines that went out in red, and the lines that came in in green.</li>
+<li><b>To take a sentence,</b> mark it and copy it. Then paste it into your file.</li>
+</ol>
+<p>Your folder hasn’t changed. To go back to work, select <b>Changes</b>.</p>
+</section>
+
+<section id="one-file">
+<h2>Get one file back</h2>
+<p>At the end of this part, <code>draft.md</code> is as it was last week, and every other file is as it is today. The version from last week has to be on GitHub, so push first if you haven’t.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit what you have now, even if you don’t like it. Then nothing can get lost. Push it.</li>
+<li><b>Open the Repository menu</b> and choose <b>View on GitHub</b>.</li>
+<li><b>In the browser,</b> select <code>draft.md</code>, then <b>History</b> above the text on the right.<br>You should see every version of this one file.</li>
+<li><b>Find the day you want.</b> At the end of its line, select the icon that says “View code at this point” when you hold the mouse over it.<br>You should see the old text. Read it. Is it the right one?</li>
+<li><b>Select the download icon</b> at the top right of the file.</li>
+<li><b>On your computer,</b> move the downloaded file into the project folder, and replace the file there. Check that it has exactly the same name, and not something like <code>draft (1).md</code>.</li>
+<li><b>Back in GitHub Desktop.</b> Under <b>Changes</b>, you should see only <code>draft.md</code>. Read the red and green lines, write <code>Bring back last week’s draft</code>, and commit.</li>
+</ol>
+<p><b>You can stop here.</b> The version you replaced is still in the history. You can change your mind again.</p>
+</section>
+
+<section id="restart">
+<h2>Start again from an old version</h2>
+<p>Suppose the last two weeks went in the wrong direction. You can go on from the old version, and keep the two weeks as well.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Commit what you have. Then select <b>History</b>.</li>
+<li><b>Right-click the version</b> you want to start from, and choose <b>Create Branch from Commit</b>.</li>
+<li><b>Give it a name,</b> such as <code>restart-from-may</code>, and select <b>Create Branch</b>.<br>You should see that name under “Current Branch”, and the old files in your folder.</li>
+</ol>
+<p>The two weeks are safe on <code>main</code>. A branch is a second line of versions beside the main one. <a href="05-branches-and-pull-requests.html">How to use it</a> is a page of its own.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>It says “Detached HEAD” at the top</summary><p>You chose <b>Checkout Commit</b>, so your folder is showing an old version. That is fine for looking. Don’t write anything here, because it is hard to find again. Select the box that says “Detached HEAD”, choose <code>main</code>, and you are back.</p></details>
+<details><summary>I already wrote and committed something there</summary><p>Don’t switch yet. Select <b>Branch</b>, then <b>New Branch…</b>, and give it a name. Your work now has a place, and you can switch safely.</p></details>
+<details><summary>I deleted the file, so I can’t select it on GitHub</summary><p>In <b>History</b>, find the version in which it was deleted. Right-click it, and choose <b>Revert Changes in Commit</b>. The file comes back.</p></details>
+<details><summary>The version I want isn’t there</summary><p>It was never committed. Look in the Trash, in your editor’s own history, and in the backup of your computer.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>In <code>my-first-project</code>, use “Get one file back” to restore the first version of <code>README.md</code>. Then check two things: the old sentence is back, and <code>notes.md</code> has not changed.</p>
+<p class="remember"><b>What to remember</b>Commit what you have now, then go looking. That way you can always come back.</p>
+</section>

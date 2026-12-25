@@ -1,58 +1,60 @@
-# GitHub for Research · Go Deeper
+# All pages
 
-[Course home](../README.md) · [Resources](cheat-sheet.md)
+Read these on the [course website](https://ningzhanglab.github.io/Github-for-Beginners/).
 
-## Four paths
+## Quick Start
 
-| Path | Lessons | You finish when you can |
-|---|---|---|
-| **Quick start** | [Illustrated guide, steps 1–5](../index.html#step-1) and the [simulator](../course.html#lesson-3) | Say what a commit saves and what a push shares |
-| **Beginner** | 1, 2, 3, 4, then 8 | Keep, check and recover your own note |
-| **Intermediate** | 5, 6 | Propose a one-file change and merge it |
-| **Advanced** | 7, 9, 10, 11 | Review AI edits, resolve conflicts, protect and trace your work |
+- [Why use GitHub?](https://ningzhanglab.github.io/Github-for-Beginners/lessons/01-what-is-github.html)
+- [Read someone else’s project](https://ningzhanglab.github.io/Github-for-Beginners/lessons/read-a-project.html)
+- [Create an account](https://ningzhanglab.github.io/Github-for-Beginners/lessons/02-get-set-up.html)
+- [Install GitHub Desktop](https://ningzhanglab.github.io/Github-for-Beginners/lessons/install-github-desktop.html)
+- [Save your first version](https://ningzhanglab.github.io/Github-for-Beginners/lessons/03-your-first-project.html)
+- [Practice simulator](https://ningzhanglab.github.io/Github-for-Beginners/course.html)
 
-## Find your task
+## Beginner
 
-| Start here | Preparation | Return to Mia’s illustrated guide |
-|---|---|---|
-| [Keep a version on this computer](03-your-first-project.md) | Read 1–2 for setup | Steps 1–3 |
-| [Why does the website show yesterday’s note?](04-save-and-sync.md) | A published practice project | Steps 4–7 |
-| [Ask a coauthor to review](05-branches-and-pull-requests.md) | Finish 4, then read 5–6 | Steps 8–12 |
-| [Check a proposed change to a number or claim](07-work-with-ai.md#review-a-research-claim) | Read 5 before trying a real review | Steps 13–15 |
-| [Recover a shared edit](08-fix-mistakes.md) | Find the branch and commit first | Step 16 |
+- [Your daily routine](https://ningzhanglab.github.io/Github-for-Beginners/lessons/04-save-and-sync.html)
+- [Bring in your paper](https://ningzhanglab.github.io/Github-for-Beginners/lessons/bring-in-your-paper.html)
+- [Work on two computers](https://ningzhanglab.github.io/Github-for-Beginners/lessons/two-computers.html)
+- [Where did my change go?](https://ningzhanglab.github.io/Github-for-Beginners/lessons/where-is-my-change.html)
+- [Get an old version back](https://ningzhanglab.github.io/Github-for-Beginners/lessons/old-version.html)
+- [Undo a mistake](https://ningzhanglab.github.io/Github-for-Beginners/lessons/08-fix-mistakes.html)
+- [Break it, then rescue it](https://ningzhanglab.github.io/Github-for-Beginners/lessons/break-and-rescue.html)
 
-Read the worked examples without accounts. Use the [simulator](../course.html) for fictional practice, or GitHub Desktop for real project files. Download the HTML files and open them locally when reading from GitHub.
+## Intermediate
 
-## How to read the pictures
+- [Invite a coauthor](https://ningzhanglab.github.io/Github-for-Beginners/lessons/invite-a-coauthor.html)
+- [Write with a coauthor](https://ningzhanglab.github.io/Github-for-Beginners/lessons/06-work-with-other-people.html)
+- [Resolve a conflict](https://ningzhanglab.github.io/Github-for-Beginners/lessons/09-resolve-a-conflict.html)
+- [Try an idea on a branch](https://ningzhanglab.github.io/Github-for-Beginners/lessons/05-branches-and-pull-requests.html)
+- [Open a pull request](https://ningzhanglab.github.io/Github-for-Beginners/lessons/open-a-pull-request.html)
+- [Check a pull request](https://ningzhanglab.github.io/Github-for-Beginners/lessons/check-a-pull-request.html)
 
-Each step names its place: **your project folder** (edit files with your usual editor), **GitHub Desktop** (review, commit and sync) or **GitHub.com** (review and accept together). A dashed circle on a route picture means someone else (a teammate or an AI) does that step.
+## Advanced
 
-## The lessons
+- [Mark what you submitted](https://ningzhanglab.github.io/Github-for-Beginners/lessons/11-trace-and-share.html)
+- [Share replication files](https://ningzhanglab.github.io/Github-for-Beginners/lessons/share-replication-files.html)
+- [Keep data off GitHub](https://ningzhanglab.github.io/Github-for-Beginners/lessons/10-keep-things-out.html)
+- [Make a home page](https://ningzhanglab.github.io/Github-for-Beginners/lessons/academic-home-page.html)
+- [What else GitHub can do](https://ningzhanglab.github.io/Github-for-Beginners/lessons/more-uses.html)
 
-| | Lesson | You'll be able to… | Time |
-|---|---|---|---|
-| <img src="../assets/icons/idea.svg" width="20" height="20" alt=""> | [1. What is GitHub?](01-what-is-github.md) | Explain the three places and six key words | 10 min |
-| <img src="../assets/icons/install.svg" width="20" height="20" alt=""> | [2. Get set up](02-get-set-up.md) | Have an account and GitHub Desktop ready | 10 min |
-| <img src="../assets/icons/new-repo.svg" width="20" height="20" alt=""> | [3. Your first project](03-your-first-project.md) | Create, edit, commit and publish a project | 15 min |
-| <img src="../assets/icons/push.svg" width="20" height="20" alt=""> | [4. Save and sync every day](04-save-and-sync.md) | Push your work and pull others' work | 10 min |
-| <img src="../assets/icons/branch.svg" width="20" height="20" alt=""> | [5. Branches and pull requests](05-branches-and-pull-requests.md) | Try changes safely and accept them after review | 20 min |
-| <img src="../assets/icons/people.svg" width="20" height="20" alt=""> | [6. Work with other people](06-work-with-other-people.md) | Join a project, write Issues, get reviews | 20 min |
-| <img src="../assets/icons/ai.svg" width="20" height="20" alt=""> | [7. Work with an AI assistant](07-work-with-ai.md) | Let AI help while you decide what's accepted | 20 min |
-| <img src="../assets/icons/undo.svg" width="20" height="20" alt=""> | [8. Fix mistakes](08-fix-mistakes.md) | Undo safely at every stage | 15 min |
-| <img src="../assets/icons/conflict.svg" width="20" height="20" alt=""> | [9. Resolve a conflict](09-resolve-a-conflict.md) | Choose the text and finish a merge | 15 min |
-| <img src="../assets/icons/lock.svg" width="20" height="20" alt=""> | [10. Keep things out of a project](10-keep-things-out.md) | Ignore files and handle a leaked secret | 15 min |
-| <img src="../assets/icons/history.svg" width="20" height="20" alt=""> | [11. Trace a result and share](11-trace-and-share.md) | Tag a submitted version and share a copy | 15 min |
+## Work with AI
 
-## Practice and reference
+- [Use an AI in your folder](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-in-your-folder.html)
+- [Check what an AI changed](https://ningzhanglab.github.io/Github-for-Beginners/lessons/07-work-with-ai.html)
+- [Use an AI on GitHub](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-on-github.html)
+- [Copilot in GitHub Desktop](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-in-github-desktop.html)
+- [Write a request for an AI](https://ningzhanglab.github.io/Github-for-Beginners/lessons/ai-prompts.html)
 
-| | Page | Use it to… |
-|---|---|---|
-| <img src="../assets/icons/practice.svg" width="20" height="20" alt=""> | [Practise everything](practice.md) | Four hands-on labs, plus a real example to inspect |
-| <img src="../assets/icons/list.svg" width="20" height="20" alt=""> | [Cheat sheet](cheat-sheet.md) | Find the right button fast |
-| <img src="../assets/icons/book.svg" width="20" height="20" alt=""> | [Dictionary](dictionary.md) | Look up any GitHub word |
-| <img src="../assets/icons/ai-chat.svg" width="20" height="20" alt=""> | [AI prompt library](ai-prompts.md) | Copy safe instructions for an AI assistant |
-| <img src="../assets/icons/map.svg" width="20" height="20" alt=""> | [Open the illustrated guide](https://ningzhanglab.github.io/Github-for-Beginners/) | Follow one small project from start to finish, step by step |
+## Examples
 
----
+- [One paper, start to finish](https://ningzhanglab.github.io/Github-for-Beginners/examples.html)
 
-[Back to the start page](../README.md)
+## Reference
+
+- [I want to…](https://ningzhanglab.github.io/Github-for-Beginners/lessons/i-want-to.html)
+- [Something is wrong](https://ningzhanglab.github.io/Github-for-Beginners/help.html)
+- [What does this mean?](https://ningzhanglab.github.io/Github-for-Beginners/topics.html)
+- [I uploaded something private](https://ningzhanglab.github.io/Github-for-Beginners/lessons/private-upload.html)
+- [Work with Overleaf](https://ningzhanglab.github.io/Github-for-Beginners/lessons/overleaf.html)
+- [Cheat sheet](https://ningzhanglab.github.io/Github-for-Beginners/lessons/cheat-sheet.html)

@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
   assert(inline, 'Expected a standalone inline script');
   new vm.Script(inline[1]); // JavaScript syntax check.
   assert(!/<script[^>]+src=/.test(html), 'No external scripts allowed');
-  for (let i = 0; i < 6; i++) assert(html.includes('id="chapter-' + i + '"'), 'Missing lesson ' + i);
+  for (const id of ['chapter-2', 'chapter-4']) assert(html.includes('id="' + id + '"'), 'Missing ' + id);
   const ids = [...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'Duplicate static HTML id');
   const outDir = path.join(root, 'artifacts');
@@ -21,25 +21,15 @@ const assert = require('node:assert/strict');
   console.log('Static simulator checks passed');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  page.setDefaultTimeout(5000);
   await page.context().setOffline(true);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('file://' + path.join(root, 'course.html'));
-  await page.locator('#chapter-0').waitFor({ state: 'visible' });
-  await page.screenshot({ path: path.join(outDir, 'lesson-1-desktop.png'), fullPage: true });
-
-  // Beginner entry points should let readers choose between basics and practice.
-  assert(await page.getByText('Try a change in a practice project').isVisible());
-  await page.locator('#showDiff').click();
-  assert(await page.locator('#introDiff').isVisible());
-  await page.locator('.launch-panel button[data-go="1"]').click();
-  assert(await page.locator('#chapter-1').isVisible());
-  await page.locator('[data-place="2"]').click();
-  assert((await page.locator('#placeDetail').innerText()).includes('GitHub.com'));
+  await page.locator('#chapter-2').waitFor({ state: 'visible' });
+  await page.screenshot({ path: path.join(outDir, 'practice-desktop.png'), fullPage: true });
 
   // The simulator is safe, offers platform-specific guidance, and allows easy editing.
-  await page.locator('.nav-btn[data-go="2"]').click();
-  await page.screenshot({ path: path.join(outDir, 'practice-desktop.png'), fullPage: true });
   await page.locator('#showSimHint').click();
   assert(await page.locator('#simHintText').isVisible());
   await page.locator('[data-platform="windows"]').click();
@@ -67,44 +57,30 @@ const assert = require('node:assert/strict');
   assert(await page.getByText('You completed the practice!').isVisible());
   assert((await page.locator('#simBody').innerText()).includes('Push origin'));
 
+  // Second round: a commit stays on this computer until the push.
+  await page.locator('#roundTwo').click();
+  await page.locator('#commitAgain').click();
+  assert(!(await page.locator('#onlineCopy').innerText()).includes('Second note'));
+  await page.locator('#pushNow').click();
+  assert((await page.locator('#onlineCopy').innerText()).includes('Second note'));
   await page.locator('#afterSim').click();
-  assert(await page.locator('#chapter-3').isVisible());
-  await page.locator('[data-collab="2"]').click();
-  assert(await page.getByText('Pull Request: show the exact difference').isVisible());
+  assert(page.url().endsWith('#chapter-4'));
 
-  await page.locator('.nav-btn[data-go="4"]').click();
-  await page.locator('[data-mode="cloud"]').click();
-  assert((await page.locator('#agentModeText').innerText()).includes('Pull Request'));
+  // A wrong answer gets an explanation, a right one moves on.
+  await page.locator('#acceptNow').click();
+  assert((await page.locator('#reviewError').innerText()).includes('Why did a number change'));
   await page.locator('#requestFix').click();
-  assert(await page.locator('#approveFix').isVisible());
   await page.locator('#approveFix').click();
-  assert((await page.locator('#agentReview').innerText()).includes('Review complete'));
+  assert((await page.locator('#agentReview').innerText()).includes('Accepted'));
 
-  await page.locator('.nav-btn[data-go="5"]').click();
-  await page.locator('#termSearch').fill('commit');
-  assert(await page.locator('#glossary .term').count() >= 1);
-  await page.locator('input[name="quiz"][value="b"]').check();
-  await page.locator('#checkQuiz').click();
-  assert((await page.locator('#quizResponse').innerText()).includes('Correct'));
-
-  // Test narrow devices across all lessons, not only the welcome screen.
   await page.setViewportSize({ width: 390, height: 844 });
-  for (let i = 0; i < 6; i++) {
-    await page.locator('[data-open-outline]').click();
-    await page.locator('.nav-btn[data-go="' + i + '"]').click();
-    assert(await page.locator('#chapter-' + i).isVisible());
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 3);
-    assert.equal(overflow, false, 'Mobile horizontal overflow on lesson ' + (i + 1));
-  }
-  await page.locator('[data-open-outline]').click();
-  await page.locator('.nav-btn[data-go="2"]').click();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 3);
+  assert.equal(overflow, false, 'The page is too wide for a phone');
   await page.screenshot({ path: path.join(outDir, 'practice-mobile.png'), fullPage: true });
-  await page.locator('[data-open-outline]').click();
-  await page.locator('.nav-btn[data-go="0"]').click();
   await page.goto('file://' + path.join(root, 'course.html#lesson-3'));
   await page.locator('#chapter-2').waitFor({ state: 'visible' });
   assert.deepEqual(errors, [], 'Unexpected browser errors: ' + errors.join(', '));
 
-  console.log('PASS: six lessons, beginner entry, screenshots, platform hints, full Desktop simulation, PR flow, AI review, quiz, and all six mobile layouts');
+  console.log('PASS: both exercises, platform hints, second round, right and wrong answers, and the phone layout');
   await browser.close();
 })().catch(error => { console.error(error); process.exit(1); });

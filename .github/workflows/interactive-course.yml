@@ -12,6 +12,7 @@ on:
       - workflows.html
       - econ101.catalog.json
       - lessons/**
+      - pages/**
       - examples/**
       - assets/**
       - tools/**
@@ -30,6 +31,7 @@ on:
       - workflows.html
       - econ101.catalog.json
       - lessons/**
+      - pages/**
       - examples/**
       - assets/**
       - tools/**
@@ -57,15 +59,12 @@ jobs:
           generated="index.html help.html course.html learn.html topics.html examples.html econ101.catalog.json lessons assets"
           git add --intent-to-add -- $generated
           git diff --exit-code -- $generated || (echo "::error::Generated files are out of date. Run 'node tools/build-guide.cjs' and commit the result." && exit 1)
-      - name: Test the guide page
-        if: always()
-        run: node tests/site.spec.cjs
       - name: Test the Desktop simulator
         if: always()
         run: node tests/course.spec.cjs
-      - name: Test lessons, search, links and layouts
+      - name: Test links, old addresses and the page list
         if: always()
-        run: node tests/v4.spec.cjs
+        run: node tests/pages.spec.cjs
       - name: Save screenshots for review
         if: always()
         uses: actions/upload-artifact@v4

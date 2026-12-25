@@ -1,0 +1,86 @@
+<!-- title: Bring in your paper -->
+<p class="lede">Make a new, empty project, tell it which files to leave out, and then copy your paper in. Your old folder stays exactly where it is, so nothing can be lost.</p>
+
+<section id="decide">
+<h2>Decide what stays out</h2>
+<p>Do this first. A file that has been uploaded once is hard to take back.</p>
+<div class="scroll"><table>
+<thead><tr><th>Put in</th><th>Leave out</th><th>Ask first</th></tr></thead>
+<tbody>
+<tr><td>Your draft and references</td><td>Passwords and keys</td><td>Data from a coauthor</td></tr>
+<tr><td>Your code</td><td>Data with names, addresses or health information</td><td>Data you bought or signed for</td></tr>
+<tr><td>Small tables that are public</td><td>Files over 100 MB</td><td>Articles in PDF, because of copyright</td></tr>
+<tr><td>A short description</td><td>Files your code can make again</td><td>Referee reports</td></tr>
+</tbody></table></div>
+<p>“Private” on GitHub means that few people can see a project. It doesn’t mean that you are allowed to store confidential data there.</p>
+</section>
+
+<section id="new">
+<h2>Make an empty project with a list of exceptions</h2>
+<p>At the end of this part, you have a project that already knows what to ignore.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Open <b>File</b>, then <b>New Repository…</b> Name it after your paper, for example <code>income-and-life</code>. Tick “Initialize this repository with a README”, and select <b>Create Repository</b>.</li>
+<li><b>Open the Repository menu,</b> choose <b>Repository Settings…</b>, then <b>Ignored Files</b>.<br>You should see an empty box.</li>
+<li><b>Write one line for each thing to leave out.</b> For example:
+<pre>data/private/
+*.dta
+passwords.txt
+.DS_Store</pre>
+The first line leaves out a whole folder. The second leaves out every Stata data file. The last is a file that Macs make on their own.</li>
+<li><b>Select Save.</b><br>You should see a file called <code>.gitignore</code> under <b>Changes</b>. That is your list.</li>
+<li><b>Commit it now,</b> with the note <code>List files to leave out</code>. The list protects you reliably only after it is committed.</li>
+</ol>
+<p><b>You can stop here.</b> None of your own files are in the project yet.</p>
+</section>
+
+<section id="copy">
+<h2>Copy the paper in</h2>
+<ol>
+<li><b>In GitHub Desktop.</b> Select <b>Show in Finder</b> on a Mac, or <b>Show in Explorer</b> on Windows. This is the new folder.</li>
+<li><b>Open your old folder</b> in a second window. Copy the files you want, and paste them into the new folder. Copy them, don’t move them.</li>
+<li><b>Back in GitHub Desktop, read the list under Changes.</b> Go through every name. Is there one that should not be there?</li>
+<li><b>If there is,</b> don’t commit. Add the name to <b>Ignored Files</b>, save, and look again. It should be gone from the list.</li>
+<li><b>When the list is right,</b> write the note <code>Add the paper</code> and commit.</li>
+</ol>
+<div class="warn"><b>Before you publish it</b><p>Select <b>History</b> and look at the files in “Add the paper” once more. Until you push, everything is only on your computer, and a mistake is easy to undo.</p></div>
+<p>Then select <b>Publish repository</b>, and check that “Keep this code private” is ticked. From now on, work in the new folder only. Rename the old one to something like <code>paper-old-do-not-use</code>.</p>
+</section>
+
+<section id="readme">
+<h2>Write three lines about it</h2>
+<p>Open <code>README.md</code> and answer three questions. Your coauthor will be glad, and so will you after a long break.</p>
+<pre># Income and life
+
+Do people in richer countries
+live longer?
+
+Start with draft.md.
+The data are described in data/.</pre>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>Can’t I turn my old folder into a project directly?</summary><p>You can, but GitHub Desktop then commits everything in it at once, before you have a chance to leave anything out. That is why these steps start with an empty project.</p></details>
+<details><summary>I committed a private file, but haven’t pushed</summary><p>Select <b>Undo</b> at the bottom left. The files come back to the list. Add the private one to <b>Ignored Files</b>, and commit again.</p></details>
+<details><summary>I have already pushed it</summary><p>Go to <a href="private-upload.html">I uploaded something private</a> now. Deleting the file isn’t enough.</p></details>
+<details><summary>I added a name to the list, but the file is still followed</summary><p>The list works only for files that were never committed. If the file is harmless, leave it. If it is private, go to the emergency page above.</p></details>
+<details><summary>There is a file called .gitattributes</summary><p>GitHub Desktop adds it to a new project. It keeps line endings the same on Mac and Windows. Leave it there.</p></details>
+<details><summary>My notebook shows some of the data</summary><p>Jupyter notebooks keep the output they last showed, including rows of data. Clear all output and save before you commit.</p></details>
+<details><summary>One of my folders was already a GitHub project</summary><p>A project inside another project arrives as an empty folder on other computers. Copy the files out of it, not the folder itself.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>Write three lines for your list of files to leave out.</p>
+<div class="play" data-fill data-tool="GitHub Desktop">
+<div class="hd"><p class="kind">Fill in</p><b>Leave out the whole folder data/private</b></div>
+<div class="bd"><form autocomplete="off" class="needjs"><div class="fill"><label class="slot"><small>one line</small><input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></label></div><div class="chips"></div>
+<div class="btns"><button class="btn main">Check</button><button type="button" class="btn quiet">Give me a hint</button><button type="button" class="btn" hidden>Next question</button></div></form><div class="fb" aria-live="polite"></div><p class="nojs">For the folder <code>data/private</code>, write <code>data/private/</code>. For every Stata data file, write <code>*.dta</code>. For one file, write its name, such as <code>passwords.txt</code>.</p><script type="application/json">[{"task": "Leave out the whole folder data/private", "blanks": [{"what": "one line for the list", "answer": "data/private/", "chips": ["*.private", "data/private/", "data/"], "also": ["data/private", "/data/private/", "/data/private"], "wrong": {"data/": ["This leaves out too much.", "It hides everything in `data`, including the small public table you want to share."], "*.private": ["This looks for an ending.", "It finds files such as `notes.private`, and no folder called `private` inside `data`."]}, "hint": "Write the way to the folder, with a slash at the end."}], "hint": "Write the way to the folder, with a slash at the end.", "yes": "The slash at the end says that it is a folder. The other files in `data` stay in the list."}, {"task": "Leave out every Stata data file", "blanks": [{"what": "one line for the list", "answer": "*.dta", "chips": ["dta", "*.dta", ".dta"], "also": ["**/*.dta"], "wrong": {"dta": ["This finds only one name.", "It leaves out something called exactly `dta`. What stands for “any name”?"], ".dta": ["The star is missing.", "This finds only a file called exactly `.dta`. What stands for “any name”?"]}, "hint": "A star stands for any name."}], "hint": "A star stands for any name.", "yes": "The star stands for any name, in every folder of the project."}, {"task": "Leave out the file passwords.txt, and nothing else", "blanks": [{"what": "one line for the list", "answer": "passwords.txt", "chips": ["*.txt", "passwords", "passwords.txt"], "also": ["/passwords.txt"], "wrong": {"*.txt": ["This leaves out too much.", "Your own notes in `notes.txt` would disappear from the list too."], "passwords": ["The ending is missing.", "The name has to be complete. `passwords.txt` would still be uploaded."]}, "hint": "Write the complete name, with its ending."}], "hint": "Write the complete name, with its ending.", "yes": "Now it can’t slip into a commit. A password is still safer in a password manager than in this folder."}]</script></div>
+</div>
+<p>Would you put these in the project? Decide first.</p>
+<details><summary>draft.md and references.bib</summary><p>Yes. This is the kind of file GitHub is made for.</p></details>
+<details><summary>survey-with-names.csv, in a private project</summary><p>No. “Private” limits who can see it. It doesn’t replace the promise you made to the people in the survey.</p></details>
+<details><summary>figure1.png, which your code makes in two seconds</summary><p>Either is fine. Leaving it out keeps the project small. Putting it in lets a coauthor see it without running the code.</p></details>
+<details><summary>A text file with the key for a data service</summary><p>No, not even for a minute. Anyone who can open the project could use it in your name.</p></details>
+<p class="remember"><b>What to remember</b>First the list of what stays out, then your files.</p>
+</section>

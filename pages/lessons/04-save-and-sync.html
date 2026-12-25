@@ -1,0 +1,72 @@
+<!-- title: Your daily routine -->
+<p class="lede">Change the file, save it, read what changed, commit it, and push it. After a few days this takes less time than making up another file name.</p>
+
+<section id="round">
+<h2>One round</h2>
+<p>At the end of this part, today’s change is in the history and on GitHub.</p>
+<ol>
+<li><b>In your editor.</b> Make one change that belongs together, such as a shorter paragraph. Save the file.</li>
+<li><b>In GitHub Desktop.</b> Select <b>Changes</b>, then your file.<br>You should see what you took out in red, and what you put in in green.
+<div class="diff"><div class="codebar"><span>draft.md</span></div><pre><span class="ln del"><b>-</b>Life is longer in rich countries.</span><span class="ln add"><b>+</b>Life is longer in richer countries.</span></pre></div></li>
+<li><b>Read every line.</b> Is there something you didn’t mean to change? Fix it in your editor and save again.</li>
+<li><b>In the Summary box,</b> write what you did. Then select the blue <b>Commit</b> button.</li>
+<li><b>At the top,</b> select <b>Push origin</b>.<br>You should see the button change to <b>Fetch origin</b>.</li>
+</ol>
+<p><b>You can stop here.</b> Your work is on your computer and on GitHub.</p>
+</section>
+
+<section id="how-often">
+<h2>How often?</h2>
+<p>Commit when you have finished one thing that you could describe in one line: a new paragraph, a corrected table, one more control variable. Three or four times on a writing day is plenty.</p>
+<p>Always commit in two situations: before you try something risky, and before you stop for the day. Push when you stop. A commit that isn’t pushed is only on this one computer.</p>
+</section>
+
+<section id="summary">
+<h2>What should the note say?</h2>
+<p>Write it for yourself in three months, when you are looking for the day a number changed.</p>
+<div class="scroll"><table>
+<thead><tr><th>Hard to find later</th><th>Easy to find later</th></tr></thead>
+<tbody>
+<tr><td>update</td><td>Shorten the introduction</td></tr>
+<tr><td>fixed stuff</td><td>Correct the number of countries to 142</td></tr>
+<tr><td>new version for Sam</td><td>Add averages by continent to Table 1</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="some">
+<h2>Commit only some of the files</h2>
+<p>You changed the draft and a table, and they have nothing to do with each other. Make two commits, so that you can go back on one without losing the other.</p>
+<ol>
+<li><b>In GitHub Desktop, under Changes.</b> Remove the tick beside the file that should wait.<br>You should see the blue button say “Commit 1 file”.</li>
+<li><b>Write the note and commit.</b> The other file stays in the list. Nothing has happened to it.</li>
+<li><b>Tick the other file.</b> It stays unticked until you do this. Write its own note, and commit again.</li>
+</ol>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>My change isn’t in the list</summary><p>Save the file once more. If it still isn’t there, you may have edited a copy in another folder. <a href="where-is-my-change.html">Where did my change go?</a> checks this step by step.</p></details>
+<details><summary>The Commit button is gray</summary><p>The Summary box is empty, or no file is ticked.</p></details>
+<details><summary>My file is called draft.md.txt</summary><p>Your editor added an ending, and your computer may hide it. In GitHub Desktop you see the full name. Rename the file in its folder. On Windows, turn on “File name extensions” in the <b>View</b> menu first.</p></details>
+<details><summary>I made a mistake in the note</summary><p>If you haven’t pushed yet, select <b>Undo</b> at the bottom left. Your changes come back to the list. Correct the note and commit again.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>First put the steps of one round in order. Then do it for real.</p>
+<div class="play" data-build data-tool="GitHub Desktop">
+<div class="hd"><p class="kind">Build</p><b>One round, from the change to GitHub</b><p>Four steps, in the right order. One card is a trap.</p></div>
+<div class="bd"><ol class="slots needjs"></ol><p class="poolh needjs"></p><ul class="pool needjs"></ul><div class="btns needjs"><button type="button" class="btn main">Check</button><button type="button" class="btn quiet">Show the plan</button><button type="button" class="btn quiet">Start again</button></div><div class="fb" aria-live="polite"></div><pre class="nojs">Change one thing and save the file
+Read the red and green lines
+Write a note and select Commit
+Select Push origin</pre><script type="application/json">{"first": "What has to happen before GitHub Desktop can show you anything?", "done": "Right. The button at the top now says:", "start": ["C", "E", "A", "D", "B"], "plan": ["In your editor", "Check it", "Keep it", "Send it"], "prints": "Fetch origin", "yes": "The change is in the history, on your computer and on GitHub.", "lines": {"A": {"code": "Change one thing and save the file", "makes": "a saved change"}, "B": {"code": "Read the red and green lines", "needs": "a saved change", "makes": "lines you have read", "early": ["There is nothing to read yet. GitHub Desktop shows a change after you save the file."]}, "C": {"code": "Write a note and select Commit", "needs": "lines you have read", "makes": "a commit", "early": ["Save the file and read the lines first. A commit keeps whatever is in the list, including what you didn’t mean to change."]}, "D": {"code": "Select Push origin", "needs": "a commit", "early": ["Push sends commits, and there is no new commit to send yet."]}, "E": {"code": "Save it as draft-v2.md", "makes": "a saved change", "flaw": "Now there are two drafts, and GitHub treats them as two different files. Keep one name. The history remembers the old versions for you."}}}</script></div>
+</div>
+<p>Now use <code>my-first-project</code>. Make two changes, and keep them apart.</p>
+<ol>
+<li><b>In the project folder,</b> make a copy of <code>README.md</code> and name the copy <code>notes.md</code>.</li>
+<li><b>In your editor,</b> change one word in <code>README.md</code>. Save both files.</li>
+<li><b>In GitHub Desktop,</b> commit only <code>README.md</code>, with a note that says which word you changed.</li>
+<li><b>Tick <code>notes.md</code>,</b> and commit it with its own note. Then push.<br>Under <b>History</b> you should see two new versions.</li>
+</ol>
+<p class="remember"><b>What to remember</b>One change, one commit, one clear note. Push before you stop.</p>
+</section>

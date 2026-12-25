@@ -1,0 +1,80 @@
+<!-- title: Open a pull request -->
+<p class="lede">A pull request says: “I changed this. Please look, and if you agree, put it into the main version.” You make the changes on a branch, and your coauthor sees them all on one page.</p>
+
+<section id="what">
+<h2>What it does, and what it doesn’t</h2>
+<p>Opening a pull request doesn’t change the main version. It is a request, and somebody still has to say yes. Until then you can improve it as often as you like. Most people say PR.</p>
+<div class="def"><small>Definition</small><b>Pull request</b><p>A page on GitHub that shows the difference between a branch and the main version, with room to talk about it.</p></div>
+</section>
+
+<section id="send">
+<h2>Send your branch to GitHub</h2>
+<p>At the end of this part, the branch is online. Nobody has been told about it yet.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Make <a href="05-branches-and-pull-requests.html#make">a branch</a>, change something, and commit it.</li>
+<li><b>Look under Current Branch.</b> It should say the name of your branch, not <code>main</code>.</li>
+<li><b>Select Publish branch</b> at the top.<br>You should see the button change to <b>Fetch origin</b>.</li>
+</ol>
+<p><b>You can stop here.</b> Your work is online, and <code>main</code> is unchanged.</p>
+</section>
+
+<section id="open">
+<h2>Ask for a look</h2>
+<p>At the end of this part, your coauthor has something to read.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Open the <b>Branch</b> menu and choose <b>Preview Pull Request</b>.<br>You should see every line you changed. After “base” it should say <code>main</code>.</li>
+<li><b>Select Create Pull Request.</b> Your browser opens.</li>
+<li><b>In the browser,</b> write a title that says what changes, such as <code>Show averages by continent</code>.</li>
+<li><b>In the big box,</b> write two things: why you did it, and what you would like checked.
+<pre>Table 1 was hard to read with
+142 rows, so I grouped it.
+Please check the number of
+countries in each group.</pre></li>
+<li><b>On the right,</b> under <b>Reviewers</b>, choose your coauthor.</li>
+<li><b>Select Create pull request.</b><br>You should see a page with your title and the word “Open”.</li>
+</ol>
+<p><b>You can stop here.</b> Now it is your coauthor’s turn.</p>
+</section>
+
+<section id="improve">
+<h2>Change it after comments</h2>
+<ol>
+<li><b>Read the comments</b> on the page. Answer there, so that the answer stays next to the line.</li>
+<li><b>In GitHub Desktop.</b> Make sure you are on the same branch. Change the file, commit, and push.</li>
+<li><b>Load the page again.</b><br>You should see your new version in the same pull request. You don’t need a second one.</li>
+</ol>
+<p>When you both agree, one of you merges it. <a href="check-a-pull-request.html">The next page</a> shows how.</p>
+</section>
+
+<section id="need">
+<h2>Do two authors need this?</h2>
+<p>Often not. It is worth the extra steps when a change affects the results, when somebody wants to read before anything becomes final, or when three or more people write. For a corrected spelling mistake, just commit it to <code>main</code>.</p>
+</section>
+
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<details><summary>GitHub says there is nothing to compare</summary><p>The branch has no commits that <code>main</code> lacks. You may have committed on <code>main</code>, or not pushed yet.</p></details>
+<details><summary>The arrow points the wrong way</summary><p>At the top of the page, “base” is where the change should arrive, normally <code>main</code>. “Compare” is your branch. Correct them before you create the request.</p></details>
+<details><summary>Far more files changed than I expected</summary><p>Your branch probably contains older work too. Tell your coauthor which file matters, or close the request without merging. Closing changes nothing in <code>main</code>.</p></details>
+<details><summary>I am not finished, but want to show it</summary><p>Select the small arrow beside the green button, and choose <b>Create draft pull request</b>. It can’t be merged until you say it is ready.</p></details>
+</section>
+
+<section id="try">
+<h2>Try it</h2>
+<p>First put the steps in order.</p>
+<div class="play" data-build data-tool="GitHub Desktop">
+<div class="hd"><p class="kind">Build</p><b>From an idea to the main version</b><p>Five steps, in the right order. One card is a trap.</p></div>
+<div class="bd"><ol class="slots needjs"></ol><p class="poolh needjs"></p><ul class="pool needjs"></ul><div class="btns needjs"><button type="button" class="btn main">Check</button><button type="button" class="btn quiet">Show the plan</button><button type="button" class="btn quiet">Start again</button></div><div class="fb" aria-live="polite"></div><pre class="nojs">Make a branch
+Change the file and commit
+Select Publish branch
+Create the pull request
+Sam reads it, then you merge</pre><script type="application/json">{"first": "Where should the change go, so that main stays as it is?", "done": "Right. The page of the pull request now says:", "start": ["D", "B", "F", "A", "E", "C"], "plan": ["A place of its own", "The work itself", "Send it to GitHub", "Ask", "Decide together"], "prints": "Merged", "yes": "The change is in `main`, and somebody else has read it.", "lines": {"A": {"code": "Make a branch", "makes": "a branch"}, "B": {"code": "Change the file and commit", "needs": "a branch", "makes": "a commit on the branch", "early": ["You would commit to `main`. Then there is nothing left to ask, because the change is already there."]}, "C": {"code": "Select Publish branch", "needs": "a commit on the branch", "makes": "the branch on GitHub", "early": ["The branch has nothing new in it yet, so there would be nothing to compare."]}, "D": {"code": "Create the pull request", "needs": "the branch on GitHub", "makes": "a pull request", "early": ["The page is on GitHub, and your work isn’t there yet."]}, "E": {"code": "Sam reads it, then you merge", "needs": "a pull request", "early": ["There is no page yet where Sam could read the change."]}, "F": {"code": "Merge it before Sam has looked", "needs": "a pull request", "flaw": "GitHub allows it, but nobody has read the change. Then you could have committed to `main` in the first place.", "early": ["There is no pull request to merge yet."]}}}</script></div>
+</div>
+<p>Now do it with <code>my-first-project</code>. You need no partner.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Make a branch called <code>try-pull-request</code>. Change one sentence in <code>notes.md</code>, commit it, and publish the branch.</li>
+<li><b>Create the pull request</b> as in “Ask for a look”. Leave out the reviewer, because you can’t choose yourself.<br>You should see your sentence in green under <b>Files changed</b>.</li>
+<li><b>Leave it open.</b> On <a href="check-a-pull-request.html#merge">the next page</a> you merge it.</li>
+</ol>
+<p class="remember"><b>What to remember</b>A pull request is a question. Until somebody merges it, the main version stays the same.</p>
+</section>

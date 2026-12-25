@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share replication files · GitHub for Research</title>
+</head>
+<body>
+<main>
+<h1>Share replication files</h1>
+<p data-lede>Make a new, clean project and copy in only what the public may see. Don’t switch the project where you wrote the paper to public, because its whole history would become public too.</p>
+<section id="why">
+<h2>Why a new project?</h2>
+<div data-econ-kit>
+<div class="row"><aside class="side"><small>Think first</small><p class="q">You deleted a private data file last year. Today you make the project public. Can a stranger read the file?</p><details><summary>Answer</summary><p>Yes. The file is gone from the newest version, but the old versions are public now, and it is still in them.</p></details></aside>
+<p>The history of a paper has more in it than you remember: early results, comments about reviewers, a data file you deleted. A new project starts with an empty history. It is the safest way for a beginner.</p></div>
+</div>
+</section>
+<section id="fill">
+<h2>Put the package together</h2>
+<div data-econ-kit>
+<p>At the end of this part, you have a clean folder on your computer. Nobody can see it yet.</p>
+<ol>
+<li><b>In GitHub Desktop.</b> Choose <b>File</b>, then <b>New Repository…</b>, and name it, for example, <code>income-and-life-replication</code>. Tick the box for the README.</li>
+<li><b>Copy in the files you need.</b> Don’t copy the whole folder. Most packages look like this:
+<pre>README.md
+LICENSE
+code/
+  1-prepare.py
+  2-tables.py
+data/
+  countries.csv
+output/
+  table1.csv</pre></li>
+<li><b>Check the data.</b> Do you have the right to share it? If you don’t, leave it out and say where to get it.</li>
+<li><b>Search the code</b> for your own folders, such as <code>/Users/mia/</code> or <code>C:\Users\</code>. They exist only on your computer. Write <code>data/countries.csv</code> instead.</li>
+<li><b>Search for passwords and keys,</b> and for comments you wouldn’t want a reviewer to read.</li>
+</ol>
+</div>
+</section>
+<section id="readme">
+<h2>Write the README</h2>
+<div data-econ-kit>
+<p>Copy this, and replace what is in square brackets.</p>
+<pre># Replication: [title]
+
+[Authors, year, link to paper]
+
+## Data
+[File] comes from [source],
+downloaded on [date].
+[What is missing, and how
+to get it.]
+
+## Software
+[Python 3.13, pandas 2.3]
+
+## How to run it
+1. Run code/1-prepare.py
+2. Run code/2-tables.py
+It takes about [5] minutes.
+
+## What you get
+Table 1: output/table1.csv</pre>
+<p>Your journal may have a template of its own. If it does, use that one.</p>
+</div>
+</section>
+<section id="test">
+<h2>Try it as a stranger</h2>
+<div data-econ-kit>
+<ol>
+<li><b>Copy the folder</b> to a different place, such as your desktop.</li>
+<li><b>Delete everything in <code>output</code></b> in that copy.</li>
+<li><b>Follow your own README,</b> word for word. Do nothing that isn’t written there.</li>
+<li><b>Compare the results</b> with the numbers in the paper.</li>
+</ol>
+<p>If you can, ask a friend to do this on another computer. They will find what you no longer notice.</p>
+</div>
+</section>
+<section id="public">
+<h2>Make it public</h2>
+<div data-econ-kit>
+<ol>
+<li><b>Add a license.</b> Without one, others can look but may not reuse. The MIT license is common for code, and CC BY 4.0 for text and data. Ask your coauthors, and check the rules of your data. On GitHub you can add one with <b>Add file</b>, <b>Create new file</b>: type <code>LICENSE</code> as the name, and a button for choosing a license appears.</li>
+<li><b>In GitHub Desktop,</b> commit, then select <b>Publish repository</b>. Leave “Keep this code private” ticked for now.</li>
+<li><b>On GitHub,</b> look at every file once more, the way a stranger would.</li>
+<li><b>Select Settings.</b> At the bottom, under “Danger Zone”, select <b>Change visibility</b>, and make it public.<br>You should see the word “Public” beside the name.</li>
+</ol>
+</div>
+</section>
+<section id="doi">
+<h2>Get a permanent link</h2>
+<div data-econ-kit>
+<p>Projects on GitHub can be renamed or deleted. A DOI from an archive such as Zenodo keeps pointing to the same version, and journals often ask for one.</p>
+<ol>
+<li><b>Go to <a href="https://zenodo.org">zenodo.org</a></b> and select <b>Log in with GitHub</b>. Read what you allow it to do, and select <b>Authorize zenodo</b>.</li>
+<li><b>Open <a href="https://zenodo.org/account/settings/github/">Zenodo’s list of your GitHub projects</a>,</b> and switch this one to <b>On</b>. Do this before the next step.</li>
+<li><b>On GitHub,</b> on the right of your project, select <b>Releases</b>, then <b>Draft a new release</b>. Under <b>Choose a tag</b>, type <code>v1.0</code> and create it. Add a title, and select <b>Publish release</b>.</li>
+<li><b>Back on Zenodo,</b> wait a few minutes.<br>You should see your project with a DOI. Put it in the paper.</li>
+</ol>
+<p>Many journals have an archive of their own. Look at their instructions before you choose one.</p>
+</div>
+</section>
+<section id="trouble">
+<h2>When it goes wrong</h2>
+<div data-econ-kit>
+<details><summary>I have already made my writing project public</summary><p>Set it to private again, in the same place. Then look through the history for anything that should not have been seen. If there is something, treat it as copied, and go to <a href="private-upload.html">I uploaded something private</a>.</p></details>
+<details><summary>It works on my computer, but not on my friend’s</summary><p>Usually a path or a version. Ask for the exact message. Then add what was missing to the README, not only to your answer.</p></details>
+<details><summary>The journal wants the review to be anonymous</summary><p>Your user name is in the web address and in the history. Ask the journal how to send the files. Many accept a ZIP with the names removed.</p></details>
+</div>
+</section>
+<section id="try">
+<h2>Try it</h2>
+<div data-econ-kit>
+<fieldset class="quiz"><legend>A stranger downloads your package and runs it from its main folder. Which line in your code finds the data?</legend>
+<div><label><input type="radio" name="quiz"> <code>/Users/mia/paper/data/countries.csv</code></label><p><b>Not this one.</b> This folder exists only on Mia’s computer.</p></div>
+<div><label><input type="radio" name="quiz"> <code>data/countries.csv</code></label><p class="ok"><b>Yes.</b> It starts from the folder of the project, so it works wherever the project is.</p></div>
+<div><label><input type="radio" name="quiz"> <code>countries.csv</code></label><p><b>Not this one.</b> The file is in the folder <code>data</code>, so the program looks in the wrong place.</p></div></fieldset>
+<p class="remember"><b>What to remember</b>A clean project, a README that a stranger can follow, and one test from an empty folder.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

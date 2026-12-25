@@ -1,0 +1,112 @@
+<!-- title: What does this mean? -->
+<p class="lede">The words and signs you see on the screen, in plain language.</p>
+
+<section id="basic">
+<h2>The words you meet first</h2>
+<span id="places"></span><span id="sharing"></span>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><span id="repository"></span>Repository, repo</td><td>A project folder that keeps its history</td></tr>
+<tr><td>Commit</td><td>A version you decided to keep, with a note</td></tr>
+<tr><td><span id="publish"></span>Push</td><td>Send your commits to GitHub</td></tr>
+<tr><td>Fetch</td><td>Ask GitHub whether there is something new. Your files stay the same.</td></tr>
+<tr><td>Pull</td><td>Bring what is new into your folder</td></tr>
+<tr><td><span id="clone"></span>Clone</td><td>Make a full copy on your computer that stays connected</td></tr>
+<tr><td>README</td><td>The page that introduces a project</td></tr>
+<tr><td><span id="ignore"></span><code>.gitignore</code></td><td>The list of files to leave out</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="desktop">
+<h2>In GitHub Desktop</h2>
+<span id="recording"></span>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><code>main</code></td><td>The main line of versions. Older projects may say <code>master</code>.</td></tr>
+<tr><td><code>origin</code></td><td>The copy on GitHub</td></tr>
+<tr><td><span id="changes-diff"></span>Changes</td><td>What is saved, but not committed yet</td></tr>
+<tr><td><span id="history"></span>History</td><td>What was committed</td></tr>
+<tr><td>Summary</td><td>The short note for a commit</td></tr>
+<tr><td><span id="stash"></span>Stashed Changes</td><td>Unfinished work that was put aside when you switched branches</td></tr>
+<tr><td>Detached HEAD</td><td>You are looking at an old version, not at a branch</td></tr>
+<tr><td><span id="working-folder"></span>Local, remote</td><td>On your computer, on GitHub</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="together">
+<h2>When you work with others</h2>
+<span id="proposing"></span>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><span id="branch"></span>Branch</td><td>A second line of versions beside the main one</td></tr>
+<tr><td><span id="merge"></span>Merge</td><td>Put two lines of versions together</td></tr>
+<tr><td><span id="pull-request"></span>Pull request, PR</td><td>“I changed this. Please look before it becomes final.”</td></tr>
+<tr><td><span id="conflict"></span>Conflict</td><td>Two people changed the same place, and someone has to choose</td></tr>
+<tr><td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> <code>=======</code> <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></td><td>The marks around the two versions in a conflict</td></tr>
+<tr><td>Issue</td><td>A note or a task, with room for answers</td></tr>
+<tr><td><span id="fork"></span>Fork</td><td>Your own copy of someone else’s project, on GitHub</td></tr>
+<tr><td>Collaborator</td><td>Someone who was invited and can change the project</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="undo">
+<h2>When you go back</h2>
+<span id="recovering"></span>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td>Discard</td><td>Throw away changes that aren’t committed</td></tr>
+<tr><td>Undo</td><td>Take back the last commit, and keep the text</td></tr>
+<tr><td>Revert</td><td>Add a new version that cancels an old one</td></tr>
+<tr><td>Reset</td><td>Take back several commits you haven’t pushed</td></tr>
+<tr><td>Force push</td><td>Replace the history on GitHub. Not used here, because it can delete other people’s work.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="web">
+<h2>On the website</h2>
+<span id="protecting"></span>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><span id="private-public"></span>Private, public</td><td>Private: you and the people you invite. Public: everyone, including all earlier versions.</td></tr>
+<tr><td><span id="secrets"></span>Secret</td><td>A password or a key. GitHub may stop a push that contains one.</td></tr>
+<tr><td>Tag</td><td>A name for one version, such as <code>submitted-2026-05</code></td></tr>
+<tr><td>Release</td><td>A tag with a page of its own, for others to download</td></tr>
+<tr><td>License</td><td>What others may do with your files</td></tr>
+<tr><td>Star</td><td>A bookmark that others can see</td></tr>
+<tr><td>Blame</td><td>Who last changed each line. It isn’t an accusation.</td></tr>
+<tr><td><code>a1b2c3d</code></td><td>The number of a commit. Each one is different.</td></tr>
+<tr><td><span id="copilot"></span>Copilot</td><td>GitHub’s own AI. You don’t need it for anything in this tutorial. <a href="lessons/ai-in-github-desktop.html">What its buttons do</a></td></tr>
+<tr><td>Agents</td><td>Where you give an AI <a href="lessons/ai-on-github.html">a task on the website</a></td></tr>
+<tr><td>404</td><td>Not found, or you aren’t allowed to see it</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="pairs">
+<h2>Three pairs that are easy to mix up</h2>
+<ul>
+<li id="commit-vs-push"><b>Commit and push.</b> A commit stays with you. A push sends it.</li>
+<li id="fetch-vs-pull"><b>Fetch and pull.</b> Fetch only looks. Pull changes your folder.</li>
+<li id="undo-revert"><b>Undo and revert.</b> Undo is for a commit only you have. Revert is for one that others may have.</li>
+</ul>
+</section>
+
+<section id="commands">
+<h2>I see a line that starts with “git”</h2>
+<p>That is a command. Someone does by typing what you do with buttons. These are the most common ones.</p>
+<div class="scroll"><table>
+<thead><tr><th>Command</th><th>In GitHub Desktop</th></tr></thead>
+<tbody>
+<tr><td><code>git clone</code></td><td>File, Clone Repository…</td></tr>
+<tr><td><code>git add</code></td><td>The ticks beside the files</td></tr>
+<tr><td><code>git commit</code></td><td>The blue Commit button</td></tr>
+<tr><td><code>git push</code></td><td>Push origin</td></tr>
+<tr><td><code>git pull</code></td><td>Pull origin</td></tr>
+<tr><td><code>git switch</code>, <code>git checkout</code></td><td>Current Branch</td></tr>
+</tbody></table></div>
+<p>For anything else, see the <a href="https://docs.github.com/en/get-started/learning-about-github/github-glossary">official list of words</a>.</p>
+</section>
