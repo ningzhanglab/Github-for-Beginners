@@ -49,12 +49,12 @@ const chapters = {
     ['examples.html', 'examples', 'example', 'all', 'Take a tiny paper from the first commit to a public package.', ['practice files', 'exercise'], []],
   ],
   reference: [
+    ['lessons/cheat-sheet.html', 'cheat-sheet', 'reference', 'all', 'The daily steps on one sheet of paper, as a PDF to print.', ['cheat sheet', 'print'], []],
     ['lessons/i-want-to.html', 'i-want-to', 'reference', 'all', 'One task, and where to click.', ['how do i', 'buttons'], []],
     ['help.html', 'reference', 'reference', 'all', 'Find the message, see whether your work is safe, and what to do.', ['help', 'error message'], []],
     ['topics.html', 'topics', 'glossary', 'all', 'The words and signs on the screen, in plain language.', ['glossary', 'dictionary', 'words'], []],
     ['lessons/private-upload.html', 'private-upload', 'error', 'all', 'What to do first, before you delete anything.', ['uploaded private data', 'uploaded a password'], []],
     ['lessons/overleaf.html', 'overleaf', 'reference', 'all', 'Keep versions of a paper you write on Overleaf.', ['latex online'], []],
-    ['lessons/cheat-sheet.html', 'cheat-sheet', 'reference', 'all', 'The daily steps on one sheet of paper, to print.', ['cheat sheet', 'print'], []],
   ],
 };
 

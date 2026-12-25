@@ -609,6 +609,23 @@
    "legacy": []
   },
   {
+   "id": "github.cheat-sheet",
+   "path": "lessons/cheat-sheet.html",
+   "title": "Cheat sheet (PDF)",
+   "kind": "reference",
+   "level": "all",
+   "summary": "The daily steps on one sheet of paper, as a PDF to print.",
+   "topics": [],
+   "aliases": [
+    "cheat sheet",
+    "print"
+   ],
+   "literals": [],
+   "requires": [],
+   "related": [],
+   "legacy": []
+  },
+  {
    "id": "github.i-want-to",
    "path": "lessons/i-want-to.html",
    "title": "I want to…",
@@ -687,23 +704,6 @@
    "topics": [],
    "aliases": [
     "latex online"
-   ],
-   "literals": [],
-   "requires": [],
-   "related": [],
-   "legacy": []
-  },
-  {
-   "id": "github.cheat-sheet",
-   "path": "lessons/cheat-sheet.html",
-   "title": "Cheat sheet",
-   "kind": "reference",
-   "level": "all",
-   "summary": "The daily steps on one sheet of paper, to print.",
-   "topics": [],
-   "aliases": [
-    "cheat sheet",
-    "print"
    ],
    "literals": [],
    "requires": [],
@@ -1465,12 +1465,12 @@
    "github.examples"
   ],
   "reference": [
+   "github.cheat-sheet",
    "github.i-want-to",
    "github.reference",
    "github.topics",
    "github.private-upload",
-   "github.overleaf",
-   "github.cheat-sheet"
+   "github.overleaf"
   ]
  }
 }
