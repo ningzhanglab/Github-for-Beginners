@@ -52,9 +52,9 @@ Read these on the [course website](https://ningzhanglab.github.io/Github-for-Beg
 
 ## Reference
 
+- [Cheat sheet (PDF)](https://ningzhanglab.github.io/Github-for-Beginners/lessons/cheat-sheet.html)
 - [I want to…](https://ningzhanglab.github.io/Github-for-Beginners/lessons/i-want-to.html)
 - [Something is wrong](https://ningzhanglab.github.io/Github-for-Beginners/help.html)
 - [What does this mean?](https://ningzhanglab.github.io/Github-for-Beginners/topics.html)
 - [I uploaded something private](https://ningzhanglab.github.io/Github-for-Beginners/lessons/private-upload.html)
 - [Work with Overleaf](https://ningzhanglab.github.io/Github-for-Beginners/lessons/overleaf.html)
-- [Cheat sheet](https://ningzhanglab.github.io/Github-for-Beginners/lessons/cheat-sheet.html)
